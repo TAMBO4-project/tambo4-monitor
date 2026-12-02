@@ -50,8 +50,18 @@ EN: {
   scrollRight: "Scroll plot tabs right", plotFrame: "Analysis plot for {panels}",
   useDarkMode: "Switch to dark mode", useLightMode: "Switch to light mode",
   language: "Language",
-  running: "Running", waiting: "Waiting", error: "Error", availablePlots: "{count} available plots",
-  summaryView: "Summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.", staleStatus: "Last reported channel status · stale",
+  running: "Running", waiting: "Waiting", stopping: "Stopping", stopped: "Stopped", error: "Error", unknown: "Unknown",
+  availablePlots: "{count} available plots",
+  summaryView: "Summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
+  staleStatus: "Telemetry stale · last reported {state} ({time})",
+  statusStoppedFresh: "Acquisition stopped · confirmed {time}",
+  statusStoppedOld: "Last confirmed stopped ({time}) · current state unconfirmed",
+  statusStopping: "Graceful shutdown in progress · {time}",
+  statusError: "Acquisition error detected · {time}",
+  statusUnknownMissing: "Status unavailable · telemetry missing or unreadable",
+  statusUnknownMalformed: "Status unknown · malformed or invalid telemetry",
+  statusUnknownClockSkew: "Status unknown · invalid observation timestamp",
+  lastObservedAt: "Observed {time}",
   plotNames: {
     coincidence_totals: "Coincidence totals", coincidences_by_chunk: "Coincidences by chunk", adc_peak: "ADC peak", charge: "Charge", waveforms: "Waveforms", time_difference: "Time difference",
     "04_baseline_estimation": "Baseline", "05_plot_coincidences": "Coincident pulses",
@@ -62,7 +72,16 @@ EN: {
     "17_inter_pulse_time_difference": "Inter-pulse timing", "17_coincidence_time_difference": "Coincidence timing"
   },
   details: {
-    receiving_data: "Recent data-file activity", awaiting_data: "Waiting for data-file activity",
+    receiving_data: "Active acquisition confirmed", awaiting_data: "Waiting for acquisition data",
+    awaiting_connection: "Waiting for channel connection", connected_awaiting_sync: "Connected; awaiting synchronized start",
+    awaiting_first_frames: "Connected; awaiting first data frames", no_recent_data: "No recent channel data received",
+    chunk_rollover: "Active acquisition across chunk rollover",
+    shutdown_in_progress: "Graceful shutdown in progress", acquisition_stopped: "Acquisition stopped normally",
+    channel_finished: "Channel acquisition finished", channel_not_configured: "Channel disabled in configuration",
+    channel_communication_error: "Channel communication error", channel_connection_closed: "Channel connection closed unexpectedly",
+    receiver_terminated_unexpectedly: "Receiver terminated unexpectedly",
+    supervisor_unavailable: "Supervisor unavailable; state unconfirmed", invalid_runtime_state: "Local runtime metadata unreadable",
+    unsupported_status: "Unsupported backend status value", stale_telemetry: "Telemetry stale; live status unconfirmed",
     missing_data: "No panel file", empty_data: "Empty panel file", incomplete_record: "Incomplete binary record",
     insufficient_baseline: "Insufficient baseline samples", no_usable_pulses: "No pulses pass the sample cut",
     analysis_failed: "Analysis failed; retry pending"
@@ -117,8 +136,18 @@ KO: {
   lastUpdated: "게시 시각: {time}", notPublished: "첫 게시를 기다리는 중", scrollLeft: "그래프 탭을 왼쪽으로 이동",
   scrollRight: "그래프 탭을 오른쪽으로 이동", plotFrame: "패널 {panels}의 분석 그래프",
   useDarkMode: "다크 모드로 전환", useLightMode: "라이트 모드로 전환", language: "언어",
-  running: "실행 중", waiting: "대기 중", error: "오류", availablePlots: "그래프 {count}개",
-  summaryView: "요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.", staleStatus: "마지막 수신 상태 · 업데이트 지연",
+  running: "실행 중", waiting: "대기 중", stopping: "종료 중", stopped: "중지됨", error: "오류", unknown: "알 수 없음",
+  availablePlots: "그래프 {count}개",
+  summaryView: "요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
+  staleStatus: "상태 지연(stale) · 마지막 보고 {state} ({time})",
+  statusStoppedFresh: "수집 정상 중지 · 확인 시각 {time}",
+  statusStoppedOld: "마지막 중지 확인 ({time}) · 현재 상태 미확인",
+  statusStopping: "안전 종료 진행 중 · {time}",
+  statusError: "수집 오류 감지 · {time}",
+  statusUnknownMissing: "상태 확인 불가 · 텔레메트리 없음 또는 읽기 실패",
+  statusUnknownMalformed: "상태 알 수 없음 · 텔레메트리 형식 오류",
+  statusUnknownClockSkew: "상태 알 수 없음 · 관측 시각 오류",
+  lastObservedAt: "관측 시각: {time}",
   plotNames: {
     coincidence_totals: "Coincidence 합계", coincidences_by_chunk: "청크별 coincidence", adc_peak: "ADC 피크", charge: "전하", waveforms: "파형", time_difference: "시간 차이",
     "04_baseline_estimation": "기저선", "05_plot_coincidences": "동시 검출 펄스",
@@ -129,7 +158,16 @@ KO: {
     "17_inter_pulse_time_difference": "펄스 간 시간차", "17_coincidence_time_difference": "동시 검출 시간차"
   },
   details: {
-    receiving_data: "최근 데이터 파일 활동 감지", awaiting_data: "데이터 파일 활동을 기다리는 중",
+    receiving_data: "정상 데이터 수집 확인됨", awaiting_data: "데이터 수집 대기 중",
+    awaiting_connection: "채널 연결 대기 중", connected_awaiting_sync: "연결됨; 동기화 시작 대기 중",
+    awaiting_first_frames: "연결됨; 첫 데이터 프레임 대기 중", no_recent_data: "최근 수신된 채널 데이터 없음",
+    chunk_rollover: "청크 전환 중 정상 수집 유지",
+    shutdown_in_progress: "안전 종료 진행 중", acquisition_stopped: "수집이 정상 중지됨",
+    channel_finished: "채널 수집 완료됨", channel_not_configured: "설정에서 비활성화된 채널",
+    channel_communication_error: "채널 통신 오류 발생", channel_connection_closed: "채널 연결이 예기치 않게 종료됨",
+    receiver_terminated_unexpectedly: "Receiver가 예기치 않게 종료됨",
+    supervisor_unavailable: "Supervisor 상태 확인 불가", invalid_runtime_state: "로컬 런타임 상태 파일 오류",
+    unsupported_status: "지원되지 않는 백엔드 상태 값", stale_telemetry: "텔레메트리 지연으로 실시간 상태 미확인",
     missing_data: "패널 파일 없음", empty_data: "빈 패널 파일", incomplete_record: "불완전한 바이너리 레코드",
     insufficient_baseline: "기저선 샘플 부족", no_usable_pulses: "샘플 선택 기준을 통과한 펄스 없음",
     analysis_failed: "분석 실패; 재시도 대기 중"
@@ -184,8 +222,18 @@ ES: {
   lastUpdated: "Publicado: {time}", notPublished: "Esperando la primera publicación", scrollLeft: "Desplazar las pestañas a la izquierda",
   scrollRight: "Desplazar las pestañas a la derecha", plotFrame: "Gráfico de análisis de los paneles {panels}",
   useDarkMode: "Cambiar al modo oscuro", useLightMode: "Cambiar al modo claro", language: "Idioma",
-  running: "En ejecución", waiting: "En espera", error: "Error", availablePlots: "{count} gráficos disponibles",
-  summaryView: "Resumen", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.", staleStatus: "Último estado recibido · sin actualizar",
+  running: "En ejecución", waiting: "En espera", stopping: "Deteniendo", stopped: "Detenido", error: "Error", unknown: "Desconocido",
+  availablePlots: "{count} gráficos disponibles",
+  summaryView: "Resumen", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
+  staleStatus: "Telemetría desactualizada (stale) · último estado {state} ({time})",
+  statusStoppedFresh: "Adquisición detenida · confirmado {time}",
+  statusStoppedOld: "Última detención confirmada ({time}) · estado actual sin confirmar",
+  statusStopping: "Apagado controlado en curso · {time}",
+  statusError: "Error de adquisición detectado · {time}",
+  statusUnknownMissing: "Estado no disponible · telemetría ausente o ilegible",
+  statusUnknownMalformed: "Estado desconocido · telemetría mal formada",
+  statusUnknownClockSkew: "Estado desconocido · marca de tiempo inválida",
+  lastObservedAt: "Observado: {time}",
   plotNames: {
     coincidence_totals: "Total de coincidencias", coincidences_by_chunk: "Coincidencias por bloque", adc_peak: "Pico ADC", charge: "Carga", waveforms: "Formas de onda", time_difference: "Diferencia temporal",
     "04_baseline_estimation": "Línea de base", "05_plot_coincidences": "Pulsos coincidentes",
@@ -196,7 +244,16 @@ ES: {
     "17_inter_pulse_time_difference": "Tiempo entre pulsos", "17_coincidence_time_difference": "Tiempo entre coincidencias"
   },
   details: {
-    receiving_data: "Actividad reciente en archivos de datos", awaiting_data: "Esperando actividad en archivos de datos",
+    receiving_data: "Adquisición activa confirmada", awaiting_data: "Esperando datos de adquisición",
+    awaiting_connection: "Esperando conexión del canal", connected_awaiting_sync: "Conectado; esperando inicio sincronizado",
+    awaiting_first_frames: "Conectado; esperando primeras tramas", no_recent_data: "Sin datos recientes en el canal",
+    chunk_rollover: "Adquisición activa durante cambio de bloque",
+    shutdown_in_progress: "Apagado controlado en curso", acquisition_stopped: "Adquisición detenida normalmente",
+    channel_finished: "Adquisición del canal finalizada", channel_not_configured: "Canal deshabilitado en la configuración",
+    channel_communication_error: "Error de comunicación del canal", channel_connection_closed: "Conexión del canal cerrada inesperadamente",
+    receiver_terminated_unexpectedly: "El receptor finalizó inesperadamente",
+    supervisor_unavailable: "Supervisor no disponible; estado sin confirmar", invalid_runtime_state: "Metadatos locales ilegibles",
+    unsupported_status: "Estado del backend no compatible", stale_telemetry: "Telemetría desactualizada; estado en vivo sin confirmar",
     missing_data: "Falta el archivo del panel", empty_data: "Archivo del panel vacío", incomplete_record: "Registro binario incompleto",
     insufficient_baseline: "Muestras de línea de base insuficientes", no_usable_pulses: "Ningún pulso cumple el criterio de selección",
     analysis_failed: "Falló el análisis; reintento pendiente"
@@ -237,7 +294,11 @@ const locales = {EN:"en-GB", KO:"ko-KR", ES:"es-PE"};
 const $ = (id) => document.getElementById(id);
 const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), I18N[key]);
 const state = { selected: new Set(["A"]), mode: "latest", historyId: null, plotId: null,
-  history: { datasets: [] }, status: null, temperature: null, frameUrl: null, frameRequest: 0, manifestSignature: null, connectionFailed:false };
+  history: { datasets: [] }, status: null, statusError: false, statusMalformed: false, statusAcceptedAtMs: null,
+  temperature: null, frameUrl: null, frameRequest: 0, manifestSignature: null, connectionFailed:false };
+const SUPPORTED_STATUSES = new Set(["Running", "Waiting", "Stopping", "Stopped", "Error", "Unknown"]);
+const DEFAULT_STALE_AFTER_MS = 960 * 1000;
+const MAX_FUTURE_SKEW_MS = 300 * 1000;
 let frameAbort;
 const panels = Object.keys(CONFIG.panelPositions).sort();
 const selection = () => [...state.selected].sort().join("-");
@@ -501,25 +562,138 @@ function renderSelection() {
   $("select-all").textContent = state.selected.size === panels.length ? I18N.clearAll : I18N.selectAll;
   $("selection-summary").textContent = state.selected.size === 1 ? I18N.single : state.selected.size ? t("coincidence", {count:state.selected.size}) : I18N.noSelection;
 }
+function parseStatusTimestamp(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  const parsed = Date.parse(raw);
+  return Number.isFinite(parsed) ? new Date(parsed) : null;
+}
+function isValidStatusPayload(data) {
+  return Boolean(data && typeof data === "object" && !Array.isArray(data) && data.panels && typeof data.panels === "object" && !Array.isArray(data.panels));
+}
+function statusObservationDate(data) {
+  return parseStatusTimestamp(data?.observed_at)
+    || parseStatusTimestamp(data?.lifecycle?.observed_at)
+    || parseStatusTimestamp(data?.updated_at);
+}
+function statusStaleAfterMs(data) {
+  const sec = Number(data?.freshness?.stale_after_seconds);
+  return Number.isFinite(sec) && sec > 0 ? sec * 1000 : DEFAULT_STALE_AFTER_MS;
+}
+function acceptStatusPayload(data) {
+  if (!isValidStatusPayload(data)) {
+    state.statusMalformed = true;
+    state.status = null;
+    return;
+  }
+  state.statusMalformed = false;
+  state.statusError = false;
+  const obs = statusObservationDate(data);
+  const obsMs = obs ? +obs : null;
+  // Reject strictly older cached/out-of-order telemetry responses once a newer timestamp is accepted.
+  if (obsMs !== null && state.statusAcceptedAtMs !== null && obsMs < state.statusAcceptedAtMs) {
+    return;
+  }
+  if (obsMs !== null) state.statusAcceptedAtMs = obsMs;
+  state.status = data;
+}
 function renderStatus() {
   $("panel-status").replaceChildren();
-  panels.forEach(panel => {
-    const info = state.status?.panels?.[panel] || {status:"Waiting"};
-    const value = ["Running", "Waiting", "Error"].includes(info.status) ? info.status.toLowerCase() : "waiting";
-    const row = element("div", "status-item");
-    row.title = I18N.details[info.detail] || I18N[value];
-    row.append(element("span", "panel-letter", panel), element("span", `state ${value}`, I18N[value]));
-    row.setAttribute("aria-label", `${t("panel", {panel})}: ${I18N[value]}. ${row.title}`);
-    $("panel-status").append(row);
-  });
-  $("status-note").textContent = state.status?.observed_dataset ? t("statusObserved", {id:state.status.observed_dataset}) : I18N.statusWaiting;
-  const updated = state.status?.updated_at ? new Date(state.status.updated_at) : null;
   const statusNote = $("status-note");
   $("status-heading").textContent = state.mode === "calendar" ? I18N.liveDetector : I18N.channelStatus;
-  if (updated && Number.isFinite(+updated) && Date.now() - (+updated) > 15 * 60 * 1000) {
-    statusNote.textContent = I18N.staleStatus;
+  const data = state.status;
+  const nowMs = Date.now();
+  const obsDate = data ? statusObservationDate(data) : null;
+  const pubDate = data ? parseStatusTimestamp(data.updated_at) : null;
+  const staleAfterMs = statusStaleAfterMs(data);
+
+  let telemetryProblem = null;
+  if (!data) {
+    telemetryProblem = state.statusMalformed ? "malformed" : "missing";
+  } else if (!obsDate) {
+    telemetryProblem = "invalid_timestamp";
+  } else if (+obsDate - nowMs > MAX_FUTURE_SKEW_MS) {
+    telemetryProblem = "clock_skew";
   }
-  $("updated-at").textContent = updated && Number.isFinite(+updated) ? t("lastUpdated", {time:formatTime(updated, {month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"})}) : I18N.notPublished;
+  const ageMs = obsDate ? nowMs - (+obsDate) : Infinity;
+  const isStale = Boolean(!telemetryProblem && ageMs > staleAfterMs);
+  const obsTimeStr = obsDate ? formatTime(obsDate, {month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"}) : "";
+
+  const effectiveStates = [];
+  const rawStates = [];
+  panels.forEach(panel => {
+    const info = data?.panels?.[panel];
+    const rawStatus = typeof info?.status === "string" ? info.status : null;
+    const supported = rawStatus !== null && SUPPORTED_STATUSES.has(rawStatus);
+    let effective = "unknown";
+    let detailKey = info?.detail || null;
+
+    if (telemetryProblem) {
+      effective = "unknown";
+      detailKey = telemetryProblem === "missing" ? "stale_telemetry" : "invalid_runtime_state";
+    } else if (!supported) {
+      effective = "unknown";
+      detailKey = "unsupported_status";
+    } else if (isStale && ["Running", "Waiting", "Stopping"].includes(rawStatus)) {
+      effective = "unknown";
+      detailKey = "stale_telemetry";
+    } else {
+      effective = rawStatus.toLowerCase();
+    }
+
+    effectiveStates.push(effective);
+    if (supported) rawStates.push(rawStatus.toLowerCase());
+
+    const row = element("div", "status-item");
+    const detailText = (detailKey && I18N.details[detailKey]) || I18N[effective];
+    let tooltip = detailText;
+    if (isStale && supported && ["Running", "Waiting", "Stopping"].includes(rawStatus)) {
+      tooltip = t("staleStatus", {state: I18N[rawStatus.toLowerCase()], time: obsTimeStr});
+    } else if (obsTimeStr) {
+      tooltip = `${detailText} · ${t("lastObservedAt", {time: obsTimeStr})}`;
+    }
+    row.title = tooltip;
+    row.dataset.status = effective;
+    if (rawStatus) row.dataset.reportedStatus = rawStatus.toLowerCase();
+    row.append(element("span", "panel-letter", panel), element("span", `state ${effective}`, I18N[effective]));
+    row.setAttribute("aria-label", `${t("panel", {panel})}: ${I18N[effective]}. ${tooltip}`);
+    $("panel-status").append(row);
+  });
+
+  if (telemetryProblem === "missing") {
+    statusNote.textContent = state.statusError ? I18N.statusUnknownMissing : I18N.statusWaiting;
+  } else if (telemetryProblem === "malformed") {
+    statusNote.textContent = I18N.statusUnknownMalformed;
+  } else if (telemetryProblem === "invalid_timestamp" || telemetryProblem === "clock_skew") {
+    statusNote.textContent = I18N.statusUnknownClockSkew;
+  } else {
+    const lifecycleRaw = typeof data.lifecycle?.state === "string" && SUPPORTED_STATUSES.has(data.lifecycle.state)
+      ? data.lifecycle.state.toLowerCase()
+      : null;
+    const allStopped = effectiveStates.every(s => s === "stopped");
+    const anyError = effectiveStates.includes("error");
+    const anyStopping = effectiveStates.includes("stopping");
+    if (isStale && !allStopped) {
+      const lastLabel = I18N[lifecycleRaw || rawStates[0] || "unknown"];
+      statusNote.textContent = t("staleStatus", {state: lastLabel, time: obsTimeStr});
+    } else if (allStopped) {
+      statusNote.textContent = isStale
+        ? t("statusStoppedOld", {time: obsTimeStr})
+        : t("statusStoppedFresh", {time: obsTimeStr});
+    } else if (anyStopping) {
+      statusNote.textContent = t("statusStopping", {time: obsTimeStr});
+    } else if (anyError) {
+      statusNote.textContent = t("statusError", {time: obsTimeStr});
+    } else if (data.observed_dataset) {
+      statusNote.textContent = t("statusObserved", {id: data.observed_dataset});
+    } else {
+      statusNote.textContent = I18N.statusWaiting;
+    }
+  }
+
+  const displayDate = obsDate || pubDate;
+  $("updated-at").textContent = displayDate
+    ? t("lastUpdated", {time:formatTime(displayDate, {month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"})})
+    : I18N.notPublished;
 }
 function plotLabel(id) {
   if (I18N.plotNames[id]) return I18N.plotNames[id];
@@ -825,7 +999,12 @@ async function refresh() {
         renderHistory(); if (state.mode !== "calendar") renderViewer();
       } else if (!state.frameUrl && state.mode !== "calendar") renderViewer();
     }
-    if (results[1].status === "fulfilled") { state.status = results[1].value; renderStatus(); }
+    if (results[1].status === "fulfilled") {
+      acceptStatusPayload(results[1].value);
+    } else {
+      state.statusError = true;
+    }
+    renderStatus();
     if (results[2].status === "fulfilled") renderTemperature(); // Also catch a changed display timezone.
     const failed = results.some(result => result.status === "rejected");
     state.connectionFailed = failed;
