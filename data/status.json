@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "observed_dataset": "261202_170513",
+  "observed_dataset": "261202_171513",
   "latest_analyzed": "261202_165513",
   "panels": {
     "A": {
@@ -16,11 +16,11 @@
       "detail": "awaiting_data"
     },
     "D": {
-      "status": "Waiting",
-      "detail": "awaiting_data"
+      "status": "Running",
+      "detail": "receiving_data"
     }
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "updated_at": "2026-12-02T22:14:37+00:00"
+  "updated_at": "2026-12-02T22:15:15+00:00"
 }
