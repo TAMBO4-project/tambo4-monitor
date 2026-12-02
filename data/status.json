@@ -12,8 +12,8 @@
       "detail": "awaiting_data"
     },
     "C": {
-      "status": "Running",
-      "detail": "receiving_data"
+      "status": "Waiting",
+      "detail": "awaiting_data"
     },
     "D": {
       "status": "Running",
@@ -22,5 +22,5 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "updated_at": "2026-12-02T21:57:09+00:00"
+  "updated_at": "2026-12-02T21:58:51+00:00"
 }
