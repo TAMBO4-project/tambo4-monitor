@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "chunks": [
+    {
+      "id": "261202_144218",
+      "timestamp": "2026-12-02T14:42:18-05:00",
+      "analyzed_at": "2026-12-02T19:44:20+00:00",
+      "manifest": "data/plots/261202_144218/manifest.json",
+      "storage": "current",
+      "commit": null,
+      "panels": [
+        "A-B",
+        "A-C",
+        "A-D",
+        "B-C",
+        "B-D",
+        "C-D",
+        "A-B-C",
+        "A-B-D",
+        "A-C-D",
+        "B-C-D",
+        "A-B-C-D"
+      ],
+      "summary": true,
+      "format_version": 2
+    },
+    {
+      "id": "261202_144023",
+      "timestamp": "2026-12-02T14:40:23-05:00",
+      "analyzed_at": "2026-12-02T19:43:47+00:00",
+      "manifest": "data/plots/261202_144023/manifest.json",
+      "storage": "current",
+      "commit": null,
+      "panels": [
+        "A-B",
+        "A-C",
+        "A-D",
+        "B-C",
+        "B-D",
+        "C-D",
+        "A-B-C",
+        "A-B-D",
+        "A-C-D",
+        "B-C-D",
+        "A-B-C-D"
+      ],
+      "summary": true,
+      "format_version": 2
+    },
+    {
+      "id": "261202_143923",
+      "timestamp": "2026-12-02T14:39:23-05:00",
+      "analyzed_at": "2026-12-02T19:43:21+00:00",
+      "manifest": "data/plots/261202_143923/manifest.json",
+      "storage": "current",
+      "commit": null,
+      "panels": [
+        "A-B",
+        "A-C",
+        "A-D",
+        "B-C",
+        "B-D",
+        "C-D",
+        "A-B-C",
+        "A-B-D",
+        "A-C-D",
+        "B-C-D",
+        "A-B-C-D"
+      ],
+      "summary": true,
+      "format_version": 2
+    },
+    {
+      "id": "261202_143823",
+      "timestamp": "2026-12-02T14:38:23-05:00",
+      "analyzed_at": "2026-12-02T19:40:24+00:00",
+      "manifest": "data/plots/261202_143823/manifest.json",
+      "storage": "current",
+      "commit": null,
+      "panels": [
+        "A-B",
+        "A-C",
+        "A-D",
+        "B-C",
+        "B-D",
+        "C-D",
+        "A-B-C",
+        "A-B-D",
+        "A-C-D",
+        "B-C-D",
+        "A-B-C-D"
+      ],
+      "summary": true,
+      "format_version": 2
+    },
+    {
+      "id": "261202_143723",
+      "timestamp": "2026-12-02T14:37:23-05:00",
+      "analyzed_at": "2026-12-02T19:39:17+00:00",
+      "manifest": "data/plots/261202_143723/manifest.json",
+      "storage": "current",
+      "commit": null,
+      "panels": [
+        "A-B",
+        "A-C",
+        "A-D",
+        "B-C",
+        "B-D",
+        "C-D",
+        "A-B-C",
+        "A-B-D",
+        "A-C-D",
+        "B-C-D",
+        "A-B-C-D"
+      ],
+      "summary": true,
+      "format_version": 2
+    }
+  ]
+}
