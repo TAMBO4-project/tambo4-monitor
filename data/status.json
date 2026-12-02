@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "observed_dataset": "261202_162754",
+  "observed_dataset": "261202_163238",
   "latest_analyzed": "261202_144218",
   "panels": {
     "A": {
-      "status": "Running",
-      "detail": "receiving_data"
+      "status": "Waiting",
+      "detail": "awaiting_data"
     },
     "B": {
       "status": "Running",
       "detail": "receiving_data"
     },
     "C": {
-      "status": "Waiting",
-      "detail": "awaiting_data"
+      "status": "Running",
+      "detail": "receiving_data"
     },
     "D": {
-      "status": "Waiting",
-      "detail": "awaiting_data"
+      "status": "Running",
+      "detail": "receiving_data"
     }
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "updated_at": "2026-12-02T21:29:18+00:00"
+  "updated_at": "2026-12-02T21:32:40+00:00"
 }
