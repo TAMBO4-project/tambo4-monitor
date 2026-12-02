@@ -4,8 +4,8 @@
   "latest_analyzed": "261202_171513",
   "panels": {
     "A": {
-      "status": "Running",
-      "detail": "receiving_data"
+      "status": "Waiting",
+      "detail": "awaiting_data"
     },
     "B": {
       "status": "Running",
@@ -22,5 +22,5 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "updated_at": "2026-12-02T22:26:42+00:00"
+  "updated_at": "2026-12-02T22:27:27+00:00"
 }
