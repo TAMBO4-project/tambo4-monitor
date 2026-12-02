@@ -4,23 +4,23 @@
   "latest_analyzed": "261202_144218",
   "panels": {
     "A": {
-      "status": "Waiting",
-      "detail": "awaiting_data"
-    },
-    "B": {
       "status": "Running",
       "detail": "receiving_data"
+    },
+    "B": {
+      "status": "Waiting",
+      "detail": "awaiting_data"
     },
     "C": {
       "status": "Running",
       "detail": "receiving_data"
     },
     "D": {
-      "status": "Waiting",
-      "detail": "awaiting_data"
+      "status": "Running",
+      "detail": "receiving_data"
     }
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "updated_at": "2026-12-02T22:00:44+00:00"
+  "updated_at": "2026-12-02T22:01:23+00:00"
 }
