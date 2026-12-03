@@ -6,31 +6,31 @@
     "A": {
       "status": "Stopped",
       "detail": "acquisition_stopped",
-      "observed_at": "2026-12-03T17:58:04+00:00"
+      "observed_at": "2026-12-03T18:03:28+00:00"
     },
     "B": {
       "status": "Stopped",
       "detail": "acquisition_stopped",
-      "observed_at": "2026-12-03T17:58:04+00:00"
+      "observed_at": "2026-12-03T18:03:28+00:00"
     },
     "C": {
       "status": "Stopped",
       "detail": "acquisition_stopped",
-      "observed_at": "2026-12-03T17:58:04+00:00"
+      "observed_at": "2026-12-03T18:03:28+00:00"
     },
     "D": {
       "status": "Stopped",
       "detail": "acquisition_stopped",
-      "observed_at": "2026-12-03T17:58:04+00:00"
+      "observed_at": "2026-12-03T18:03:28+00:00"
     }
   },
   "lifecycle": {
     "state": "Stopped",
-    "session_id": "336088efe33545c8aabd9a22fe1e44b7",
+    "session_id": "b18e21757e5f4eb2a84d39c9791b85d0",
     "source": "supervisor",
     "reason": "normal_shutdown_completed",
     "shutdown_requested": true,
-    "observed_at": "2026-12-03T17:58:04+00:00"
+    "observed_at": "2026-12-03T18:03:28+00:00"
   },
   "freshness": {
     "heartbeat_seconds": 600,
@@ -40,6 +40,6 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "observed_at": "2026-12-03T17:58:04+00:00",
-  "updated_at": "2026-12-03T17:58:11+00:00"
+  "observed_at": "2026-12-03T18:03:28+00:00",
+  "updated_at": "2026-12-03T18:03:29+00:00"
 }
