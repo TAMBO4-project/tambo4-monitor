@@ -1,7 +1,9 @@
 {
   "version": 1,
   "timezone": "America/Lima",
-  "days": {},
+  "days": {
+    "2026-12-03": 1
+  },
   "reset_boundary": {
     "parent_commit": "407ae6777cbdf7336b943402345ddfc4b7f1bcf0",
     "reset_at": "2026-12-03T20:18:39+00:00"
