@@ -5,22 +5,41 @@
   "panels": {
     "A": {
       "status": "Waiting",
-      "detail": "awaiting_data"
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-03T17:57:00+00:00"
     },
     "B": {
-      "status": "Running",
-      "detail": "receiving_data"
+      "status": "Waiting",
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-03T17:57:00+00:00"
     },
     "C": {
-      "status": "Running",
-      "detail": "receiving_data"
+      "status": "Waiting",
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-03T17:57:00+00:00"
     },
     "D": {
-      "status": "Running",
-      "detail": "receiving_data"
+      "status": "Waiting",
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-03T17:57:00+00:00"
     }
+  },
+  "lifecycle": {
+    "state": "Waiting",
+    "session_id": "336088efe33545c8aabd9a22fe1e44b7",
+    "source": "supervisor",
+    "reason": "awaiting_receiver_sync",
+    "shutdown_requested": false,
+    "observed_at": "2026-12-03T17:57:00+00:00"
+  },
+  "freshness": {
+    "heartbeat_seconds": 600,
+    "poll_seconds": 30,
+    "pages_tolerance_seconds": 300,
+    "stale_after_seconds": 960
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "updated_at": "2026-12-02T22:27:27+00:00"
+  "observed_at": "2026-12-03T17:57:00+00:00",
+  "updated_at": "2026-12-03T17:57:00+00:00"
 }
