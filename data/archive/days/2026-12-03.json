@@ -3,6 +3,29 @@
   "date": "2026-12-03",
   "chunks": [
     {
+      "id": "261203_182527",
+      "timestamp": "2026-12-03T18:25:27-05:00",
+      "analyzed_at": "2026-12-03T23:36:13+00:00",
+      "manifest": "data/plots/261203_182527/manifest.json",
+      "storage": "current",
+      "commit": null,
+      "panels": [
+        "A-B",
+        "A-C",
+        "A-D",
+        "B-C",
+        "B-D",
+        "C-D",
+        "A-B-C",
+        "A-B-D",
+        "A-C-D",
+        "B-C-D",
+        "A-B-C-D"
+      ],
+      "summary": true,
+      "format_version": 2
+    },
+    {
       "id": "261203_181527",
       "timestamp": "2026-12-03T18:15:27-05:00",
       "analyzed_at": "2026-12-03T23:26:12+00:00",
