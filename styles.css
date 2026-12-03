@@ -8,7 +8,9 @@
   --green:#27725f;
   --pale:#eaf3ee;
   --amber:#ad7919;
+  --orange:#c25e18;
   --red:#c0524d;
+  --neutral:#65726d;
   --subtle:#f7f9f6;
   --controls:#fdfefd;
   --selected-line:#cbded1;
@@ -35,7 +37,9 @@ body.dark-mode {
   --green:#7bc9a9;
   --pale:#253c32;
   --amber:#e4b75d;
+  --orange:#f09c48;
   --red:#ef8d87;
+  --neutral:#96a39d;
   --subtle:#252925;
   --controls:#222622;
   --selected-line:#476955;
@@ -255,16 +259,62 @@ a {
 }
 .state:before {
   content:"";
-  width:5px;
-  height:5px;
+  width:6px;
+  height:6px;
   border-radius:50%;
   background:currentColor;
+  flex-shrink:0;
 }
 .state.running {
   color:var(--green);
 }
+.state.waiting {
+  color:var(--amber);
+}
+.state.waiting:before {
+  background:transparent;
+  border:1.5px solid currentColor;
+}
+.state.stopping {
+  color:var(--orange);
+}
+.state.stopping:before {
+  border-radius:50%;
+  background:linear-gradient(90deg,currentColor 50%,transparent 50%);
+  border:1px solid currentColor;
+}
+.state.stopped {
+  color:var(--neutral);
+}
+.state.stopped:before {
+  border-radius:1px;
+}
 .state.error {
   color:var(--red);
+  font-weight:600;
+}
+.state.error:before {
+  border-radius:1px;
+  transform:rotate(45deg);
+}
+.state.unknown {
+  color:var(--neutral);
+  font-style:italic;
+}
+.state.unknown:before {
+  content:"?";
+  width:11px;
+  height:11px;
+  border:1px dashed currentColor;
+  border-radius:50%;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:8px;
+  font-style:normal;
+  font-weight:700;
+  line-height:1;
 }
 .muted {
   color:var(--muted);
