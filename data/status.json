@@ -4,33 +4,33 @@
   "latest_analyzed": "261204_102527",
   "panels": {
     "A": {
-      "status": "Running",
-      "detail": "receiving_data",
-      "observed_at": "2026-12-04T15:37:46+00:00"
+      "status": "Stopped",
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-04T15:38:34+00:00"
     },
     "B": {
-      "status": "Running",
-      "detail": "receiving_data",
-      "observed_at": "2026-12-04T15:37:46+00:00"
+      "status": "Stopped",
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-04T15:38:34+00:00"
     },
     "C": {
-      "status": "Running",
-      "detail": "receiving_data",
-      "observed_at": "2026-12-04T15:37:46+00:00"
+      "status": "Stopped",
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-04T15:38:34+00:00"
     },
     "D": {
-      "status": "Running",
-      "detail": "receiving_data",
-      "observed_at": "2026-12-04T15:37:46+00:00"
+      "status": "Stopped",
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-04T15:38:34+00:00"
     }
   },
   "lifecycle": {
-    "state": "Running",
+    "state": "Stopped",
     "session_id": "bdca710942684043868266f5e6065510",
     "source": "supervisor",
-    "reason": "acquiring_data",
-    "shutdown_requested": false,
-    "observed_at": "2026-12-04T15:37:46+00:00"
+    "reason": "normal_shutdown_completed",
+    "shutdown_requested": true,
+    "observed_at": "2026-12-04T15:38:34+00:00"
   },
   "freshness": {
     "heartbeat_seconds": 600,
@@ -40,6 +40,6 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "observed_at": "2026-12-04T15:37:46+00:00",
-  "updated_at": "2026-12-04T15:37:46+00:00"
+  "observed_at": "2026-12-04T15:38:34+00:00",
+  "updated_at": "2026-12-04T15:38:36+00:00"
 }
