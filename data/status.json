@@ -5,22 +5,41 @@
   "panels": {
     "A": {
       "status": "Waiting",
-      "detail": "awaiting_data"
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-04T19:28:56+00:00"
     },
     "B": {
       "status": "Waiting",
-      "detail": "awaiting_data"
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-04T19:28:56+00:00"
     },
     "C": {
       "status": "Waiting",
-      "detail": "awaiting_data"
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-04T19:28:56+00:00"
     },
     "D": {
       "status": "Waiting",
-      "detail": "awaiting_data"
+      "detail": "awaiting_connection",
+      "observed_at": "2026-12-04T19:28:56+00:00"
     }
+  },
+  "lifecycle": {
+    "state": "Waiting",
+    "session_id": "e9931337720d483dbb4a84f00806b142",
+    "source": "supervisor",
+    "reason": "awaiting_receiver_sync",
+    "shutdown_requested": false,
+    "observed_at": "2026-12-04T19:28:56+00:00"
+  },
+  "freshness": {
+    "heartbeat_seconds": 600,
+    "poll_seconds": 30,
+    "pages_tolerance_seconds": 300,
+    "stale_after_seconds": 960
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "updated_at": "2026-12-04T19:26:23+00:00"
+  "observed_at": "2026-12-04T19:28:56+00:00",
+  "updated_at": "2026-12-04T19:28:56+00:00"
 }
