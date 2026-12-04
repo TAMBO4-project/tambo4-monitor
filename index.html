@@ -15,8 +15,8 @@
   </script>
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="app.js?v=8" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="app.js?v=9" defer></script>
 </head>
 <body>
   <script>
@@ -71,7 +71,7 @@
       <section class="viewer card">
         <div class="viewer-heading"><div><span class="eyebrow" data-i18n="analysisWorkspace"></span><h2 id="viewer-title"></h2></div><a id="open-plot" class="outline-button" target="_blank" rel="noopener" hidden><span data-i18n="openPlot"></span><span aria-hidden="true">↗</span></a></div>
         <div class="plot-controls"><button id="scroll-left" class="scroll-button" type="button" data-i18n-aria-label="scrollLeft">‹</button><div id="plot-tabs" class="plot-tabs" role="tablist" data-i18n-aria-label="plots"></div><button id="scroll-right" class="scroll-button" type="button" data-i18n-aria-label="scrollRight">›</button></div>
-        <div class="time-controls"><div class="time-tabs" role="tablist"><button id="latest-tab" type="button" role="tab" aria-selected="true" data-i18n="latest"></button><button id="history-tab" type="button" role="tab" aria-selected="false" aria-expanded="false" aria-controls="history-list" data-i18n="lastDay"></button><button id="calendar-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-controls" data-i18n="calendar"></button><button id="summary-toggle" type="button" aria-pressed="false" data-i18n="summaryView" hidden></button></div><span id="dataset-label" class="dataset-label"></span><div id="history-list" class="history-list" hidden></div></div>
+        <div class="time-controls"><div class="time-tabs" role="tablist"><button id="latest-tab" type="button" role="tab" aria-selected="true" data-i18n="latest"></button><button id="history-tab" type="button" role="tab" aria-selected="false" aria-expanded="false" aria-controls="history-list" data-i18n="lastDay"></button><button id="calendar-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-controls" data-i18n="calendar"></button><button id="coincidence-tab" type="button" role="tab" aria-selected="false" aria-controls="coincidence-panel" data-i18n="coincidenceSummary"></button><button id="summary-toggle" type="button" aria-pressed="false" data-i18n="summaryView" hidden></button></div><span id="dataset-label" class="dataset-label"></span><div id="history-list" class="history-list" hidden></div></div>
         <div id="archive-controls" class="archive-controls" hidden>
           <label><span data-i18n="archiveDate"></span><input id="archive-date" type="date"></label>
           <label><span data-i18n="archiveAvailable"></span><select id="archive-days"></select></label>
@@ -80,6 +80,94 @@
           <p id="archive-status" role="status"></p>
         </div>
         <div class="plot-stage" id="plot-stage"><div id="plot-empty" class="plot-empty"><div class="empty-icon" aria-hidden="true">⌁</div><h3 id="empty-title"></h3><p id="empty-description"></p></div><iframe id="plot-frame" title="" sandbox="allow-scripts allow-downloads" hidden></iframe></div>
+        <section id="coincidence-panel" class="coincidence-panel" hidden>
+          <div class="coinc-toolbar">
+            <div class="coinc-presets" id="coinc-presets" role="group" data-i18n-aria-label="coincPeriodLabel">
+              <button type="button" class="coinc-preset" data-preset="today" data-i18n="coincToday"></button>
+              <button type="button" class="coinc-preset" data-preset="yesterday" data-i18n="coincYesterday"></button>
+              <button type="button" class="coinc-preset" data-preset="last24h" aria-pressed="true" data-i18n="coincLast24h"></button>
+              <button type="button" class="coinc-preset" data-preset="last7d" data-i18n="coincLast7d"></button>
+              <button type="button" class="coinc-preset" data-preset="custom" data-i18n="coincCustom"></button>
+            </div>
+            <div class="coinc-custom-dates" id="coinc-custom-dates" hidden>
+              <label><span data-i18n="coincStartDate"></span><input id="coinc-start-date" type="date"></label>
+              <label><span data-i18n="coincEndDate"></span><input id="coinc-end-date" type="date"></label>
+              <button id="coinc-apply-custom" type="button" class="coinc-btn" data-i18n="coincApply"></button>
+            </div>
+            <div class="coinc-toolbar-actions">
+              <label class="coinc-config-wrap"><span data-i18n="coincConfigFilter"></span><select id="coinc-config-filter"></select></label>
+              <button id="coinc-refresh" type="button" class="coinc-btn" data-i18n="coincRefresh"></button>
+            </div>
+          </div>
+
+          <div id="coinc-banner" class="coinc-banner" role="status" hidden></div>
+          <div id="coinc-mixed-warning" class="coinc-warning" role="alert" hidden></div>
+
+          <div id="coinc-overview" class="coinc-overview"></div>
+          <p id="coinc-boundary-note" class="coinc-note muted"></p>
+
+          <div class="coinc-section">
+            <div class="coinc-section-header">
+              <div>
+                <h3 data-i18n="coincComboHeading"></h3>
+                <p class="coinc-note muted" data-i18n="coincNonExclusiveNote"></p>
+              </div>
+              <div class="coinc-multi-controls">
+                <label class="coinc-check"><input id="coinc-multi-toggle" type="checkbox"><span data-i18n="coincMultiSelect"></span></label>
+                <label id="coinc-match-mode-wrap" class="coinc-inline-select" hidden><span data-i18n="coincMatchRule"></span><select id="coinc-match-mode"><option value="any" data-i18n="coincMatchAny"></option><option value="all" data-i18n="coincMatchAll"></option></select></label>
+              </div>
+            </div>
+            <div id="coinc-combo-groups" class="coinc-combo-groups"></div>
+          </div>
+
+          <div class="coinc-section">
+            <div class="coinc-section-header">
+              <div>
+                <h3 id="coinc-chart-title"></h3>
+                <p id="coinc-chart-subtitle" class="coinc-note muted"></p>
+              </div>
+              <div class="coinc-chart-controls">
+                <button id="coinc-clear-bucket" type="button" class="coinc-btn" hidden data-i18n="coincClearBucket"></button>
+                <label class="coinc-inline-select"><span data-i18n="coincGranularity"></span><select id="coinc-granularity"><option value="auto" data-i18n="coincGranAuto"></option><option value="chunk" data-i18n="coincGranChunk"></option><option value="hour" data-i18n="coincGranHour"></option><option value="day" data-i18n="coincGranDay"></option></select></label>
+              </div>
+            </div>
+            <div class="coinc-chart-box">
+              <svg id="coinc-time-chart" viewBox="0 0 760 175" role="img" data-i18n-aria-label="coincChartAria"></svg>
+              <p id="coinc-chart-empty" class="coinc-chart-empty" hidden></p>
+            </div>
+          </div>
+
+          <div class="coinc-section">
+            <div class="coinc-section-header">
+              <div>
+                <h3 id="coinc-table-title"></h3>
+                <p id="coinc-table-subtitle" class="coinc-note muted"></p>
+              </div>
+              <div class="coinc-table-controls">
+                <label class="coinc-check"><input id="coinc-show-zero" type="checkbox"><span data-i18n="coincShowZero"></span></label>
+                <label class="coinc-inline-input"><span data-i18n="coincMinCount"></span><input id="coinc-min-count" type="number" min="0" step="1" value="1"></label>
+                <label class="coinc-inline-select"><span data-i18n="coincSortBy"></span><select id="coinc-sort"><option value="count_desc" data-i18n="coincSortCount"></option><option value="time_desc" data-i18n="coincSortNewest"></option><option value="time_asc" data-i18n="coincSortOldest"></option></select></label>
+                <button id="coinc-export-csv" type="button" class="coinc-btn coinc-btn-primary" data-i18n="coincExportCsv"></button>
+              </div>
+            </div>
+            <div class="coinc-table-wrap">
+              <table class="coinc-table" id="coinc-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="coincColTime"></th>
+                    <th data-i18n="coincColChunk"></th>
+                    <th data-i18n="coincColCombo"></th>
+                    <th data-i18n="coincColEvents"></th>
+                    <th data-i18n="coincColConfig"></th>
+                    <th data-i18n="coincColAction"></th>
+                  </tr>
+                </thead>
+                <tbody id="coinc-table-body"></tbody>
+              </table>
+              <p id="coinc-table-empty" class="coinc-table-empty" hidden></p>
+            </div>
+          </div>
+        </section>
         <div class="viewer-footer"><span id="plot-caption"></span><span data-i18n="retention"></span></div>
       </section>
     </section>
