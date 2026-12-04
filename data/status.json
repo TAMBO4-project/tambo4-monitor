@@ -1,7 +1,7 @@
 {
   "version": 1,
   "observed_dataset": "261204_161634",
-  "latest_analyzed": null,
+  "latest_analyzed": "261204_144841",
   "panels": {
     "A": {
       "status": "Stopped",
@@ -41,5 +41,5 @@
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
   "observed_at": "2026-12-04T21:17:34+00:00",
-  "updated_at": "2026-12-04T21:17:47+00:00"
+  "updated_at": "2026-12-04T21:18:27+00:00"
 }
