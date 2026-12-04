@@ -1,27 +1,27 @@
 {
   "version": 1,
   "observed_dataset": "261204_050527",
-  "latest_analyzed": "261204_044527",
+  "latest_analyzed": "261204_045527",
   "panels": {
     "A": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-04T10:05:31+00:00"
+      "observed_at": "2026-12-04T10:07:10+00:00"
     },
     "B": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-04T10:05:31+00:00"
+      "observed_at": "2026-12-04T10:07:10+00:00"
     },
     "C": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-04T10:05:31+00:00"
+      "observed_at": "2026-12-04T10:07:10+00:00"
     },
     "D": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-04T10:05:31+00:00"
+      "observed_at": "2026-12-04T10:07:10+00:00"
     }
   },
   "lifecycle": {
@@ -30,7 +30,7 @@
     "source": "supervisor",
     "reason": "acquiring_data",
     "shutdown_requested": false,
-    "observed_at": "2026-12-04T10:05:31+00:00"
+    "observed_at": "2026-12-04T10:07:10+00:00"
   },
   "freshness": {
     "heartbeat_seconds": 600,
@@ -40,6 +40,6 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "observed_at": "2026-12-04T10:05:31+00:00",
-  "updated_at": "2026-12-04T10:05:31+00:00"
+  "observed_at": "2026-12-04T10:07:10+00:00",
+  "updated_at": "2026-12-04T10:07:10+00:00"
 }
