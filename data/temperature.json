@@ -1,6 +1,6 @@
 {
   "version": 1,
   "unit": "celsius",
-  "source_state": "error",
+  "source_state": "waiting",
   "samples": []
 }
