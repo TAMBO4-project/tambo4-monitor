@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "observed_dataset": "261207_170759",
-  "latest_analyzed": null,
+  "observed_dataset": "261207_172257",
+  "latest_analyzed": "261207_170759",
   "panels": {
     "A": {
-      "status": "Waiting",
-      "detail": "connected_awaiting_sync",
-      "observed_at": "2026-12-07T22:22:49+00:00"
+      "status": "Stopped",
+      "detail": "channel_finished",
+      "observed_at": "2026-12-07T22:23:27+00:00"
     },
     "B": {
-      "status": "Waiting",
-      "detail": "connected_awaiting_sync",
-      "observed_at": "2026-12-07T22:22:49+00:00"
+      "status": "Stopped",
+      "detail": "channel_finished",
+      "observed_at": "2026-12-07T22:23:27+00:00"
     },
     "C": {
-      "status": "Waiting",
-      "detail": "connected_awaiting_sync",
-      "observed_at": "2026-12-07T22:22:49+00:00"
+      "status": "Stopped",
+      "detail": "channel_finished",
+      "observed_at": "2026-12-07T22:23:27+00:00"
     },
     "D": {
       "status": "Waiting",
-      "detail": "awaiting_connection",
-      "observed_at": "2026-12-07T22:22:49+00:00"
+      "detail": "awaiting_first_frames",
+      "observed_at": "2026-12-07T22:23:27+00:00"
     }
   },
   "lifecycle": {
     "state": "Waiting",
     "session_id": "b548377cbef14c07800fc04b8a0894b8",
     "source": "supervisor",
-    "reason": "awaiting_receiver_sync",
+    "reason": "acquiring_data",
     "shutdown_requested": false,
-    "observed_at": "2026-12-07T22:22:49+00:00"
+    "observed_at": "2026-12-07T22:23:27+00:00"
   },
   "freshness": {
     "heartbeat_seconds": 600,
@@ -40,6 +40,6 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "observed_at": "2026-12-07T22:22:49+00:00",
-  "updated_at": "2026-12-07T22:22:49+00:00"
+  "observed_at": "2026-12-07T22:23:27+00:00",
+  "updated_at": "2026-12-07T22:23:27+00:00"
 }
