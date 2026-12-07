@@ -5,32 +5,32 @@
   "panels": {
     "A": {
       "status": "Stopped",
-      "detail": "channel_finished",
-      "observed_at": "2026-12-07T22:23:27+00:00"
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-07T22:24:53+00:00"
     },
     "B": {
       "status": "Stopped",
-      "detail": "channel_finished",
-      "observed_at": "2026-12-07T22:23:27+00:00"
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-07T22:24:53+00:00"
     },
     "C": {
       "status": "Stopped",
-      "detail": "channel_finished",
-      "observed_at": "2026-12-07T22:23:27+00:00"
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-07T22:24:53+00:00"
     },
     "D": {
-      "status": "Waiting",
-      "detail": "awaiting_first_frames",
-      "observed_at": "2026-12-07T22:23:27+00:00"
+      "status": "Stopped",
+      "detail": "acquisition_stopped",
+      "observed_at": "2026-12-07T22:24:53+00:00"
     }
   },
   "lifecycle": {
-    "state": "Waiting",
+    "state": "Stopped",
     "session_id": "b548377cbef14c07800fc04b8a0894b8",
     "source": "supervisor",
-    "reason": "acquiring_data",
-    "shutdown_requested": false,
-    "observed_at": "2026-12-07T22:23:27+00:00"
+    "reason": "normal_shutdown_completed",
+    "shutdown_requested": true,
+    "observed_at": "2026-12-07T22:24:53+00:00"
   },
   "freshness": {
     "heartbeat_seconds": 600,
@@ -40,6 +40,6 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "observed_at": "2026-12-07T22:23:27+00:00",
-  "updated_at": "2026-12-07T22:23:27+00:00"
+  "observed_at": "2026-12-07T22:24:53+00:00",
+  "updated_at": "2026-12-07T22:25:07+00:00"
 }
