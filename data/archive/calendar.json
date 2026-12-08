@@ -3,7 +3,7 @@
   "timezone": "America/Lima",
   "days": {
     "2026-12-07": 8,
-    "2026-12-08": 2
+    "2026-12-08": 3
   },
   "reset_boundary": {
     "parent_commit": "6e0cb1f2394914c95834b4bb24163af53bde155c",
