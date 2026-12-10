@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "observed_dataset": "261210_115412",
+  "observed_dataset": "261210_120122",
   "latest_analyzed": "261210_093341",
   "panels": {
     "A": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-10T16:54:42+00:00"
+      "observed_at": "2026-12-10T17:01:53+00:00"
     },
     "B": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-10T16:54:42+00:00"
+      "observed_at": "2026-12-10T17:01:53+00:00"
     },
     "C": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-10T16:54:42+00:00"
+      "observed_at": "2026-12-10T17:01:53+00:00"
     },
     "D": {
       "status": "Running",
       "detail": "receiving_data",
-      "observed_at": "2026-12-10T16:54:42+00:00"
+      "observed_at": "2026-12-10T17:01:53+00:00"
     }
   },
   "lifecycle": {
     "state": "Running",
-    "session_id": "3d795444ff1d452fbd38ce67771c1255",
+    "session_id": "94210821a5624954b02d704a1b1cad98",
     "source": "supervisor",
     "reason": "acquiring_data",
     "shutdown_requested": false,
-    "observed_at": "2026-12-10T16:54:42+00:00"
+    "observed_at": "2026-12-10T17:01:53+00:00"
   },
   "freshness": {
     "heartbeat_seconds": 600,
@@ -40,6 +40,6 @@
   },
   "completion_rule": "next_directory",
   "timezone": "America/Lima",
-  "observed_at": "2026-12-10T16:54:42+00:00",
-  "updated_at": "2026-12-10T16:54:42+00:00"
+  "observed_at": "2026-12-10T17:01:53+00:00",
+  "updated_at": "2026-12-10T17:01:53+00:00"
 }
