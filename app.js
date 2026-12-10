@@ -1,6 +1,19 @@
 /* All dashboard UI copy lives here, including dynamic labels and accessibility text. */
 const i18n = {
 EN: {
+  experimentOverview: "Experiment overview", acquisitionStatus: "Acquisition status", overviewDetectors: "Detector status",
+  latestAnalyzed: "Latest analyzed dataset", todayCoincidences: "Today's coincidences",
+  openLatestAnalysis: "Open latest analysis", viewTodaySummary: "View today's summary",
+  telemetryFresh: "Telemetry fresh", telemetryStale: "Telemetry stale · current acquisition unverified", telemetryUnavailable: "Telemetry unavailable",
+  telemetryTimestamp: "Last telemetry: {time} · America/Lima", lastConfirmed: "Last reported acquisition: {state}",
+  detectorTelemetryScope: "Reported channel states; coincidence counts and temperature do not determine detector health.",
+  publicationTime: "Publication time", analysisCompleted: "Analysis completed", overviewVerified: "Verified", overviewUnverified: "Unverified", overviewInvalid: "Invalid",
+  overviewInclusiveNote: "Inclusive combinations overlap; do not sum them as unique physical events. Exclusive multiplicities are recorded independently.",
+  overviewTemperatureScope: "Published sensor series at recorded timestamps (America/Lima), independent of the selected analysis dataset. The latest reading is not proof of a live sensor.",
+  temperatureReadingTime: "Last published reading: {time}", overviewArchiveChecked: "Archive index fetched: {time} · automatic checks at most every 2 minutes, or after a published-history change.",
+  overviewArchiveUnknown: "Archive freshness unavailable", overviewTodayDate: "{date} · America/Lima · all indexed configurations",
+  overviewArchiveError: "Today's archive index is unavailable. Automatic checks retry within 2 minutes; open today's summary to refresh explicitly.",
+  overviewNoObservedDataset: "Observed acquisition dataset is not specified in this telemetry.", overviewPartialTiming: "Partially invalid timing",
   dataset: "Dataset", datasetSource: "Dataset source", analysisControls: "Chunk analysis controls",
   latestChunk: "Latest chunk", recentChunks: "Recent chunks", selectDate: "Select date",
   followingLatest: "Follows the most recently published analyzed dataset.", recentWindow: "Published analyzed chunks in the existing 24-hour history window. Your selection stays fixed.",
@@ -200,6 +213,19 @@ EN: {
   }
 },
 KO: {
+  experimentOverview: "실험 현황", acquisitionStatus: "데이터 수집 상태", overviewDetectors: "검출기 상태",
+  latestAnalyzed: "최신 분석 데이터", todayCoincidences: "오늘의 동시사건",
+  openLatestAnalysis: "최신 분석 보기", viewTodaySummary: "오늘의 통계 보기",
+  telemetryFresh: "상태 정보 최신", telemetryStale: "오래된 상태 정보 · 현재 수집 상태 미확인", telemetryUnavailable: "상태 정보 확인 불가",
+  telemetryTimestamp: "최근 상태 관측: {time} · America/Lima", lastConfirmed: "마지막 기록된 수집 상태: {state}",
+  detectorTelemetryScope: "게시된 채널 상태입니다. 동시사건 수나 온도만으로 검출기 하드웨어 상태를 판정하지 않습니다.",
+  publicationTime: "게시 시각", analysisCompleted: "분석 완료 시각", overviewVerified: "검증됨", overviewUnverified: "미검증", overviewInvalid: "유효하지 않음",
+  overviewInclusiveNote: "포함 조합은 서로 겹치므로 고유 물리 이벤트 수로 합산하지 않습니다. 배타적 다중도는 별도로 기록된 값입니다.",
+  overviewTemperatureScope: "게시된 센서 시계열과 기록 시각(America/Lima)입니다. 선택한 분석 데이터셋과 별개이며 최근 값만으로 센서의 실시간 동작을 확인할 수 없습니다.",
+  temperatureReadingTime: "최근 게시된 측정값 시각: {time}", overviewArchiveChecked: "Archive 인덱스 조회: {time} · 자동 확인은 최대 2분마다 또는 게시 이력 변경 시 수행합니다.",
+  overviewArchiveUnknown: "Archive 갱신 시각 확인 불가", overviewTodayDate: "{date} · America/Lima · 인덱스의 모든 분석 설정",
+  overviewArchiveError: "오늘의 archive 인덱스를 읽을 수 없습니다. 2분 이내 자동 재시도하거나 오늘의 통계에서 새로고침하세요.",
+  overviewNoObservedDataset: "이 상태 정보에는 현재 수집 데이터셋이 명시되지 않았습니다.", overviewPartialTiming: "일부 타이밍 유효하지 않음",
   dataset: "데이터셋", datasetSource: "데이터셋 출처", analysisControls: "청크 분석 조작",
   latestChunk: "최신 청크", recentChunks: "최근 청크", selectDate: "날짜 선택",
   followingLatest: "가장 최근 게시된 분석 데이터셋을 자동으로 따라갑니다.", recentWindow: "기존 24시간 이력에 게시된 분석 청크입니다. 선택한 청크는 유지됩니다.",
@@ -398,6 +424,19 @@ KO: {
   }
 },
 ES: {
+  experimentOverview: "Estado del experimento", acquisitionStatus: "Estado de adquisición", overviewDetectors: "Estado de detectores",
+  latestAnalyzed: "Último conjunto analizado", todayCoincidences: "Coincidencias de hoy",
+  openLatestAnalysis: "Ver último análisis", viewTodaySummary: "Ver resumen de hoy",
+  telemetryFresh: "Telemetría reciente", telemetryStale: "Telemetría antigua · adquisición actual sin verificar", telemetryUnavailable: "Telemetría no disponible",
+  telemetryTimestamp: "Última telemetría: {time} · America/Lima", lastConfirmed: "Último estado registrado: {state}",
+  detectorTelemetryScope: "Estados de canales publicados; los conteos de coincidencias y la temperatura no determinan la salud del hardware.",
+  publicationTime: "Hora de publicación", analysisCompleted: "Análisis finalizado", overviewVerified: "Verificado", overviewUnverified: "Sin verificar", overviewInvalid: "No válido",
+  overviewInclusiveNote: "Las combinaciones inclusivas se superponen; no las sume como eventos físicos únicos. Las multiplicidades exclusivas se registran por separado.",
+  overviewTemperatureScope: "Serie del sensor publicada con sus marcas de tiempo (America/Lima), independiente del conjunto seleccionado. La última lectura no confirma que el sensor esté activo.",
+  temperatureReadingTime: "Última lectura publicada: {time}", overviewArchiveChecked: "Índice consultado: {time} · comprobación automática como máximo cada 2 minutos o tras cambios del historial publicado.",
+  overviewArchiveUnknown: "Actualización del archivo desconocida", overviewTodayDate: "{date} · America/Lima · todas las configuraciones indexadas",
+  overviewArchiveError: "El índice de hoy no está disponible. Se reintentará en 2 minutos; abra el resumen de hoy para actualizarlo manualmente.",
+  overviewNoObservedDataset: "Esta telemetría no especifica el conjunto en adquisición.", overviewPartialTiming: "Temporización parcialmente no válida",
   dataset: "Conjunto de datos", datasetSource: "Origen del conjunto de datos", analysisControls: "Controles de análisis por bloque",
   latestChunk: "Último bloque", recentChunks: "Bloques recientes", selectDate: "Seleccionar fecha",
   followingLatest: "Sigue el conjunto analizado publicado más reciente.", recentWindow: "Bloques analizados publicados en el historial existente de 24 horas. La selección permanece fija.",
@@ -658,7 +697,7 @@ function applyLanguage(value, persist = true) {
   document.documentElement.dataset.language = language;
   $("language-select").value = language;
   translateUI();
-  renderSelection(); renderStatus(); renderHistory(); renderCalendar(); renderCoincidenceView(); renderViewer(); renderConnection();
+  renderSelection(); renderStatus(); renderHistory(); renderCalendar(); renderCoincidenceView(); renderViewer(); renderConnection(); renderOverview();
   if (persist) {
     try { localStorage.setItem("language", language); } catch { /* Language still works without storage. */ }
   }
@@ -863,9 +902,11 @@ function initialize() {
     renderViewer();
   });
   $("calendar-tab").addEventListener("click", () => { openCalendar(); });
-  document.querySelector(".latest-analysis-link").addEventListener("click", () => {
+  document.querySelector(".latest-analysis-link").addEventListener("click", event => {
+    if (!state.history.datasets.length) { event.preventDefault(); return; }
     leaveCalendar("latest"); state.historyId = null; state.summaryView = false;
   });
+  $("overview-view-today").addEventListener("click", viewTodaySummary);
   initCoincidenceControls();
   $("archive-date").addEventListener("change", event => loadArchiveDay(event.target.value));
   $("archive-version").addEventListener("change", event => chooseArchiveChunk(archive.entry.id, event.target.value));
@@ -944,7 +985,7 @@ function acceptStatusPayload(data) {
 function renderStatus() {
   $("panel-status").replaceChildren();
   const statusNote = $("status-note");
-  $("status-heading").textContent = I18N.channelStatus;
+  $("status-heading").textContent = I18N.overviewDetectors;
   const data = state.status;
   const nowMs = Date.now();
   const obsDate = data ? statusObservationDate(data) : null;
@@ -1030,11 +1071,14 @@ function renderStatus() {
       statusNote.textContent = t("statusError", {time: obsTimeStr});
     } else if (data.observed_dataset) {
       statusNote.textContent = t("statusObserved", {id: data.observed_dataset});
+    } else if (lifecycleRaw) {
+      statusNote.textContent = I18N.overviewNoObservedDataset;
     } else {
       statusNote.textContent = I18N.statusWaiting;
     }
   }
 
+  renderAcquisitionStatus({data, telemetryProblem, isStale, obsDate});
   const displayDate = obsDate || pubDate;
   $("updated-at").textContent = displayDate
     ? t("lastUpdated", {time:formatTime(displayDate, {month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"})})
@@ -1297,13 +1341,15 @@ function getTemperatureChart() {
 }
 function renderTemperature() {
   const chart = getTemperatureChart(), data = state.temperature;
-  const interval = selectedDatasetInterval();
+  const interval = null; // This chart is the published sensor series, not an analysis selection.
   const signature = JSON.stringify([data, state.history.timezone || CONFIG.timezone, interval, language]);
   if (signature === chart.signature) return; // No redraw or animation for identical data.
   chart.signature = signature;
   cancelAnimationFrame(chart.animation);
   const samples = (data?.samples || []).map(row => ({...row, time:+new Date(row.timestamp)}))
     .filter(row => Number.isFinite(row.time) && Number.isFinite(row.celsius)).sort((a,b) => a.time-b.time);
+  $("temperature-graph").hidden = samples.length === 0;
+  $("temperature-reading-time").textContent = samples.length ? t("temperatureReadingTime", {time:overviewTime(samples.at(-1).timestamp)}) : I18N.temperatureEmpty;
   const mock = data?.source_state === "mock";
   const seriesName = mock ? I18N.mockSensor : I18N.pt100;
   $("temperature-badge").textContent = mock ? I18N.mock : data?.source_state === "error" ? I18N.temperatureError : I18N.sensorData;
@@ -1382,6 +1428,7 @@ let refreshing = false;
 async function refresh() {
   if (refreshing || document.hidden) return;
   refreshing = true;
+  let historyChanged = false;
   const requests = ["history_index.json", "status.json", "temperature.json"];
   try {
     const results = await Promise.allSettled(requests.map(async file => {
@@ -1402,6 +1449,7 @@ async function refresh() {
     if (Array.isArray(history?.datasets)) {
       const signature = JSON.stringify(history);
       if (signature !== state.manifestSignature) {
+        historyChanged = true;
         state.manifestSignature = signature; state.history = history;
         if (resetHistory && state.mode !== "calendar") {
           state.mode = "latest"; state.historyId = null; state.plotId = null;
@@ -1420,6 +1468,8 @@ async function refresh() {
     const failed = results.some(result => result.status === "rejected");
     state.connectionFailed = failed;
     renderConnection();
+    overviewDaily.pollReady = true;
+    refreshOverview({historyChanged});
   } finally { refreshing = false; }
 }
 const archive = {calendar:null, date:"", chunks:[], entry:null, manifest:null, message:"archiveChoose", count:null};
@@ -1447,6 +1497,192 @@ async function archiveJson(path, signal) {
   const response = await fetch(CONFIG.dataRoot + "archive/" + path, {signal, cache:"no-cache"});
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
+}
+
+// Shared records stay in the existing calendar/day caches. Only in-flight work
+// and successful fetch timestamps are tracked here; consumers cancel independently.
+const archiveFlights = new Map(), archiveFetchedAt = new Map();
+function archiveResource(path, signal, {force = false} = {}) {
+  if (signal?.aborted) return Promise.reject(signal.reason);
+  const date = /^days\/(\d{4}-\d{2}-\d{2})\.json$/.exec(path)?.[1];
+  const cached = date ? (coinc.dayCache.has(date) ? {version:1, date, chunks:coinc.dayCache.get(date)} : null) : archive.calendar;
+  let flight = archiveFlights.get(path);
+  if (!flight && !force && cached) return Promise.resolve(cached);
+  if (!flight) {
+    const controller = new AbortController();
+    flight = {controller, users:0};
+    const owner = flight;
+    flight.promise = archiveJson(path, AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]))
+      .then(data => {
+        if (controller.signal.aborted) throw controller.signal.reason;
+        if (data.version !== 1 || (date ? data.date !== date || !Array.isArray(data.chunks) : data.timezone !== "America/Lima" || !data.days || typeof data.days !== "object" || Array.isArray(data.days))) throw new Error("Invalid archive index");
+        if (date) coinc.dayCache.set(date, data.chunks);
+        else { archive.calendar = data; coinc.calendar = data; }
+        archiveFetchedAt.set(path, Date.now());
+        return data;
+      }).finally(() => { if (archiveFlights.get(path) === owner) archiveFlights.delete(path); });
+    archiveFlights.set(path, flight);
+  }
+  flight.users++;
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    function finish(error, data) {
+      if (settled) return;
+      settled = true;
+      signal?.removeEventListener("abort", abort);
+      flight.users--;
+      if (!flight.users && archiveFlights.get(path) === flight) {
+        archiveFlights.delete(path); flight.controller.abort();
+      }
+      if (error) reject(error); else resolve(data);
+    }
+    const abort = () => finish(signal.reason);
+    signal?.addEventListener("abort", abort, {once:true});
+    flight.promise.then(data => finish(null, data), error => finish(error));
+  });
+}
+
+const overviewDaily = {date:"", agg:null, loading:false, error:null, lastAttempt:0, historySignature:null, requestId:0, abort:null, pollReady:false};
+const OVERVIEW_ARCHIVE_REFRESH_MS = 120000;
+
+function overviewTime(value) {
+  const date = typeof value === "number" ? new Date(value) : parseStatusTimestamp(value);
+  return date && Number.isFinite(+date) ? measurementLabel({timestamp:date.toISOString()}) : I18N.coincStateUnavailable;
+}
+function overviewQuality(value) {
+  if (value === "verified") return I18N.overviewVerified;
+  if (value === "partial_invalid") return I18N.overviewPartialTiming;
+  if (["unverified", "unverified_calibration", "pending_calibration"].includes(value)) return I18N.overviewUnverified;
+  if (["invalid", "invalid_timing", "partial_invalid"].includes(value)) return I18N.overviewInvalid;
+  return typeof value === "string" && value ? value : I18N.coincStateUnavailable;
+}
+function renderAcquisitionStatus({data, telemetryProblem, isStale, obsDate}) {
+  const raw = data?.lifecycle?.state;
+  const known = SUPPORTED_STATUSES.has(raw);
+  const unavailable = Boolean(telemetryProblem || state.statusError);
+  const current = !unavailable && !isStale && known ? raw.toLowerCase() : "unknown";
+  const label = $("acquisition-state"); label.textContent = I18N[current]; label.dataset.status = current;
+  $("telemetry-freshness").textContent = unavailable ? I18N.telemetryUnavailable : isStale ? I18N.telemetryStale : I18N.telemetryFresh;
+  $("telemetry-observed").textContent = obsDate ? t("telemetryTimestamp", {time:overviewTime(+obsDate)}) : "";
+  $("acquisition-confirmed").textContent = current === "unknown" && known && obsDate
+    ? t("lastConfirmed", {state:I18N[raw.toLowerCase()]}) : "";
+}
+function renderOverviewLatest() {
+  const dataset = state.history.datasets[0]; // Existing latest-loader contract, independent of analysis selection.
+  const metadata = $("overview-latest-metadata"); metadata.replaceChildren();
+  const link = document.querySelector(".latest-analysis-link");
+  link.setAttribute("aria-disabled", String(!dataset));
+  $("overview-latest-identity").textContent = dataset ? `${I18N.measurementTime}: ${measurementLabel(dataset)} · ${dataset.id}` : I18N.noDataset;
+  const analysis = dataset?.analysis || {};
+  $("overview-latest-quality").textContent = !dataset ? "" : analysis.algorithm_revision
+    ? t("recordedRevision", {revision:analysis.algorithm_revision})
+    : `${analysis.analyzer_version === "1.0.0rc3" ? `${I18N.legacyResult} · ` : ""}${I18N.revisionUnknown}`;
+  if (!dataset) return;
+  const add = (label, value) => {
+    if (value === undefined || value === null || value === "") return;
+    const group = element("div"); group.append(element("dt", "", label), element("dd", "", String(value))); metadata.append(group);
+  };
+  add(I18N.analyzerVersion, analysis.analyzer_version);
+  add(I18N.coincidenceWindow, Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0 ? analysis.coincidence_window_ns : null);
+  add(I18N.timingQuality, overviewQuality(analysis.timing_quality));
+  add(I18N.calibrationStatus, overviewQuality(analysis.clock_calibration?.quality_state));
+  if (parseStatusTimestamp(dataset?.analyzed_at)) add(I18N.analysisCompleted, `${overviewTime(dataset.analyzed_at)} · America/Lima`);
+  // Analysis completion is NOT a per-dataset publication timestamp.
+  if (parseStatusTimestamp(dataset?.published_at)) add(I18N.publicationTime, `${overviewTime(dataset.published_at)} · America/Lima`);
+}
+function renderOverviewDaily() {
+  const date = overviewDaily.date || limaToday();
+  $("overview-daily-period").textContent = t("overviewTodayDate", {date});
+  const exclusive = $("overview-exclusive"), inclusive = $("overview-inclusive");
+  exclusive.replaceChildren(); inclusive.replaceChildren();
+  $("overview-daily-coverage").textContent = ""; $("overview-daily-config").textContent = "";
+  const checked = (coinc.dayCache.has(date) ? archiveFetchedAt.get(`days/${date}.json`) : null) || archiveFetchedAt.get("calendar.json");
+  $("overview-archive-freshness").textContent = checked ? t("overviewArchiveChecked", {time:overviewTime(checked)}) : I18N.overviewArchiveUnknown;
+  const message = $("overview-daily-status");
+  if (overviewDaily.loading) { message.textContent = I18N.coincLoading; return; }
+  if (overviewDaily.error) { message.textContent = I18N.overviewArchiveError; return; }
+  if (!overviewDaily.agg) { message.textContent = I18N.coincLoading; return; }
+  // Re-render from the shared index cache if Summary has refreshed it meanwhile.
+  const range = coinc.mod.computePeriodRange("custom", {customStart:date, customEnd:date});
+  const agg = coinc.mod.aggregatePeriod(coinc.dayCache.get(date) || [], range);
+  overviewDaily.agg = agg;
+  message.textContent = !agg.totalChunks ? I18N.coincEmptyNoChunks : !agg.chunksWithAnyAvailable ? I18N.coincNoIndexedCounts
+    : agg.chunksIncomplete ? I18N.coincPartialCounts : "";
+  $("overview-daily-coverage").textContent = `${I18N.coincPublished}: ${agg.totalChunks} · ${t("coincCoverageCounts", {avail:agg.chunksWithAnyAvailable, total:agg.totalChunks, incomplete:agg.chunksIncomplete})}`;
+  const notes = [];
+  if (agg.filteredMixedConfig) notes.push(I18N.coincMixedTotal);
+  if (agg.filteredUnknownConfig || agg.filteredItems.some(item => item.prov.isIncomplete)) notes.push(I18N.coincUnknownTotal);
+  $("overview-daily-config").textContent = notes.length ? notes.join(" · ") : agg.configurations[0]?.label || I18N.coincConfigUnknown;
+  const decorate = (node, stat) => {
+    if (stat.total !== null && stat.availableChunks < agg.totalChunks) node.append(element("small", "", I18N.coincPartialTotal));
+    const states = Object.keys(stat.states || {});
+    if (states.includes("invalid_timing")) node.append(element("small", "", I18N.coincInvalidTiming));
+    if (states.some(s => ["unverified_calibration", "pending_calibration"].includes(s))) node.append(element("small", "", I18N.coincUnverified));
+    if (states.includes("malformed")) node.append(element("small", "", I18N.coincStateMalformed));
+  };
+  for (const n of [2,3,4]) {
+    const stat = agg.exclusiveStats[n], card = element("div", "overview-exclusive-card");
+    card.dataset.multiplicity = String(n);
+    card.append(element("span", "", t("coincExclusiveFold", {n})), element("strong", "", stat.total === null ? I18N.coincStateUnavailable : String(stat.total)),
+      element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    decorate(card, stat); exclusive.append(card);
+  }
+  for (const combo of coinc.mod.ALL_COMBOS) {
+    const stat = agg.comboStats[combo], pair = element("div"); pair.dataset.combo = combo;
+    pair.append(element("dt", "", combo), element("dd", "", stat.total === null ? I18N.coincStateUnavailable : String(stat.total)),
+      element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    decorate(pair, stat); inclusive.append(pair);
+  }
+}
+function renderOverview() {
+  renderOverviewLatest(); renderOverviewDaily(); renderTemperature();
+}
+async function refreshOverview({historyChanged = false} = {}) {
+  if (state.page !== "overview" || !overviewDaily.pollReady) return;
+  renderOverviewLatest();
+  const date = limaToday(), now = Date.now();
+  const changed = Boolean(overviewDaily.lastAttempt && (historyChanged || overviewDaily.historySignature !== state.manifestSignature));
+  const rollover = Boolean(overviewDaily.date && overviewDaily.date !== date);
+  const due = !overviewDaily.lastAttempt || now - overviewDaily.lastAttempt >= OVERVIEW_ARCHIVE_REFRESH_MS;
+  if (overviewDaily.loading && !rollover && !changed) return;
+  if (!changed && !rollover && !due) {
+    // A successful explicit Summary refresh can also recover the Overview view,
+    // without issuing another request or changing the Summary query selection.
+    if (overviewDaily.error && coinc.mod && coinc.dayCache.has(date) && archiveFetchedAt.get(`days/${date}.json`) > overviewDaily.lastAttempt) {
+      overviewDaily.error = null;
+      overviewDaily.agg = coinc.mod.aggregatePeriod(coinc.dayCache.get(date), coinc.mod.computePeriodRange("custom", {customStart:date, customEnd:date}));
+    }
+    renderOverviewDaily(); return;
+  }
+  overviewDaily.abort?.abort();
+  const controller = new AbortController(), request = ++overviewDaily.requestId;
+  Object.assign(overviewDaily, {abort:controller, date, loading:true, error:null, agg:null, lastAttempt:now, historySignature:state.manifestSignature});
+  renderOverviewDaily();
+  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]);
+  const active = () => request === overviewDaily.requestId && !signal.aborted;
+  try {
+    const mod = await getCoincModule();
+    if (!active()) return;
+    const force = changed || rollover || now - (archiveFetchedAt.get("calendar.json") || 0) >= OVERVIEW_ARCHIVE_REFRESH_MS;
+    const calendar = await archiveResource("calendar.json", signal, {force});
+    if (!active()) return;
+    if (Number(calendar.days[date]) > 0) await archiveResource(`days/${date}.json`, signal, {force:force || now - (archiveFetchedAt.get(`days/${date}.json`) || 0) >= OVERVIEW_ARCHIVE_REFRESH_MS});
+    if (!active()) return;
+    if (!(Number(calendar.days[date]) > 0)) coinc.dayCache.delete(date);
+    const range = mod.computePeriodRange("custom", {customStart:date, customEnd:date});
+    overviewDaily.agg = mod.aggregatePeriod(coinc.dayCache.get(date) || [], range);
+    overviewDaily.loading = false;
+  } catch (error) {
+    if (request !== overviewDaily.requestId || controller.signal.aborted) return;
+    overviewDaily.loading = false; overviewDaily.error = "coincFailed";
+  }
+  if (request === overviewDaily.requestId) renderOverviewDaily();
+}
+async function viewTodaySummary() {
+  const mod = await getCoincModule();
+  coinc.summaryMode = "daily"; coinc.dailyDate = mod.limaDateString(); coinc.bucketFilter = null;
+  location.hash = "coincidence-summary";
+  loadCoincidencePeriod();
 }
 
 function limaToday() {
@@ -1501,7 +1737,7 @@ async function openCalendar() {
   archive.message = "archiveLoading";
   archiveUpdate();
   try {
-    const calendar = await archiveJson("calendar.json", request.signal);
+    const calendar = await archiveResource("calendar.json", request.signal);
     if (!request.active()) return;
     if (calendar.version !== 1 || calendar.timezone !== "America/Lima" || !calendar.days) {
       throw new Error("Invalid archive calendar");
@@ -1535,7 +1771,7 @@ async function loadArchiveDay(date) {
   archiveUpdate();
   if (archive.message !== "archiveLoading") return;
   try {
-    const day = await archiveJson(`days/${date}.json`, request.signal);
+    const day = await archiveResource(`days/${date}.json`, request.signal);
     if (!request.active()) return;
     if (day.version !== 1 || day.date !== date || !Array.isArray(day.chunks)) throw new Error("Invalid archive day");
     archive.chunks = [...day.chunks].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
@@ -1753,7 +1989,7 @@ function applyRoute() {
   });
   showHistory(false);
   if (page === "analysis") { renderCalendar(); renderViewer(); }
-  if (page === "overview") renderTemperature();
+  if (page === "overview") { renderOverview(); refreshOverview(); }
   if (page === "coincidence-summary") openCoincidenceSummary();
   // Move focus out of the view that has just become hidden.
   if (previous !== page && document.activeElement?.closest("[data-primary-view][hidden]")) {
@@ -1823,7 +2059,7 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
   try {
     if (!coinc.calendar && archive.calendar) coinc.calendar = archive.calendar;
     if (forceRefresh || !coinc.calendar) {
-      const cal = await archiveJson("calendar.json", signal);
+      const cal = await archiveResource("calendar.json", signal, {force:forceRefresh});
       if (!isActive()) return;
       if (cal.version !== 1 || cal.timezone !== "America/Lima" || !cal.days) {
         throw new Error("Invalid archive calendar");
@@ -1840,7 +2076,7 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
 
     if (missingDates.length) {
       const outcomes = await mod.mapWithConcurrency(missingDates, 4, async date => {
-        const day = await archiveJson(`days/${date}.json`, signal);
+        const day = await archiveResource(`days/${date}.json`, signal, {force:forceRefresh});
         if (day.version !== 1 || day.date !== date || !Array.isArray(day.chunks)) {
           throw new Error(`Invalid archive day: ${date}`);
         }

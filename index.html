@@ -15,8 +15,8 @@
   </script>
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script src="app.js?v=12" defer></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="app.js?v=13" defer></script>
 </head>
 <body>
   <script>
@@ -42,25 +42,48 @@
       <a id="coincidence-tab" href="#coincidence-summary" data-page="coincidence-summary" data-i18n="coincidenceSummary"></a>
     </nav>
     <section id="overview-view" data-primary-view="overview" aria-labelledby="overview-heading">
-      <h2 id="overview-heading" class="page-heading" data-i18n="overviewPage"></h2>
-    <section class="overview">
-      <div class="brand card">
-        <div class="logo-box"><img id="logo" src="assets/logo-placeholder.svg" alt="" data-i18n-alt="logoAlt"></div>
-        <h1 data-i18n="title"></h1><p data-i18n="subtitle"></p>
-        <span class="brand-caption" data-i18n="instrument"></span>
+      <div class="overview-brand"><img id="logo" src="assets/logo-placeholder.svg" alt="" data-i18n-alt="logoAlt"><h2 id="overview-heading" data-i18n="experimentOverview"></h2></div>
+      <div class="overview-status-row">
+        <section class="overview-section card" aria-labelledby="acquisition-heading">
+          <h3 id="acquisition-heading" data-i18n="acquisitionStatus"></h3>
+          <strong id="acquisition-state" class="acquisition-state" role="status"></strong>
+          <p id="telemetry-freshness"></p>
+          <p id="telemetry-observed" class="muted"></p>
+          <p id="acquisition-confirmed" class="muted"></p>
+          <p class="muted status-note" id="status-note" role="status"></p>
+        </section>
+        <section class="overview-section card" aria-labelledby="status-heading">
+          <h3 id="status-heading" data-i18n="overviewDetectors"></h3>
+          <div id="panel-status" class="status-grid"></div>
+          <p class="muted" data-i18n="detectorTelemetryScope"></p>
+        </section>
       </div>
-      <section class="status-board card">
-        <div class="section-heading"><h2 id="status-heading" data-i18n="channelStatus"></h2><span class="section-number">01</span></div>
-        <div id="panel-status" class="status-grid"></div>
-        <p class="muted status-note" id="status-note"></p>
+      <section class="overview-section card" aria-labelledby="latest-overview-heading">
+        <div class="overview-section-heading"><h3 id="latest-overview-heading" data-i18n="latestAnalyzed"></h3><a class="outline-button latest-analysis-link" href="#analysis" data-i18n="openLatestAnalysis"></a></div>
+        <p id="overview-latest-identity"></p>
+        <p id="overview-latest-quality" class="muted"></p>
+        <dl id="overview-latest-metadata" class="overview-metadata"></dl>
       </section>
-      <section class="temperature card">
-        <div class="section-heading"><h2 data-i18n="temperature"></h2><div class="chart-heading"><span id="temperature-badge" class="badge"></span><span class="section-number">02</span></div></div>
-        <div class="temperature-body"><div class="temperature-stat"><span id="temperature-value">—</span><span class="unit" data-i18n="celsius"></span><p data-i18n="lastReading"></p></div><div class="chart-wrap"><svg id="temperature-chart" viewBox="0 0 640 148" role="img" data-i18n-aria-label="temperaturePeriod"></svg><span id="chart-empty" class="chart-empty"></span></div></div>
+      <section class="overview-section card" aria-labelledby="overview-daily-heading">
+        <div class="overview-section-heading"><h3 id="overview-daily-heading" data-i18n="todayCoincidences"></h3><button id="overview-view-today" type="button" class="outline-button" data-i18n="viewTodaySummary"></button></div>
+        <p id="overview-daily-period" class="muted"></p>
+        <p id="overview-daily-status" role="status"></p>
+        <p id="overview-daily-coverage"></p>
+        <p id="overview-daily-config" class="muted"></p>
+        <div id="overview-exclusive" class="overview-exclusive" role="group" data-i18n-aria-label="coincExclusive"></div>
+        <h4 data-i18n="coincInclusive"></h4>
+        <dl id="overview-inclusive" class="overview-inclusive"></dl>
+        <p class="muted" data-i18n="overviewInclusiveNote"></p>
+        <p class="muted" data-i18n="coincBoundaryNote"></p>
+        <p id="overview-archive-freshness" class="muted"></p>
+      </section>
+      <details id="overview-temperature" class="overview-section card">
+        <summary><span data-i18n="temperature"></span><span id="temperature-badge" class="badge"></span><span id="temperature-value">&#8212;</span><span data-i18n="celsius"></span></summary>
+        <p id="temperature-scope" class="muted" data-i18n="overviewTemperatureScope"></p>
+        <p id="temperature-reading-time" class="muted"></p>
+        <div id="temperature-graph" class="temperature-body"><div class="chart-wrap"><svg id="temperature-chart" viewBox="0 0 640 148" role="img" data-i18n-aria-label="temperaturePeriod"></svg><span id="chart-empty" class="chart-empty"></span></div></div>
         <div class="chart-footer"><span id="temperature-legend"></span><span id="temperature-caption"></span></div>
-      </section>
-    </section>
-      <a class="outline-button latest-analysis-link" href="#analysis" data-i18n="latestAnalysis"></a>
+      </details>
     </section>
     <section id="analysis-view" data-primary-view="analysis" aria-labelledby="analysis-heading" hidden>
       <h2 id="analysis-heading" class="page-heading" data-i18n="analysisPage"></h2>

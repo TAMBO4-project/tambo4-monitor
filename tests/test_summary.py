@@ -67,6 +67,9 @@ class DailyPeriodSummaryTests(unittest.TestCase):
                                   ('temperature.json', {'samples':[], 'source_state':'waiting'})]:
             (data/filename).write_text(json.dumps(payload), encoding='utf-8')
         # Drill-down uses a real sandboxed iframe with a minimal Plotly readiness stub.
+        (data/'assets').mkdir(exist_ok=True)
+        bundle = 'plotly-1.0.0-' + 'e'*64 + '.min.js'
+        (data/'assets'/bundle).write_text('window.Plotly={newPlot(el){el.className="plotly-graph-div";el._fullLayout={}},relayout(){return Promise.resolve()}};',encoding='utf-8')
         for item in (a,b,zero):
             directory=data/'plots'/item['id']
             (directory/'A-D').mkdir(parents=True)
@@ -74,7 +77,7 @@ class DailyPeriodSummaryTests(unittest.TestCase):
             manifest={'id':item['id'], 'timestamp':item['timestamp'], 'panel_sets':{'A-D':{'state':'ready','plots':[plot]}},
                       'summary':{'plots':[plot]}}
             (directory/'manifest.json').write_text(json.dumps(manifest),encoding='utf-8')
-            (directory/'A-D/adc_peak.html').write_text('<div id="p"></div><script>window.Plotly={newPlot(){p.className="plotly-graph-div";p._fullLayout={}},relayout(){return Promise.resolve()}}; Plotly.newPlot();</script>',encoding='utf-8')
+            (directory/'A-D/adc_peak.html').write_text(f'<script src="../../../assets/{bundle}"></script><div id="p"></div><script>Plotly.newPlot(document.getElementById("p"),[],{{}});</script>',encoding='utf-8')
         owner = self
 
         class Handler(SimpleHTTPRequestHandler):
@@ -119,9 +122,9 @@ class DailyPeriodSummaryTests(unittest.TestCase):
                 tab.subscribe('Runtime.exceptionThrown',error)
                 await tab.send_command('Runtime.enable')
                 await tab.send_command('Page.enable')
-                await tab.send_command('Page.addScriptToEvaluateOnNewDocument',params={'source':CLOCK})
+                await tab.send_command('Page.addScriptToEvaluateOnNewDocument',params={'source':getattr(self, 'clock_script', CLOCK)})
                 await tab.send_command('Emulation.setDeviceMetricsOverride',params={'width':1280,'height':900,'deviceScaleFactor':1,'mobile':False})
-                await tab.send_command('Page.navigate',params={'url':f'http://127.0.0.1:{self.server.server_port}/#coincidence-summary'})
+                await tab.send_command('Page.navigate',params={'url':f'http://127.0.0.1:{self.server.server_port}/#{getattr(self, "start_route", "coincidence-summary")}'})
                 async def ev(js):
                     r=await tab.send_command('Runtime.evaluate',params={'expression':js,'awaitPromise':True,'returnByValue':True})
                     self.assertNotIn('exceptionDetails',r.get('result',{}),r)
@@ -131,7 +134,7 @@ class DailyPeriodSummaryTests(unittest.TestCase):
                         if await ev(js): return
                         await asyncio.sleep(.03)
                     self.fail('Timed out waiting for '+js)
-                await wait('typeof coinc !== "undefined" && coinc.lastAgg !== null && !coinc.loading')
+                await wait('typeof overviewDaily !== "undefined" && overviewDaily.agg !== null && !overviewDaily.loading' if getattr(self, 'start_route', '') == 'overview' else 'typeof coinc !== "undefined" && coinc.lastAgg !== null && !coinc.loading')
                 await callback(tab,ev,wait)
                 self.assertEqual(errors,[])
         asyncio.run(run())

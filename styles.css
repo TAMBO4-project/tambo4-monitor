@@ -1612,3 +1612,58 @@ body.dark-mode #coincidence-panel { --summary-accent: #bdd4f0; }
   #analysis-view dd { margin-bottom: 6px; }
   #analysis-view .chip { min-height: 40px; min-width: 46px; }
 }
+/* UI-4: monitoring first; branding and temperature remain compact. */
+#overview-view { display: grid; gap: 14px; }
+#overview-view .overview-brand { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+#overview-view .overview-brand img { width: 105px; height: 40px; object-fit: contain; }
+#overview-view .overview-brand h2 { margin: 0; font-size: 21px; }
+#overview-view .overview-status-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#overview-view .overview-section { padding: 16px 20px; min-width: 0; }
+#overview-view h3 { margin: 0 0 10px; font-size: 14px; }
+#overview-view h4 { margin: 12px 0 8px; font-size: 12px; }
+#overview-view p { margin: 6px 0; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+#overview-view p.muted, #overview-view small { font-size: 11px; }
+#overview-view .acquisition-state { display: block; font-size: 27px; color: var(--ink); }
+#overview-view .acquisition-state[data-status=running] { color: var(--green); }
+#overview-view .acquisition-state[data-status=error] { color: var(--red); }
+#overview-view .acquisition-state[data-status=waiting], #overview-view .acquisition-state[data-status=stopping] { color: var(--amber); }
+#overview-view .status-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#overview-view .status-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; }
+#overview-view .overview-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 15px; }
+#overview-view .overview-section-heading h3 { margin: 0; }
+#overview-view .outline-button { font-size: 12px; padding: 8px 12px; min-height: 36px; background: var(--surface); white-space: normal; }
+#overview-view a[aria-disabled=true] { opacity: .5; }
+#overview-view .overview-metadata { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 20px; font-size: 12px; margin: 12px 0 0; }
+#overview-view dt { color: var(--muted); font-size: 11px; }
+#overview-view dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+#overview-view .overview-exclusive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+#overview-view .overview-exclusive-card { display: flex; flex-direction: column; gap: 4px; padding: 12px; background: var(--subtle); border: 1px solid var(--line); border-radius: 5px; font-size: 12px; }
+#overview-view .overview-exclusive-card strong { font-size: 24px; color: var(--ink); overflow-wrap: anywhere; }
+#overview-view .overview-exclusive-card small { color: var(--muted); }
+#overview-view .overview-inclusive { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px 16px; margin: 0 0 12px; }
+#overview-view .overview-inclusive > div { border-bottom: 1px solid var(--line); padding: 5px 0; min-width: 0; }
+#overview-view .overview-inclusive dd { font-size: 16px; font-weight: 600; }
+#overview-view .overview-inclusive small { display: block; color: var(--muted); }
+#overview-view #overview-daily-status { color: var(--badge-ink); }
+#overview-view #overview-temperature > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; cursor: pointer; font-size: 13px; }
+#overview-view #overview-temperature > summary::before { content: '+'; font-size: 18px; }
+#overview-view #overview-temperature[open] > summary::before { content: '-'; }
+#overview-view #temperature-value { margin-left: auto; font-size: 20px; }
+#overview-view .temperature-body { display: block; margin-top: 10px; }
+#overview-view .chart-wrap { height: 148px; }
+#overview-view :is(button, a, summary):focus-visible { outline: 2px solid #6f8aa8; outline-offset: 2px; }
+@media (max-width: 650px) {
+  #overview-view .overview-status-row { grid-template-columns: 1fr; }
+  #overview-view .overview-section { padding: 13px; }
+  #overview-view .overview-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #overview-view .overview-inclusive { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #overview-view .overview-exclusive { gap: 6px; }
+  #overview-view .overview-exclusive-card { padding: 8px; font-size: 11px; }
+  #overview-view .overview-exclusive-card strong { font-size: 19px; }
+  #overview-view .overview-brand { gap: 12px; }
+  #overview-view .overview-brand img { width: 80px; }
+  #overview-view .overview-brand h2 { font-size: 18px; }
+  #overview-view .status-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  #overview-view .status-item { padding: 8px 6px; }
+  #overview-view .state { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
