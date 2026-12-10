@@ -2,7 +2,7 @@
   "version": 1,
   "timezone": "America/Lima",
   "retention_hours": 24,
-  "latest": "261210_073341",
+  "latest": "261210_083341",
   "panel_sets": [
     "A",
     "B",
@@ -21,6 +21,311 @@
     "A-B-C-D"
   ],
   "datasets": [
+    {
+      "id": "261210_083341",
+      "timestamp": "2026-12-10T08:33:41-05:00",
+      "analyzed_at": "2026-12-10T14:35:05+00:00",
+      "analysis_source": "chunk-merged",
+      "valid_channels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "panel_sets": {
+        "A": {
+          "state": "unavailable",
+          "reason": "not_analyzed",
+          "plots": []
+        },
+        "B": {
+          "state": "unavailable",
+          "reason": "not_analyzed",
+          "plots": []
+        },
+        "C": {
+          "state": "unavailable",
+          "reason": "not_analyzed",
+          "plots": []
+        },
+        "D": {
+          "state": "unavailable",
+          "reason": "not_analyzed",
+          "plots": []
+        },
+        "A-B": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 61
+        },
+        "A-C": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 1
+        },
+        "A-D": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 20
+        },
+        "B-C": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 1
+        },
+        "B-D": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 41
+        },
+        "C-D": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 10
+        },
+        "A-B-C": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 0
+        },
+        "A-B-D": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 17
+        },
+        "A-C-D": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 0
+        },
+        "B-C-D": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 0
+        },
+        "A-B-C-D": {
+          "state": "ready",
+          "plots": [
+            {
+              "id": "adc_peak",
+              "filename": "adc_peak.html"
+            },
+            {
+              "id": "charge",
+              "filename": "charge.html"
+            },
+            {
+              "id": "time_difference",
+              "filename": "time_difference.html"
+            },
+            {
+              "id": "waveforms",
+              "filename": "waveforms.html"
+            }
+          ],
+          "events": 0
+        }
+      },
+      "summary": {
+        "state": "ready",
+        "plots": [
+          {
+            "id": "coincidence_totals",
+            "filename": "coincidence_totals.html"
+          },
+          {
+            "id": "coincidences_by_chunk",
+            "filename": "coincidences_by_chunk.html"
+          }
+        ]
+      },
+      "analysis": {
+        "analyzer_version": "1.0.0rc3",
+        "baseline_mode": "calculate",
+        "baselines_adc": {
+          "A": 73.75961538461539,
+          "B": 21.789473684210527,
+          "C": 48.9,
+          "D": 80.79086538461539
+        },
+        "coincidence_window_ns": 210.0,
+        "coincidence_mode": "all"
+      },
+      "acquisition": {
+        "configured_chunk_size_seconds": 3600,
+        "measured_duration_seconds": 3607.938842
+      }
+    },
     {
       "id": "261210_073341",
       "timestamp": "2026-12-10T07:33:41-05:00",
@@ -7339,311 +7644,6 @@
       "acquisition": {
         "configured_chunk_size_seconds": 3600,
         "measured_duration_seconds": 3601.517551
-      }
-    },
-    {
-      "id": "261209_073341",
-      "timestamp": "2026-12-09T07:33:41-05:00",
-      "analyzed_at": "2026-12-09T13:35:38+00:00",
-      "analysis_source": "chunk-merged",
-      "valid_channels": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      "panel_sets": {
-        "A": {
-          "state": "unavailable",
-          "reason": "not_analyzed",
-          "plots": []
-        },
-        "B": {
-          "state": "unavailable",
-          "reason": "not_analyzed",
-          "plots": []
-        },
-        "C": {
-          "state": "unavailable",
-          "reason": "not_analyzed",
-          "plots": []
-        },
-        "D": {
-          "state": "unavailable",
-          "reason": "not_analyzed",
-          "plots": []
-        },
-        "A-B": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 91
-        },
-        "A-C": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 36
-        },
-        "A-D": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 41
-        },
-        "B-C": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 62
-        },
-        "B-D": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 53
-        },
-        "C-D": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 20
-        },
-        "A-B-C": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 24
-        },
-        "A-B-D": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 30
-        },
-        "A-C-D": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 16
-        },
-        "B-C-D": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 18
-        },
-        "A-B-C-D": {
-          "state": "ready",
-          "plots": [
-            {
-              "id": "adc_peak",
-              "filename": "adc_peak.html"
-            },
-            {
-              "id": "charge",
-              "filename": "charge.html"
-            },
-            {
-              "id": "time_difference",
-              "filename": "time_difference.html"
-            },
-            {
-              "id": "waveforms",
-              "filename": "waveforms.html"
-            }
-          ],
-          "events": 15
-        }
-      },
-      "summary": {
-        "state": "ready",
-        "plots": [
-          {
-            "id": "coincidence_totals",
-            "filename": "coincidence_totals.html"
-          },
-          {
-            "id": "coincidences_by_chunk",
-            "filename": "coincidences_by_chunk.html"
-          }
-        ]
-      },
-      "analysis": {
-        "analyzer_version": "1.0.0rc3",
-        "baseline_mode": "calculate",
-        "baselines_adc": {
-          "A": 73.78947368421052,
-          "B": 57.142857142857146,
-          "C": 97.47222222222223,
-          "D": 83.08333333333333
-        },
-        "coincidence_window_ns": 210.0,
-        "coincidence_mode": "all"
-      },
-      "acquisition": {
-        "configured_chunk_size_seconds": 3600,
-        "measured_duration_seconds": 3601.461527
       }
     }
   ]
