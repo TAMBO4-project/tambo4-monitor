@@ -175,22 +175,45 @@ export async function mapWithConcurrency(items, limit, worker) {
 
 export function getChunkComboInfo(entry, combo) {
   if (!entry || typeof entry !== "object") return { count: null, state: "malformed" };
+  const explicitState = entry.coincidence_count_states?.[combo];
+  const quality = countQuality(entry);
+  if (explicitState !== undefined && explicitState !== "available") {
+    const known = ["not_analyzed", "unavailable", "malformed", "unverified_calibration", "pending_calibration", "invalid_timing"];
+    return {count: null, state: known.includes(explicitState) ? explicitState : "malformed"};
+  }
+  if (quality) return { count: null, state: quality };
   const map = entry.coincidence_counts;
   if (!map || typeof map !== "object" || Array.isArray(map)) {
-    return { count: null, state: "unavailable" };
+    return { count: null, state: map === null || map === undefined ? "unavailable" : "malformed" };
   }
-  const explicitState = entry.coincidence_count_states?.[combo];
   const raw = Object.hasOwn(map, combo) ? map[combo] : undefined;
-  if (typeof raw === "number" && Number.isInteger(raw) && raw >= 0) {
+  if (typeof raw === "number" && Number.isSafeInteger(raw) && raw >= 0) {
     return { count: raw, state: "available" };
-  }
-  if (explicitState === "not_analyzed" || explicitState === "unavailable" || explicitState === "malformed") {
-    return { count: null, state: explicitState };
   }
   if (raw === null || raw === undefined) {
     return { count: null, state: "unavailable" };
   }
   return { count: null, state: "malformed" };
+}
+
+// An indexed per-combination state is authoritative. Partial-invalid quality is
+// combination-specific: preserve its valid combinations, rather than rejecting all.
+function countQuality(entry) {
+  const quality = entry?.analysis?.timing_quality;
+  if (["unverified", "unverified_calibration", "pending_calibration"].includes(quality)) return "unverified_calibration";
+  if (["invalid", "invalid_timing"].includes(quality)) return "invalid_timing";
+  return null;
+}
+
+export function getExclusiveInfo(entry, multiplicity) {
+  const quality = countQuality(entry);
+  if (quality) return {count: null, state: quality};
+  const map = entry?.exclusive_multiplicity;
+  if (map === undefined || map === null) return {count: null, state: "unavailable"};
+  if (typeof map !== "object" || Array.isArray(map)) return {count: null, state: "malformed"};
+  const raw = map[String(multiplicity)];
+  if (raw === undefined || raw === null) return {count: null, state: "unavailable"};
+  return Number.isSafeInteger(raw) && raw >= 0 ? {count: raw, state: "available"} : {count: null, state: "malformed"};
 }
 
 export function chunkProvenance(entry) {
@@ -210,25 +233,33 @@ export function chunkProvenance(entry) {
   const validChannels = an && Array.isArray(an.valid_channels)
     ? [...new Set(an.valid_channels.filter(c => ["A", "B", "C", "D"].includes(c)))].sort() : null;
 
-  const isUnknown = win === null && mode === null && baseline === null && version === null;
-  const key = isUnknown
+  const revision = typeof an?.algorithm_revision === "string" ? an.algorithm_revision.trim() || null : null;
+  const timing = typeof an?.timing_quality === "string" ? an.timing_quality.trim() || null : null;
+  const isUnknown = win === null && mode === null && baseline === null && version === null && revision === null;
+  const key = isUnknown && timing === null && chunkSec === null && validChannels === null
     ? "unknown"
-    : JSON.stringify([win, mode, baseline, baselineVal, version, chunkSec]);
+    : JSON.stringify([win, mode, baseline, baselineVal, version, chunkSec, revision, timing, validChannels]);
   const parts = [];
   if (win !== null) parts.push(`±${win} ns`);
   if (mode) parts.push(mode);
   if (baseline) parts.push(baseline === "constant" && baselineVal !== null ? `${baseline}(${baselineVal})` : baseline);
   if (version) parts.push(version);
+  if (revision) parts.push(revision);
+  if (timing) parts.push(timing);
+  if (validChannels) parts.push(validChannels.join("+"));
   if (chunkSec !== null) parts.push(`${chunkSec}s`);
   return {
     key,
     isUnknown,
+    isIncomplete: [win, mode, baseline, version, revision, timing].some(value => value === null) || (baseline === "constant" && baselineVal === null),
     label: parts.length ? parts.join(" · ") : "Unknown",
     coincidence_window_ns: win,
     coincidence_mode: mode,
     baseline_mode: baseline,
     baseline_value_adc: baselineVal,
     analyzer_version: version,
+    algorithm_revision: revision,
+    timing_quality: timing,
     configured_chunk_size_seconds: chunkSec,
     valid_channels: validChannels,
   };
@@ -256,7 +287,9 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
     const tsMs = parseChunkTimestampMs(entry);
     if (!Number.isFinite(tsMs)) continue;
     if (range?.valid && (tsMs < range.startMs || tsMs > range.endMs)) continue;
-    if (!seen.has(entry.id)) {
+    // The current indexed publication supersedes a historical storage reference
+    // for the same chunk; references never represent additional observations.
+    if (!seen.has(entry.id) || (entry.storage === "current" && seen.get(entry.id).entry.storage !== "current")) {
       seen.set(entry.id, { entry, tsMs, prov: chunkProvenance(entry) });
     }
   }
@@ -293,6 +326,7 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
       unavailableChunks: 0,
       notAnalyzedChunks: 0,
       malformedChunks: 0,
+      states: {},
     };
   }
 
@@ -315,6 +349,7 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
         st.total = (st.total ?? 0) + info.count;
         if (info.count >= 1) st.matchingChunks += 1;
       } else {
+        st.states[info.state] = (st.states[info.state] || 0) + 1;
         allAvail = false;
         if (info.state === "not_analyzed") {
           st.notAnalyzedChunks += 1;
@@ -333,6 +368,22 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
     if (allAvail) chunksFullyAvailable += 1;
     if (anyUnavail) chunksWithUnavailable += 1;
     if (anyMalformed) chunksWithMalformed += 1;
+  }
+
+  const exclusiveStats = {};
+  for (const multiplicity of [2, 3, 4]) {
+    const stat = {total: null, availableChunks: 0, unavailableChunks: 0, states: {}};
+    for (const item of filteredItems) {
+      const info = getExclusiveInfo(item.entry, multiplicity);
+      if (info.state === "available") {
+        stat.total = (stat.total ?? 0) + info.count;
+        stat.availableChunks++;
+      } else {
+        stat.unavailableChunks++;
+        stat.states[info.state] = (stat.states[info.state] || 0) + 1;
+      }
+    }
+    exclusiveStats[multiplicity] = stat;
   }
 
   // Evaluate matching chunks and build display/CSV rows.
@@ -387,6 +438,7 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
     totalChunks: filteredItems.length,
     chunksWithAnyAvailable,
     chunksFullyAvailable,
+    chunksIncomplete: filteredItems.length - chunksFullyAvailable,
     chunksWithUnavailable,
     chunksWithMalformed,
     latestTimestampMs: filteredItems.length ? filteredItems[0].tsMs : null,
@@ -398,6 +450,7 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
     filteredUnknownConfig,
     filteredItems,
     comboStats,
+    exclusiveStats,
     matchingChunkCount: matchingChunkIds.size,
     rows,
   };

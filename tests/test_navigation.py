@@ -44,7 +44,7 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
             shutil.copytree(ui_src / 'assets', ui_dir / 'assets')
 
         # Build deterministic multi-day archive fixture around America/Lima today & yesterday
-        now_lima = datetime.now(LIMA)
+        now_lima = datetime(2026, 12, 10, 12, 0, tzinfo=LIMA)
         today_str = now_lima.date().isoformat()
         yest_str = (now_lima.date() - timedelta(days=1)).isoformat()
         day3_str = (now_lima.date() - timedelta(days=2)).isoformat()
@@ -108,7 +108,7 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
         (data_dir / 'plots' / id_recent / 'manifest.json').write_text(json.dumps(manifest_recent), encoding='utf-8')
 
         # Live status, temperature, and history_index
-        now_iso = datetime.now(timezone.utc).isoformat(timespec='seconds')
+        now_iso = now_lima.astimezone(timezone.utc).isoformat(timespec='seconds')
         (data_dir / 'status.json').write_text(json.dumps({
             'version': 1, 'observed_at': now_iso, 'updated_at': now_iso,
             'lifecycle': {'state': 'Stopped', 'observed_at': now_iso},
@@ -226,6 +226,7 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 tab.subscribe('Runtime.exceptionThrown', on_exc)
                 await tab.send_command('Runtime.enable')
                 await tab.send_command('Page.enable')
+                await tab.send_command('Page.addScriptToEvaluateOnNewDocument', params={'source': 'const NativeDate = Date; window.Date = class extends NativeDate { constructor(...a) { super(...(a.length ? a : [1796922000000])); } static now() { return 1796922000000; } };'})
                 await tab.send_command('Emulation.setDeviceMetricsOverride', params={'width': 1280, 'height': 900, 'deviceScaleFactor': 1, 'mobile': False})
                 await tab.send_command('Page.navigate', params={'url': f'http://127.0.0.1:{port}/index.html'})
                 await asyncio.sleep(0.8)
@@ -268,10 +269,13 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 self.assertEqual(await ev('document.querySelectorAll(".time-tabs button").length'), 3)
                 self.assertFalse(await ev('Boolean(document.getElementById("summary-toggle").closest(".time-tabs"))'))
 
-                # 1. Click Coincidence Summary tab (defaults to last24h rolling range)
+                # 1. Select Period mode to preserve the original rolling-24h regression contract.
                 served['requests'].clear()
                 await ev('document.getElementById("coincidence-tab").click()')
                 await asyncio.sleep(0.6)
+
+                await ev('document.querySelector("[data-summary-mode=period]").click()')
+                await asyncio.sleep(0.3)
 
                 # Verify NO individual manifest.json files were fetched during summary browsing!
                 manifest_fetches = [r for r in served['requests'] if r.endswith('/manifest.json')]

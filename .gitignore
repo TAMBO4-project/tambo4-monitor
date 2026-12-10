@@ -26,6 +26,7 @@ data/*/cache/
 !/tests/
 /tests/*
 !/tests/test_navigation.py
+!/tests/test_summary.py
 /requirements.txt
 /.qa/
 

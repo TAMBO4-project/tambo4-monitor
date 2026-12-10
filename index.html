@@ -15,8 +15,8 @@
   </script>
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="app.js?v=10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="app.js?v=11" defer></script>
 </head>
 <body>
   <script>
@@ -99,7 +99,23 @@
     <section id="coincidence-summary-view" data-primary-view="coincidence-summary" aria-labelledby="coincidence-heading" hidden>
       <h2 id="coincidence-heading" class="page-heading" data-i18n="coincidenceSummary"></h2>
         <section id="coincidence-panel" class="coincidence-panel card">
+          <div id="coinc-modes" class="coinc-modes" role="group" data-i18n-aria-label="coincSummaryMode">
+            <button type="button" class="coinc-btn" data-summary-mode="daily" aria-pressed="true" data-i18n="coincDaily"></button>
+            <button type="button" class="coinc-btn" data-summary-mode="period" aria-pressed="false" data-i18n="coincPeriod"></button>
+          </div>
+          <div id="coinc-daily-controls" class="coinc-daily-controls">
+            <button type="button" id="coinc-prev-day" class="coinc-btn" data-i18n="coincPrevDay"></button>
+            <label><span data-i18n="coincDate"></span><input id="coinc-daily-date" type="date" list="coinc-published-dates"></label>
+            <datalist id="coinc-published-dates"></datalist>
+            <button type="button" id="coinc-next-day" class="coinc-btn" data-i18n="coincNextDay"></button>
+            <button type="button" id="coinc-daily-today" class="coinc-btn" data-i18n="coincToday"></button>
+            <button type="button" id="coinc-daily-yesterday" class="coinc-btn" data-i18n="coincYesterday"></button>
+            <span class="coinc-note muted">America/Lima (UTC−05:00)</span>
+          </div>
+          <h3 id="coinc-selected-heading" class="coinc-selected-heading" aria-live="polite"></h3>
+          <p id="coinc-date-availability" class="coinc-note muted"></p>
           <div class="coinc-toolbar">
+            <div id="coinc-period-controls" hidden>
             <div class="coinc-presets" id="coinc-presets" role="group" data-i18n-aria-label="coincPeriodLabel">
               <button type="button" class="coinc-preset" data-preset="today" data-i18n="coincToday"></button>
               <button type="button" class="coinc-preset" data-preset="yesterday" data-i18n="coincYesterday"></button>
@@ -112,6 +128,7 @@
               <label><span data-i18n="coincEndDate"></span><input id="coinc-end-date" type="date"></label>
               <button id="coinc-apply-custom" type="button" class="coinc-btn" data-i18n="coincApply"></button>
             </div>
+            </div>
             <div class="coinc-toolbar-actions">
               <label class="coinc-config-wrap"><span data-i18n="coincConfigFilter"></span><select id="coinc-config-filter"></select></label>
               <button id="coinc-refresh" type="button" class="coinc-btn" data-i18n="coincRefresh"></button>
@@ -122,12 +139,13 @@
           <div id="coinc-mixed-warning" class="coinc-warning" role="alert" hidden></div>
 
           <div id="coinc-overview" class="coinc-overview"></div>
+          <p id="coinc-data-state" class="coinc-data-state" role="status" hidden></p>
           <p id="coinc-boundary-note" class="coinc-note muted"></p>
 
           <div class="coinc-section">
             <div class="coinc-section-header">
               <div>
-                <h3 data-i18n="coincComboHeading"></h3>
+                <h3 data-i18n="coincInclusive"></h3>
                 <p class="coinc-note muted" data-i18n="coincNonExclusiveNote"></p>
               </div>
               <div class="coinc-multi-controls">
@@ -137,6 +155,12 @@
             </div>
             <div id="coinc-combo-groups" class="coinc-combo-groups"></div>
           </div>
+
+          <section class="coinc-section" aria-labelledby="coinc-exclusive-heading">
+            <h3 id="coinc-exclusive-heading" data-i18n="coincExclusive"></h3>
+            <p class="coinc-note muted" data-i18n="coincExclusiveNote"></p>
+            <div id="coinc-exclusive-totals" class="coinc-exclusive-grid"></div>
+          </section>
 
           <div class="coinc-section">
             <div class="coinc-section-header">

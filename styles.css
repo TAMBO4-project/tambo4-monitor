@@ -1277,7 +1277,7 @@ body.dark-mode .primary-nav a[aria-current="page"] {
 }
 .coinc-combo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
   gap: 7px;
 }
 .coinc-combo-card {
@@ -1485,4 +1485,68 @@ body.dark-mode .primary-nav a[aria-current="page"] {
     padding: 6px 6px;
     font-size: 10px;
   }
+}
+
+/* UI-2: compact scientific summary, scoped to the aggregate page. */
+#coincidence-panel { --summary-accent: #203d60; }
+body.dark-mode #coincidence-panel { --summary-accent: #bdd4f0; }
+.coinc-modes, .coinc-daily-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.coinc-modes .coinc-btn { height: auto; padding: 9px 15px; font-size: 14px; }
+.coinc-modes [aria-pressed="true"] {
+  color: var(--summary-accent);
+  border-color: var(--summary-accent);
+  font-weight: 700;
+  background: var(--subtle);
+}
+.coinc-selected-heading { margin: 0; font-size: 16px; color: var(--ink); }
+.coinc-daily-controls label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+.coinc-daily-controls input {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+#coinc-period-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; min-width: 0; }
+#coincidence-panel .coinc-toolbar { background: var(--surface); padding: 0; border: 0; }
+#coincidence-panel .coinc-toolbar-actions { margin-left: 0; width: 100%; justify-content: flex-start; }
+#coincidence-panel .coinc-config-wrap { flex: 1; flex-wrap: wrap; min-width: 0; }
+#coinc-config-filter { max-width: 100%; min-width: 0; flex: 1; width: 250px; }
+#coinc-overview { display: flex; flex-wrap: wrap; gap: 5px 20px; padding-block: 10px; border-block: 1px solid var(--line); font-size: 12px; }
+.coinc-coverage-config { flex-basis: 100%; color: var(--muted); overflow-wrap: anywhere; }
+.coinc-coverage-published { font-weight: 600; }
+.coinc-data-state { margin: 0; padding: 8px 10px; font-size: 12px; background: var(--subtle); border-left: 3px solid var(--amber); }
+#coincidence-panel .coinc-section { border: 0; border-radius: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+#coincidence-panel .coinc-combo-card { min-width: 0; padding: 12px; }
+#coincidence-panel .coinc-combo-total { font-size: 26px; color: var(--summary-accent); }
+#coincidence-panel .coinc-combo-total.unavail { font-size: 20px; color: var(--muted); }
+#coincidence-panel .coinc-combo-name { font-size: 13px; }
+.coinc-result-notes { font-size: 10px; color: var(--badge-ink); overflow-wrap: anywhere; }
+.coinc-exclusive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.coinc-exclusive-card { display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--subtle); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.coinc-section > h3 { margin: 0; font-size: 14px; }
+.coinc-table { min-width: 730px; }
+.coinc-table td:nth-child(5) { min-width: 180px; max-width: 360px; overflow-wrap: anywhere; }
+#coinc-exclusive-totals .coinc-combo-total { font-size: 22px; overflow-wrap: anywhere; }
+#coincidence-panel :is(button, input, select):focus-visible { outline: 2px solid var(--summary-accent); outline-offset: 2px; }
+@media (min-width: 1100px) {
+  .coinc-combo-groups { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .coinc-group:first-child { grid-column: span 6; }
+  .coinc-group:nth-child(2) { grid-column: span 4; }
+  .coinc-group:nth-child(2) .coinc-combo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .coinc-group:nth-child(3) { grid-column: span 2; }
+  .coinc-group:nth-child(3) .coinc-combo-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .coinc-exclusive-grid { grid-template-columns: 1fr; }
+  #coincidence-panel .coinc-combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coinc-custom-dates label { flex-wrap: wrap; }
+  .coinc-custom-dates input { min-width: 0; max-width: 100%; }
 }
