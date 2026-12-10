@@ -1,6 +1,21 @@
 /* All dashboard UI copy lives here, including dynamic labels and accessibility text. */
 const i18n = {
 EN: {
+  statisticalSeries: "Statistical series", statisticalMetric: "Metric", coincidenceCounts: "Coincidence counts", timeResolution: "Time resolution",
+  exclusiveTwo: "Exclusive 2-fold", exclusiveThree: "Exclusive 3-fold", exclusiveFour: "Exclusive 4-fold",
+  rateUnavailable: "Rate unavailable", rateUnavailableReason: "Authoritative combination-specific valid-exposure intervals are not indexed. Rate is unavailable; nominal acquisition duration is not valid exposure.",
+  exportChunkRecords: "Export chunk records (v2)", exportChartData: "Export chart data (v2)", legacyInclusiveCsv: "Original inclusive CSV (8 columns)",
+  showUnavailableRecords: "Show unavailable records", inspectDataset: "Inspect dataset",
+  exclusivePlotNote: "No exclusive-specific plot is assumed. Inspection opens the selected dataset summary where published.",
+  chartScopeNote: "Chart/statistics cover all eligible indexed chunks. Table filters do not change chart totals. Dense charts scroll; window controls expose every bucket.",
+  chartAvailabilityKey: "0: confirmed zero · ×: no indexed records · ?: unavailable · T: invalid timing · C: unverified calibration · dashed outline: partial. Missing records do not confirm detector downtime.",
+  noIndexedRecords: "No indexed records", archiveDataUnavailable: "Archive data unavailable",
+  chartStatistics: "{series}: total {total} · maximum {max} · mean {mean} per valid {unit} bucket · valid buckets {buckets} · usable chunks {avail}, unavailable {unavail}",
+  previousChartWindow: "Previous chart window", nextChartWindow: "Next chart window", chartWindow: "Buckets {first}–{last} of {total}",
+  timestampWarning: "{conflicts} measurement timestamps conflict with chunk IDs; indexed timestamps take priority. {invalid} invalid timestamp records excluded. Detailed CSV preserves source fields.",
+  timestampIdConflict: "ID/time discrepancy", sourceMeasurementTime: "Source measurement timestamp",
+  chartPointDetail: "{time} · {series} · count {count} · valid {avail}/{total} chunks · unavailable {unavail} · {quality}",
+  clearTimeFilter: "Clear time filter", chartTimePolicy: "America/Lima · full chunks assigned by measurement start",
   experimentOverview: "Experiment overview", acquisitionStatus: "Acquisition status", overviewDetectors: "Detector status",
   latestAnalyzed: "Latest analyzed dataset", todayCoincidences: "Today's coincidences",
   openLatestAnalysis: "Open latest analysis", viewTodaySummary: "View today's summary",
@@ -213,6 +228,21 @@ EN: {
   }
 },
 KO: {
+  statisticalSeries: "통계 계열", statisticalMetric: "지표", coincidenceCounts: "동시사건 수", timeResolution: "시간 단위",
+  exclusiveTwo: "배타적 2중", exclusiveThree: "배타적 3중", exclusiveFour: "배타적 4중",
+  rateUnavailable: "Rate 계산 불가", rateUnavailableReason: "조합별 유효 노출 구간이 인덱스에 없어 Rate를 계산할 수 없습니다. 설정된 취득시간은 유효 노출시간이 아닙니다.",
+  exportChunkRecords: "청크 기록 CSV (v2)", exportChartData: "차트 데이터 CSV (v2)", legacyInclusiveCsv: "기존 포함 조합 CSV (8열)",
+  showUnavailableRecords: "확인 불가 기록 표시", inspectDataset: "데이터셋 확인",
+  exclusivePlotNote: "배타적 전용 플롯이 있다고 가정하지 않습니다. 해당 데이터셋의 요약이 게시된 경우 이를 엽니다.",
+  chartScopeNote: "차트와 통계는 집계 대상 인덱스 청크 전체를 표시합니다. 표 필터는 차트 합계를 바꾸지 않습니다. 밀집한 차트는 스크롤과 구간 이동으로 모든 버킷을 확인할 수 있습니다.",
+  chartAvailabilityKey: "0: 유효한 0건 · ×: 인덱스 기록 없음 · ?: 확인 불가 · T: 타이밍 무효 · C: 보정 미검증 · 점선 테두리: 부분 집계. 기록 누락만으로 검출기 중단을 판정하지 않습니다.",
+  noIndexedRecords: "인덱스 기록 없음", archiveDataUnavailable: "Archive 데이터 확인 불가",
+  chartStatistics: "{series}: 합계 {total} · 최댓값 {max} · 유효한 {unit} 버킷당 평균 {mean} · 유효 버킷 {buckets}개 · 사용 가능 청크 {avail}, 확인 불가 {unavail}",
+  previousChartWindow: "이전 차트 구간", nextChartWindow: "다음 차트 구간", chartWindow: "전체 {total}개 중 {first}–{last}번 버킷",
+  timestampWarning: "청크 ID와 측정 시각 불일치 {conflicts}건은 인덱스 시각을 우선합니다. 유효하지 않은 시각 {invalid}건은 제외했습니다. 상세 CSV에 원본 정보를 보존합니다.",
+  timestampIdConflict: "ID/시각 불일치", sourceMeasurementTime: "원본 측정 시각",
+  chartPointDetail: "{time} · {series} · 횟수 {count} · 유효 청크 {avail}/{total} · 확인 불가 {unavail} · {quality}",
+  clearTimeFilter: "시간 필터 해제", chartTimePolicy: "America/Lima · 측정 시작 시각에 청크 전체 배정",
   experimentOverview: "실험 현황", acquisitionStatus: "데이터 수집 상태", overviewDetectors: "검출기 상태",
   latestAnalyzed: "최신 분석 데이터", todayCoincidences: "오늘의 동시사건",
   openLatestAnalysis: "최신 분석 보기", viewTodaySummary: "오늘의 통계 보기",
@@ -424,6 +454,21 @@ KO: {
   }
 },
 ES: {
+  statisticalSeries: "Serie estadística", statisticalMetric: "Métrica", coincidenceCounts: "Conteos de coincidencias", timeResolution: "Resolución temporal",
+  exclusiveTwo: "Exclusiva de multiplicidad 2", exclusiveThree: "Exclusiva de multiplicidad 3", exclusiveFour: "Exclusiva de multiplicidad 4",
+  rateUnavailable: "Tasa no disponible", rateUnavailableReason: "El índice no incluye intervalos válidos de exposición por combinación. La duración nominal de adquisición no es exposición válida; no se calcula una tasa.",
+  exportChunkRecords: "Exportar registros (v2)", exportChartData: "Exportar datos del gráfico (v2)", legacyInclusiveCsv: "CSV inclusivo original (8 columnas)",
+  showUnavailableRecords: "Mostrar registros no disponibles", inspectDataset: "Inspeccionar conjunto",
+  exclusivePlotNote: "No se supone que exista un gráfico exclusivo. La inspección abre el resumen del conjunto cuando está publicado.",
+  chartScopeNote: "El gráfico y las estadísticas incluyen todos los bloques indexados elegibles. Los filtros de tabla no cambian los totales del gráfico. Use desplazamiento y ventanas para inspeccionar todos los intervalos.",
+  chartAvailabilityKey: "0: cero confirmado · ×: sin registros · ?: no disponible · T: temporización no válida · C: calibración sin verificar · borde discontinuo: parcial. La ausencia de registros no confirma una interrupción del detector.",
+  noIndexedRecords: "Sin registros indexados", archiveDataUnavailable: "Datos de archivo no disponibles",
+  chartStatistics: "{series}: total {total} · máximo {max} · media {mean} por intervalo válido ({unit}) · intervalos válidos {buckets} · bloques utilizables {avail}, no disponibles {unavail}",
+  previousChartWindow: "Ventana anterior", nextChartWindow: "Ventana siguiente", chartWindow: "Intervalos {first}–{last} de {total}",
+  timestampWarning: "{conflicts} marcas de medición difieren del ID; se prioriza la marca indexada. Se excluyeron {invalid} registros con hora no válida. El CSV detallado conserva los campos originales.",
+  timestampIdConflict: "Discrepancia ID/hora", sourceMeasurementTime: "Marca de medición original",
+  chartPointDetail: "{time} · {series} · conteo {count} · bloques válidos {avail}/{total} · no disponibles {unavail} · {quality}",
+  clearTimeFilter: "Quitar filtro temporal", chartTimePolicy: "America/Lima · bloques completos asignados por inicio de medición",
   experimentOverview: "Estado del experimento", acquisitionStatus: "Estado de adquisición", overviewDetectors: "Estado de detectores",
   latestAnalyzed: "Último conjunto analizado", todayCoincidences: "Coincidencias de hoy",
   openLatestAnalysis: "Ver último análisis", viewTodaySummary: "Ver resumen de hoy",
@@ -1821,6 +1866,7 @@ const coinc = {
   minCount: 1,
   sortBy: "count_desc",
   granularity: "auto",
+  seriesType:"inclusive", exclusiveMultiplicity:2, showUnavailable:false, chartPage:0, chartSeries:[],
   bucketFilter: null,
   calendar: null,
   dayCache: new Map(),
@@ -1898,6 +1944,7 @@ function initCoincidenceControls() {
   });
   $("coinc-granularity").addEventListener("change", event => {
     coinc.granularity = event.target.value || "auto";
+    coinc.chartPage = 0;
     coinc.bucketFilter = null;
     renderCoincidenceView();
   });
@@ -1930,6 +1977,21 @@ function initCoincidenceControls() {
     renderCoincidenceView();
   });
   $("coinc-export-csv").addEventListener("click", exportCoincidenceCsv);
+  $("coinc-export-records").addEventListener("click", () => exportScientificCsv("records"));
+  $("coinc-export-chart").addEventListener("click", () => exportScientificCsv("chart"));
+  $("coinc-series-type").addEventListener("change", event => {
+    coinc.seriesType = event.target.value === "exclusive" ? "exclusive" : "inclusive";
+    coinc.bucketFilter = null; coinc.chartPage = 0; renderCoincidenceView();
+  });
+  $("coinc-exclusive-series").addEventListener("change", event => {
+    coinc.exclusiveMultiplicity = [2,3,4].includes(Number(event.target.value)) ? Number(event.target.value) : 2;
+    coinc.bucketFilter = null; coinc.chartPage = 0; renderCoincidenceView();
+  });
+  $("coinc-show-unavailable").addEventListener("change", event => { coinc.showUnavailable = event.target.checked; renderCoincidenceView(); });
+  $("coinc-metric").addEventListener("change", () => { $("coinc-metric").value = "counts"; renderCoincidenceView(); });
+  $("coinc-chart-prev").addEventListener("click", () => { coinc.chartPage = Math.max(0,coinc.chartPage-1); renderCoincidenceChart(coinc.lastAgg); });
+  $("coinc-chart-next").addEventListener("click", () => { coinc.chartPage++; renderCoincidenceChart(coinc.lastAgg); });
+  window.addEventListener("resize", () => { if (state.page === "coincidence-summary" && coinc.lastAgg) renderCoincidenceChart(coinc.lastAgg); });
 }
 
 function adjacentLimaDate(date, delta) {
@@ -2128,6 +2190,7 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
 
 function toggleCoincCombo(combo) {
   coinc.userSelectedCombo = true;
+  coinc.seriesType = "inclusive"; coinc.chartPage = 0;
   if (!coinc.multiSelect) {
     coinc.selectedCombos = [combo];
   } else {
@@ -2143,6 +2206,9 @@ function toggleCoincCombo(combo) {
 }
 
 function availabilityLabel(stateName) {
+  if (stateName === "no_data") return I18N.noIndexedRecords;
+  if (stateName === "archive_unavailable") return I18N.archiveDataUnavailable;
+  if (stateName === "partial") return I18N.coincPartialTotal;
   if (stateName === "unverified_calibration" || stateName === "pending_calibration") return I18N.coincUnverified;
   if (stateName === "invalid_timing") return I18N.coincInvalidTiming;
   if (stateName === "not_analyzed") return I18N.coincStateNotAnalyzed;
@@ -2158,6 +2224,11 @@ function renderCoincidenceView() {
   $("coinc-match-mode-wrap").hidden = !coinc.multiSelect;
   $("coinc-match-mode").value = coinc.matchMode;
   $("coinc-show-zero").checked = coinc.showZero;
+  $("coinc-series-type").value = coinc.seriesType;
+  $("coinc-exclusive-selector").hidden = coinc.seriesType !== "exclusive";
+  $("coinc-exclusive-series").value = String(coinc.exclusiveMultiplicity);
+  $("coinc-show-unavailable").checked = coinc.showUnavailable;
+  $("coinc-metric").value = "counts";
   $("coinc-min-count").value = String(coinc.minCount);
   $("coinc-sort").value = coinc.sortBy;
   $("coinc-granularity").value = coinc.granularity;
@@ -2193,6 +2264,12 @@ function renderCoincidenceView() {
     $("coinc-table-empty").hidden = true;
     $("coinc-data-state").hidden = true;
     $("coinc-export-csv").disabled = true;
+    $("coinc-export-records").disabled = true;
+    $("coinc-export-chart").disabled = true;
+    for (const id of ["coinc-chart-stats","coinc-chart-legend","coinc-point-detail"]) $(id).replaceChildren();
+    $("coinc-chart-paging").hidden = true;
+    $("coinc-timestamp-warning").hidden = true;
+    coinc.chartSeries = [];
     coinc.lastAgg = null;
     return;
   }
@@ -2206,6 +2283,9 @@ function renderCoincidenceView() {
     minCount: coinc.minCount,
     sortBy: coinc.sortBy,
     bucketRange: coinc.bucketFilter,
+    seriesType:coinc.seriesType,
+    selectedMultiplicities:[coinc.exclusiveMultiplicity],
+    showUnavailable:coinc.showUnavailable,
   });
   coinc.lastAgg = agg;
 
@@ -2272,7 +2352,7 @@ function renderCoincidenceView() {
     const grid = element("div", "coinc-combo-grid");
     for (const combo of combos) {
       const st = agg.comboStats[combo];
-      const selected = coinc.selectedCombos.includes(combo);
+      const selected = coinc.seriesType === "inclusive" && coinc.selectedCombos.includes(combo);
       const btn = element("button", `coinc-combo-card${(st.total ?? 0) > 0 ? " has-events" : ""}`);
       btn.type = "button";
       btn.dataset.combo = combo;
@@ -2313,23 +2393,25 @@ function renderCoincidenceView() {
     exclusive.append(card);
   }
 
-  // Time-distribution chart for primary selected combination.
-  const primaryCombo = coinc.selectedCombos[0] || "A-D";
-  renderCoincidenceChart(agg, primaryCombo);
+  // Every selected series uses the same configuration-scoped publication inventory.
+  const primaryCombo = coinc.seriesType === "exclusive" ? `exclusive:${coinc.exclusiveMultiplicity}` : coinc.selectedCombos[0] || "A-D";
+  renderCoincidenceChart(agg);
 
   // Matching chunks table.
   $("coinc-table-title").textContent = t("coincTableTitle", { chunks: agg.matchingChunkCount, rows: agg.rows.length });
   const ruleText = coinc.matchMode === "all" ? I18N.coincMatchAll : I18N.coincMatchAny;
-  let tableSub = coinc.selectedCombos.length > 1
+  let tableSub = coinc.seriesType === "inclusive" && coinc.selectedCombos.length > 1
     ? t("coincTableSubMulti", { combos: coinc.selectedCombos.join(", "), rule: ruleText })
-    : t("coincTableSubSingle", { combo: primaryCombo });
+    : t("coincTableSubSingle", { combo: statisticalSeriesLabel(primaryCombo) });
   if (coinc.bucketFilter) tableSub += ` · ${t("coincBucketFiltered", { label: coinc.bucketFilter.label })}`;
   $("coinc-table-subtitle").textContent = tableSub;
 
   const tbody = $("coinc-table-body");
   tbody.replaceChildren();
   const emptyEl = $("coinc-table-empty");
-  $("coinc-export-csv").disabled = agg.rows.length === 0;
+  $("coinc-export-csv").disabled = agg.rows.length === 0 || coinc.seriesType !== "inclusive";
+  $("coinc-export-records").disabled = agg.rows.length === 0;
+  $("coinc-export-chart").disabled = !coinc.chartSeries.some(s=>s.points.length);
 
   if (!agg.rows.length) {
     emptyEl.hidden = false;
@@ -2344,7 +2426,10 @@ function renderCoincidenceView() {
   for (const row of agg.rows) {
     const tr = document.createElement("tr");
     const timeStr = row.timestamp.slice(0, 19).replace("T", " ");
-    tr.append(element("td", "", timeStr));
+    const timeCell = element("td", "", timeStr);
+    timeCell.dataset.measurement = row.timestamp;
+    if (row.timestampConflict) timeCell.append(element("small", "coinc-result-notes", I18N.timestampIdConflict));
+    tr.append(timeCell);
 
     const tdChunk = document.createElement("td");
     tdChunk.textContent = row.chunkId;
@@ -2353,7 +2438,7 @@ function renderCoincidenceView() {
     }
     tr.append(tdChunk);
 
-    tr.append(element("td", "", row.combination));
+    tr.append(element("td", "", statisticalSeriesLabel(row.combination)));
 
     const tdCount = document.createElement("td");
     if (row.availability === "available") {
@@ -2364,14 +2449,19 @@ function renderCoincidenceView() {
     tr.append(tdCount);
 
     const cfgText = row.provenance.isUnknown ? I18N.coincConfigUnknown : row.provenance.label;
-    tr.append(element("td", "", cfgText));
+    const cfgCell = element("td");
+    const details = element("details");
+    const brief = element("summary", "", row.provenance.isUnknown ? I18N.coincConfigUnknown : `${row.provenance.analyzer_version || "?"} | ${row.provenance.coincidence_window_ns ?? "?"} ns`);
+    brief.title = cfgText;
+    details.append(brief,element("p", "", cfgText),element("p", "", row.publicationIdentity),element("p", "", `${I18N.sourceMeasurementTime}: ${row.sourceTimestamp || row.timestampSource}`));
+    cfgCell.append(details); tr.append(cfgCell);
 
     const tdAct = document.createElement("td");
-    const openBtn = element("button", "coinc-open-btn", I18N.coincOpenPlot);
+    const openBtn = element("button", "coinc-open-btn", row.seriesType === "exclusive" ? I18N.inspectDataset : I18N.coincOpenPlot);
     openBtn.type = "button";
     openBtn.dataset.chunkId = row.chunkId;
     openBtn.dataset.combo = row.combination;
-    openBtn.addEventListener("click", () => openCoincidenceChunkPlot(row.entry, row.combination));
+    openBtn.addEventListener("click", () => openStatisticalPublication(row.entry, row.combination));
     tdAct.append(openBtn);
     tr.append(tdAct);
 
@@ -2390,112 +2480,113 @@ function appendCoincidenceResultNotes(node, stat, agg) {
   if (labels.length) node.append(element("span", "coinc-result-notes", labels.join(" · ")));
 }
 
-function renderCoincidenceChart(agg, combo) {
-  const mod = coinc.mod;
-  const svg = $("coinc-time-chart");
-  const emptyEl = $("coinc-chart-empty");
-  svg.replaceChildren();
-  $("coinc-clear-bucket").hidden = !coinc.bucketFilter;
-  $("coinc-chart-title").textContent = t("coincChartTitle", { combo });
-
-  const series = mod.buildTimeSeries(agg.filteredItems, combo, coinc.lastRange, coinc.granularity);
-  const unitLabel = series.granularity === "day" ? I18N.coincUnitDay : I18N.coincUnitHour;
-  $("coinc-chart-subtitle").textContent = series.granularity === "chunk"
-    ? I18N.coincChartSubChunk
-    : t("coincChartSubBucket", { unit: unitLabel });
-
-  if (!series.points.length || agg.totalChunks === 0) {
-    svg.hidden = true;
-    emptyEl.hidden = false;
-    emptyEl.textContent = I18N.coincChartEmpty;
-    return;
+function statisticalSeriesLabel(series) {
+  return /^exclusive:[234]$/.test(series) ? t("coincExclusiveFold", {n:series.split(":")[1]}) : series;
+}
+function openStatisticalPublication(entry, series) {
+  return openCoincidenceChunkPlot(entry, series, {datasetSummary:/^exclusive:[234]$/.test(series)});
+}
+function describeChartPoint(point, series) {
+  if (!point) return I18N.coincChartEmpty;
+  const times = `${coinc.mod.limaIsoFromMs(point.startMs)}${point.startMs!==point.endMs ? ` / ${coinc.mod.limaIsoFromMs(point.endMs)}` : ""}`;
+  const config = point.configurations.length>1 ? I18N.coincMixedTotal : point.configurations[0]?.isUnknown || point.configurations[0]?.isIncomplete ? I18N.coincUnknownTotal : point.configurations[0]?.label || I18N.coincConfigUnknown;
+  const quality = [point.status!=="available" ? availabilityLabel(point.status) : "", ...Object.keys(point.states).map(state=>`${availabilityLabel(state)}: ${point.states[state]}`),config].filter(Boolean).join(" | ");
+  return t("chartPointDetail", {time:times, series:statisticalSeriesLabel(series), count:point.value===null?I18N.coincStateUnavailable:point.value, avail:point.availableCount,total:point.chunkCount,unavail:point.unavailableCount,quality});
+}
+function renderCoincidenceChart(agg) {
+  if (!agg || !coinc.mod) return;
+  const mod=coinc.mod, svg=$("coinc-time-chart"), empty=$("coinc-chart-empty");
+  svg.replaceChildren(); svg.setAttribute("role","group");
+  $("coinc-clear-bucket").hidden=!coinc.bucketFilter;
+  const ids=coinc.seriesType==="exclusive" ? [`exclusive:${coinc.exclusiveMultiplicity}`] : coinc.selectedCombos;
+  const list=ids.map(id=>mod.buildTimeSeries(agg.filteredItems,id,coinc.lastRange,coinc.granularity,{failedDates:coinc.failedDates}));
+  coinc.chartSeries=list;
+  const resolution=list[0]?.granularity || "chunk";
+  const unit=resolution==="chunk"?I18N.coincGranChunk:resolution==="hour"?I18N.coincGranHour:I18N.coincGranDay;
+  $("coinc-chart-title").textContent=`${I18N.coincidenceCounts} | ${ids.map(statisticalSeriesLabel).join(", ")}`;
+  $("coinc-chart-subtitle").textContent=`${unit} | ${I18N.chartTimePolicy}${coinc.seriesType==="exclusive" ? ` | ${I18N.exclusivePlotNote}` : ""}`;
+  const timestampWarning=$("coinc-timestamp-warning");
+  timestampWarning.hidden=!agg.timestampConflicts&&!agg.invalidTimestampRecords;
+  timestampWarning.textContent=t("timestampWarning",{conflicts:agg.timestampConflicts,invalid:agg.invalidTimestampRecords});
+  const stats=$("coinc-chart-stats"),legend=$("coinc-chart-legend");stats.replaceChildren();legend.replaceChildren();
+  const colors=["#345f92","#84579d","#338398","#886548","#596a98","#986f94","#4c7883","#687043","#735388","#49687a","#8a7665"];
+  const number = value=>value===null?I18N.coincStateUnavailable:new Intl.NumberFormat(locales[language],{maximumFractionDigits:2}).format(value);
+  list.forEach((series,i)=>{
+    const line=element("p","",t("chartStatistics",{series:statisticalSeriesLabel(series.combo),total:number(series.total),max:series.validBuckets?number(series.maxVal):I18N.coincStateUnavailable,mean:number(series.mean),unit,buckets:series.validBuckets,avail:series.availableChunks,unavail:series.unavailableChunks}));
+    if (series.partial || coinc.failedDates.length) line.append(element("strong","",` | ${I18N.coincPartialTotal}`));
+    if (agg.filteredMixedConfig) line.append(element("strong","",` | ${I18N.coincMixedTotal}`));
+    else if (agg.filteredUnknownConfig || agg.filteredItems.some(item=>item.prov.isIncomplete)) line.append(element("strong","",` | ${I18N.coincUnknownTotal}`));
+    stats.append(line);
+    const label=element("span","coinc-series-label",statisticalSeriesLabel(series.combo));
+    label.style.setProperty("--series-color",colors[i%colors.length]);legend.append(label);
+  });
+  const all=list[0]?.points || [], pageSize=120, pages=Math.max(1,Math.ceil(all.length/pageSize));
+  coinc.chartPage=Math.min(Math.max(0,coinc.chartPage),pages-1);
+  const start=coinc.chartPage*pageSize, points=all.slice(start,start+pageSize);
+  $("coinc-chart-paging").hidden=pages<=1;
+  $("coinc-chart-prev").disabled=coinc.chartPage===0;
+  $("coinc-chart-next").disabled=coinc.chartPage===pages-1;
+  $("coinc-chart-window").textContent=t("chartWindow",{first:start+1,last:start+points.length,total:all.length});
+  $("coinc-point-detail").textContent=coinc.bucketFilter
+    ? describeChartPoint(all.find(p=>p.key===coinc.bucketFilter.key) || points[0],ids[0]) : "";
+  if (!points.length) {svg.hidden=true;empty.hidden=false;empty.textContent=I18N.coincChartEmpty;return;}
+  svg.hidden=false;
+  empty.hidden=list.some(series=>series.validBuckets>0);
+  empty.textContent=agg.totalChunks ? I18N.coincStateUnavailable : I18N.coincEmptyNoChunks;
+  const left=48,top=30,bottom=212,rightPad=18,height=274;
+  const viewWidth=Math.max(300,svg.parentElement.clientWidth || 760);
+  const width=Math.max(viewWidth,left+rightPad+points.length*Math.max(14,ids.length*10));
+  svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.style.width=`${width}px`;svg.style.height=`${height}px`;
+  const right=width-rightPad,plotW=right-left,plotH=bottom-top;
+  const max=Math.max(1,...list.map(series=>series.maxVal));
+  for (const tick of [...new Set([0,Math.ceil(max/2),max])]) {
+    const y=bottom-tick/max*plotH;
+    svg.append(svgNode("line",{class:"coinc-grid",x1:left,y1:y,x2:right,y2:y,"stroke-dasharray":"3 4"}));
+    svg.append(svgNode("text",{x:left-7,y:y+4,"text-anchor":"end"},new Intl.NumberFormat(locales[language],{notation:"compact",maximumFractionDigits:1}).format(tick)));
   }
-  svg.hidden = false;
-  emptyEl.hidden = true;
-
-  const left = 36, right = 746, top = 16, bottom = 142;
-  const plotW = right - left, plotH = bottom - top;
-  const maxVal = Math.max(1, series.maxVal);
-  const n = series.points.length;
-
-  // Horizontal grid lines & Y axis labels.
-  const yTicks = [0, Math.ceil(maxVal / 2), maxVal];
-  const uniqueTicks = [...new Set(yTicks)];
-  for (const tick of uniqueTicks) {
-    const y = bottom - (tick / maxVal) * plotH;
-    svg.append(svgNode("line", { class: "coinc-grid", x1: left, y1: y, x2: right, y2: y, "stroke-dasharray": "3 4" }));
-    svg.append(svgNode("text", { x: left - 6, y: y + 3, "text-anchor": "end" }, String(tick)));
-  }
-
-  const slot = plotW / Math.max(1, n);
-  const barW = Math.max(2, Math.min(28, slot * 0.78));
-
-  series.points.forEach((pt, idx) => {
-    if (pt.status === "no_data") return; // Leave empty gap for missing observations (never zero!).
-    const cx = left + slot * idx + slot / 2;
-    const x = cx - barW / 2;
-    const isUnavail = pt.value === null;
-    const h = isUnavail ? 8 : pt.value === 0 ? 3 : Math.max(4, (pt.value / maxVal) * plotH);
-    const y = bottom - h;
-    const classes = ["coinc-bar"];
-    if (isUnavail) classes.push("unavailable");
-    else if (pt.value === 0) classes.push("zero");
-    if (coinc.bucketFilter && coinc.bucketFilter.key === pt.key) classes.push("active-bucket");
-
-    const rect = svgNode("rect", {
-      class: classes.join(" "),
-      x: x.toFixed(1),
-      y: y.toFixed(1),
-      width: barW.toFixed(1),
-      height: h.toFixed(1),
-      rx: "1.5",
-      tabindex: "0",
-      role: "button",
-      "data-key": pt.key,
-    });
-    const tipText = isUnavail
-      ? `${pt.label} · ${combo}: ${availabilityLabel(pt.status)}`
-      : `${pt.label} · ${combo}: ${pt.value} (${t("coincChunksHit", { count: pt.chunkCount })})`;
-    rect.setAttribute("aria-label", tipText);
-    rect.append(svgNode("title", {}, tipText));
-    const activate = () => {
-      if (pt.kind === "chunk" && pt.entry) {
-        openCoincidenceChunkPlot(pt.entry, combo);
-      } else {
-        coinc.bucketFilter = coinc.bucketFilter?.key === pt.key
-          ? null
-          : { key: pt.key, label: pt.label, startMs: pt.startMs, endMs: pt.endMs };
+  svg.append(svgNode("text",{x:left,y:16},I18N.coincidenceCounts));
+  const slot=plotW/points.length,barW=Math.max(2,Math.min(26,slot*.78/ids.length));
+  list.forEach((series,seriesIndex)=>series.points.slice(start,start+pageSize).forEach((point,index)=>{
+    const cx=left+slot*(index+.5)+(seriesIndex-(ids.length-1)/2)*(barW+1);
+    const unavailable=point.value===null, marker=unavailable?(point.status==="no_data"?"×":point.states.invalid_timing?"T":point.states.unverified_calibration||point.states.pending_calibration?"C":"?"):point.value===0?"0":"";
+    const h=unavailable||point.value===0?4:Math.max(2,point.value/max*plotH), y=bottom-h;
+    const rect=svgNode("rect",{class:`coinc-bar ${unavailable?"unavailable":point.value===0?"zero":""}${point.status==="partial"?" partial":""}${coinc.bucketFilter?.key===point.key?" active-bucket":""}`,x:cx-barW/2,y,width:barW,height:h,tabindex:0,role:"button","data-key":point.key,"data-series":series.combo});
+    rect.style.setProperty("--series-color",colors[seriesIndex%colors.length]);
+    const detail=describeChartPoint(point,series.combo);
+    rect.setAttribute("aria-label",detail);rect.append(svgNode("title",{},detail));
+    const inspect=()=>{$("coinc-point-detail").textContent=detail;};
+    rect.addEventListener("focus",inspect);rect.addEventListener("mouseenter",inspect);
+    const activate=()=>{
+      if (point.kind==="chunk"&&point.entry) openStatisticalPublication(point.entry,series.combo);
+      else {
+        coinc.bucketFilter=coinc.bucketFilter?.key===point.key?null:{key:point.key,label:`${mod.limaIsoFromMs(point.startMs)} / ${mod.limaIsoFromMs(point.endMs)}`,startMs:point.startMs,endMs:point.endMs};
         renderCoincidenceView();
       }
     };
-    rect.addEventListener("click", activate);
-    rect.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
-    });
+    rect.addEventListener("click",activate);rect.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
     svg.append(rect);
+    if (marker) svg.append(svgNode("text",{x:cx,y:bottom-8,"text-anchor":"middle","pointer-events":"none"},marker));
+  }));
+  const every=Math.max(1,Math.ceil(105/slot));
+  points.forEach((point,i)=>{
+    if (i%every && i!==points.length-1) return;
+    const x=left+slot*(i+.5),anchor=i===0?"start":i===points.length-1?"end":"middle";
+    const label=svgNode("text",{x,y:bottom+24,"text-anchor":anchor});
+    label.append(svgNode("tspan",{x,dy:0},mod.limaIsoFromMs(point.startMs).slice(5,10)));
+    if (resolution!=="day") label.append(svgNode("tspan",{x,dy:16},mod.limaIsoFromMs(point.startMs).slice(11,19)));
+    svg.append(label);
   });
-
-  // X axis labels (up to 5 evenly spaced labels).
-  const labelIndices = n <= 5
-    ? Array.from({ length: n }, (_, i) => i)
-    : [0, Math.floor((n - 1) * 0.25), Math.floor((n - 1) * 0.5), Math.floor((n - 1) * 0.75), n - 1];
-  for (const idx of [...new Set(labelIndices)]) {
-    const pt = series.points[idx];
-    const x = left + slot * idx + slot / 2;
-    const anchor = idx === 0 ? "start" : idx === n - 1 ? "end" : "middle";
-    svg.append(svgNode("text", { x: x.toFixed(1), y: bottom + 18, "text-anchor": anchor }, pt.label));
-  }
 }
 
-async function openCoincidenceChunkPlot(entry, combo) {
+async function openCoincidenceChunkPlot(entry, combo, {datasetSummary=false} = {}) {
   if (!entry || !entry.id) return;
   const mod = await getCoincModule();
   const tsMs = mod.parseChunkTimestampMs(entry);
   const date = Number.isFinite(tsMs) ? mod.limaDateString(new Date(tsMs)) : (entry.timestamp || "").slice(0, 10);
 
   // Select exact detector combination and switch cleanly to archive viewer.
-  state.selected = new Set(combo.split("-").filter(ch => panels.includes(ch)));
-  state.summaryView = false;
+  if (!datasetSummary) state.selected = new Set(combo.split("-").filter(ch => panels.includes(ch)));
+  state.summaryView = datasetSummary;
   state.plotId = null;
   archiveAbort?.abort();
   state.mode = "calendar";
@@ -2523,8 +2614,17 @@ async function openCoincidenceChunkPlot(entry, combo) {
 }
 
 function exportCoincidenceCsv() {
-  if (!coinc.mod || !coinc.lastAgg || !coinc.lastAgg.rows.length) return;
+  if (!coinc.mod || !coinc.lastAgg || !coinc.lastAgg.rows.length || coinc.seriesType !== "inclusive") return;
   const csv = coinc.mod.buildCoincidenceCsv(coinc.lastAgg.rows);
+  downloadStatisticalCsv(csv,"coincidences");
+}
+function exportScientificCsv(format) {
+  if (!coinc.mod || !coinc.lastAgg) return;
+  const options={range:coinc.lastRange,failedDates:coinc.failedDates};
+  const csv=format==="chart"?coinc.mod.buildTimeSeriesCsv(coinc.chartSeries,options):coinc.mod.buildChunkRecordsCsv(coinc.lastAgg.rows,options);
+  downloadStatisticalCsv(csv,`${format}-v2-${coinc.seriesType}`);
+}
+function downloadStatisticalCsv(csv,kind) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -2532,7 +2632,7 @@ function exportCoincidenceCsv() {
     ? `${coinc.lastRange.startDate}_to_${coinc.lastRange.endDate}`
     : coinc.preset;
   link.href = url;
-  link.download = `tambo4-coincidences-${rangeTag}.csv`;
+  link.download = `tambo4-${kind}-${rangeTag}.csv`;
   document.body.append(link);
   link.click();
   link.remove();

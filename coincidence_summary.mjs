@@ -43,18 +43,31 @@ export function enumerateIsoDates(startDate, endDate) {
   return dates;
 }
 
-export function parseChunkTimestampMs(entry) {
-  if (!entry || typeof entry !== "object") return NaN;
-  if (typeof entry.timestamp === "string" && entry.timestamp.trim()) {
-    const parsed = Date.parse(entry.timestamp);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-  const parts = /^(\d{2})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})$/.exec(entry.id || "");
-  if (!parts) return NaN;
-  const [, yy, mm, dd, hh, mi, ss] = parts;
-  const iso = `20${yy}-${mm}-${dd}T${hh}:${mi}:${ss}${LIMA_OFFSET}`;
-  const parsed = Date.parse(iso);
-  return Number.isFinite(parsed) ? parsed : NaN;
+// Index timestamps are measurement starts, not publication/completion times.
+// Directory IDs encode YYMMDD_HHMMSS in Lima (verified against published records).
+function chunkIdMs(id) {
+  const p = /^(\d{2})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})$/.exec(id || "");
+  if (!p) return NaN;
+  const [,yy,mm,dd,hh,mi,ss] = p;
+  if (!isValidIsoDate(`20${yy}-${mm}-${dd}`) || +hh>23 || +mi>59 || +ss>59) return NaN;
+  return Date.parse(`20${yy}-${mm}-${dd}T${hh}:${mi}:${ss}${LIMA_OFFSET}`);
+}
+export function measurementTimestamp(entry) {
+  const raw = entry?.timestamp;
+  const inferred = chunkIdMs(entry?.id);
+  const missing = raw === undefined || raw === null || (typeof raw === "string" && !raw.trim());
+  if (missing) return {ms:inferred, source:"chunk_id_lima", sourceTimestamp:null, conflict:false};
+  const match = typeof raw === "string" && /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.exec(raw.trim());
+  const ms = match && isValidIsoDate(match[1]) && +match[2]<24 && +match[3]<60 && +match[4]<60 ? Date.parse(raw) : NaN;
+  return {ms:Number.isFinite(ms)?ms:NaN, source:Number.isFinite(ms)?"indexed_timestamp":"invalid_timestamp", sourceTimestamp:raw,
+    conflict:Number.isFinite(ms) && Number.isFinite(inferred) && ms!==inferred};
+}
+export function parseChunkTimestampMs(entry) { return measurementTimestamp(entry).ms; }
+export function publicationIdentity(entry) {
+  return `${entry?.storage || "unknown"}:${entry?.commit || ""}:${entry?.manifest || ""}:${entry?.id || ""}`;
+}
+export function seriesInfo(entry, series) {
+  return /^exclusive:[234]$/.test(series) ? getExclusiveInfo(entry, series.split(":")[1]) : getChunkComboInfo(entry, series);
 }
 
 export function limaIsoFromMs(ms) {
@@ -274,26 +287,32 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
     minCount = 1,
     sortBy = "count_desc",
     bucketRange = null,
+    seriesType = "inclusive",
+    selectedMultiplicities = [2],
+    showUnavailable = false,
   } = options;
 
   const validCombos = selectedCombos.filter(c => ALL_COMBOS.includes(c));
-  const activeCombos = validCombos.length ? validCombos : ["A-D"];
+  const activeCombos = seriesType === "exclusive"
+    ? selectedMultiplicities.filter(n => [2,3,4].includes(Number(n))).map(n => `exclusive:${n}`)
+    : validCombos.length ? validCombos : ["A-D"];
   const safeMin = Math.max(0, Number.isFinite(Number(minCount)) ? Math.floor(Number(minCount)) : 0);
 
   // Deduplicate by chunk ID and restrict strictly to chunk measurement timestamp inside period.
   const seen = new Map();
   for (const entry of rawChunks || []) {
     if (!entry || typeof entry !== "object" || typeof entry.id !== "string") continue;
-    const tsMs = parseChunkTimestampMs(entry);
-    if (!Number.isFinite(tsMs)) continue;
-    if (range?.valid && (tsMs < range.startMs || tsMs > range.endMs)) continue;
-    // The current indexed publication supersedes a historical storage reference
-    // for the same chunk; references never represent additional observations.
-    if (!seen.has(entry.id) || (entry.storage === "current" && seen.get(entry.id).entry.storage !== "current")) {
-      seen.set(entry.id, { entry, tsMs, prov: chunkProvenance(entry) });
-    }
+    if (!seen.has(entry.id) || (entry.storage === "current" && seen.get(entry.id).storage !== "current")) seen.set(entry.id, entry);
   }
-  const periodItems = [...seen.values()].sort((a, b) => b.tsMs - a.tsMs || b.entry.id.localeCompare(a.entry.id));
+  let invalidTimestampRecords = 0;
+  const measured = [];
+  for (const entry of seen.values()) {
+    const timestampInfo = measurementTimestamp(entry), tsMs = timestampInfo.ms;
+    if (!Number.isFinite(tsMs)) { invalidTimestampRecords++; continue; }
+    if (!range?.valid || tsMs < range.startMs || tsMs > range.endMs) continue;
+    measured.push({entry, tsMs, timestampInfo, prov:chunkProvenance(entry)});
+  }
+  const periodItems = measured.sort((a, b) => b.tsMs - a.tsMs || b.entry.id.localeCompare(a.entry.id));
 
   // Provenance / mixed-configuration inventory across the full selected period.
   const configMap = new Map();
@@ -391,14 +410,14 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
   const matchesCombo = (info) => {
     if (info.state === "available") return info.count >= threshold;
     // When showing zero-event chunks with minCount == 0, surface unavailable/not_analyzed chunks explicitly.
-    return Boolean(showZero && safeMin === 0);
+    return Boolean(showUnavailable || (showZero && safeMin === 0));
   };
 
   const rows = [];
   const matchingChunkIds = new Set();
   for (const item of filteredItems) {
     if (bucketRange && (item.tsMs < bucketRange.startMs || item.tsMs > bucketRange.endMs)) continue;
-    const evaluations = activeCombos.map(combo => ({ combo, info: getChunkComboInfo(item.entry, combo) }));
+    const evaluations = activeCombos.map(combo => ({ combo, info: seriesInfo(item.entry, combo) }));
     const chunkMatched = matchMode === "all"
       ? evaluations.every(ev => matchesCombo(ev.info))
       : evaluations.some(ev => matchesCombo(ev.info));
@@ -410,7 +429,13 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
         chunkId: item.entry.id,
         entry: item.entry,
         tsMs: item.tsMs,
-        timestamp: item.entry.timestamp || limaIsoFromMs(item.tsMs),
+        timestamp: limaIsoFromMs(item.tsMs),
+        sourceTimestamp: item.timestampInfo.sourceTimestamp,
+        timestampSource: item.timestampInfo.source,
+        timestampConflict: item.timestampInfo.conflict,
+        publicationIdentity: publicationIdentity(item.entry),
+        seriesType,
+        multiplicity: seriesType === "exclusive" ? Number(ev.combo.split(":")[1]) : null,
         combination: ev.combo,
         count: ev.info.count,
         availability: ev.info.state,
@@ -435,6 +460,8 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
 
   return {
     periodChunkCount: periodItems.length,
+    invalidTimestampRecords,
+    timestampConflicts: filteredItems.filter(item => item.timestampInfo.conflict).length,
     totalChunks: filteredItems.length,
     chunksWithAnyAvailable,
     chunksFullyAvailable,
@@ -456,107 +483,70 @@ export function aggregatePeriod(rawChunks, range, options = {}) {
   };
 }
 
-export function buildTimeSeries(filteredItems, combo, range, granularity = "auto") {
-  const itemsAsc = [...(filteredItems || [])].sort((a, b) => a.tsMs - b.tsMs || a.entry.id.localeCompare(b.entry.id));
-  const spanDays = range?.valid ? Math.max(1, (range.endMs - range.startMs) / 86400000) : 1;
-  let effective = granularity;
-  if (effective === "auto") {
-    if (itemsAsc.length <= 96 && spanDays <= 3.1) effective = "chunk";
-    else if (spanDays <= 7.5) effective = "hour";
-    else effective = "day";
+export function buildTimeSeries(filteredItems, combo, range, granularity = "auto", {failedDates=[]} = {}) {
+  // Reuse canonical publication selection and measurement time if callers supply raw inventory items.
+  const unique = new Map();
+  for (const item of filteredItems || []) {
+    const previous = unique.get(item.entry.id);
+    if (!previous || (item.entry.storage === "current" && previous.entry.storage !== "current")) unique.set(item.entry.id, item);
   }
-
+  const itemsAsc = [...unique.values()].filter(item => Number.isFinite(item.tsMs) && range?.valid && item.tsMs>=range.startMs && item.tsMs<=range.endMs)
+    .sort((a,b) => a.tsMs-b.tsMs || a.entry.id.localeCompare(b.entry.id));
+  const spanDays = range?.valid ? Math.max(1, (range.endMs-range.startMs)/86400000) : 1;
+  const effective = granularity === "auto" ? (itemsAsc.length<=96 && spanDays<=3.1 ? "chunk" : spanDays<=7.5 ? "hour" : "day") : granularity;
+  const points = [];
   if (effective === "chunk") {
-    const points = itemsAsc.map(item => {
-      const info = getChunkComboInfo(item.entry, combo);
-      return {
-        kind: "chunk",
-        key: item.entry.id,
-        label: limaIsoFromMs(item.tsMs).slice(5, 16).replace("T", " "),
-        startMs: item.tsMs,
-        endMs: item.tsMs,
-        chunkId: item.entry.id,
-        entry: item.entry,
-        chunkCount: 1,
-        availableCount: info.state === "available" ? 1 : 0,
-        unavailableCount: info.state === "available" ? 0 : 1,
-        value: info.state === "available" ? info.count : null,
-        status: info.state === "available" ? "available" : info.state,
-      };
-    });
-    const maxVal = points.reduce((m, p) => (p.value !== null && p.value > m ? p.value : m), 0);
-    return { granularity: "chunk", combo, points, maxVal };
-  }
-
-  if (effective === "day") {
-    const dates = range?.valid ? enumerateIsoDates(range.startDate, range.endDate) : [];
-    const byDay = new Map(dates.map(d => [d, []]));
+    for (const item of itemsAsc) points.push(summarizeBucket("chunk",item.entry.id,limaIsoFromMs(item.tsMs).slice(5,19).replace("T"," "),item.tsMs,item.tsMs,[item],combo,failedDates));
+  } else if (effective === "day") {
+    const byDay = new Map(enumerateIsoDates(range?.startDate,range?.endDate).map(d=>[d,[]]));
+    for (const item of itemsAsc) byDay.get(limaDateString(new Date(item.tsMs)))?.push(item);
+    for (const [date,list] of byDay) {
+      const start=Date.parse(`${date}T00:00:00.000${LIMA_OFFSET}`);
+      points.push(summarizeBucket("day",date,date.slice(5),start,start+86399999,list,combo,failedDates));
+    }
+  } else if (effective === "hour" && range?.valid) {
+    const start = Math.floor((range.startMs-5*3600000)/3600000)*3600000+5*3600000;
+    const byHour = new Map();
+    // A validated 90-day custom period has at most 2161 intersecting hour buckets.
+    for (let h=start;h<=range.endMs;h+=3600000) byHour.set(h,[]);
     for (const item of itemsAsc) {
-      const d = limaDateString(new Date(item.tsMs));
-      if (!byDay.has(d)) byDay.set(d, []);
-      byDay.get(d).push(item);
+      const h=Math.floor((item.tsMs-5*3600000)/3600000)*3600000+5*3600000;
+      byHour.get(h)?.push(item);
     }
-    const points = [...byDay.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, list]) => {
-      const startMs = Date.parse(`${date}T00:00:00.000${LIMA_OFFSET}`);
-      const endMs = Date.parse(`${date}T23:59:59.999${LIMA_OFFSET}`);
-      return summarizeBucket("day", date, date.slice(5), startMs, endMs, list, combo);
-    });
-    const maxVal = points.reduce((m, p) => (p.value !== null && p.value > m ? p.value : m), 0);
-    return { granularity: "day", combo, points, maxVal };
+    for (const [h,list] of byHour) {
+      const iso=limaIsoFromMs(h);
+      points.push(summarizeBucket("hour",iso,`${iso.slice(5,10)} ${iso.slice(11,16)}`,h,h+3599999,list,combo,failedDates));
+    }
   }
-
-  // Hourly aggregation aligned to America/Lima clock hours.
-  const startFloor = range?.valid
-    ? Math.floor((range.startMs - 5 * 3600000) / 3600000) * 3600000 + 5 * 3600000
-    : (itemsAsc[0]?.tsMs ?? Date.now());
-  const endCeil = range?.valid ? range.endMs : (itemsAsc.at(-1)?.tsMs ?? startFloor);
-  const buckets = new Map();
-  for (let h = startFloor; h <= endCeil && buckets.size < 400; h += 3600000) {
-    buckets.set(h, []);
-  }
-  for (const item of itemsAsc) {
-    const h = Math.floor((item.tsMs - 5 * 3600000) / 3600000) * 3600000 + 5 * 3600000;
-    if (!buckets.has(h)) buckets.set(h, []);
-    buckets.get(h).push(item);
-  }
-  const points = [...buckets.entries()].sort(([a], [b]) => a - b).map(([h, list]) => {
-    const iso = limaIsoFromMs(h);
-    return summarizeBucket("hour", iso, `${iso.slice(5, 10)} ${iso.slice(11, 13)}h`, h, h + 3599999, list, combo);
-  });
-  const maxVal = points.reduce((m, p) => (p.value !== null && p.value > m ? p.value : m), 0);
-  return { granularity: "hour", combo, points, maxVal };
+  const valid = points.filter(p=>p.value!==null);
+  return {granularity:effective, combo, points, maxVal:valid.reduce((m,p)=>Math.max(m,p.value),0),
+    total:valid.length ? valid.reduce((sum,p)=>sum+p.value,0) : null,
+    mean:valid.length ? valid.reduce((sum,p)=>sum+p.value,0)/valid.length : null,
+    validBuckets:valid.length, availableChunks:points.reduce((sum,p)=>sum+p.availableCount,0),
+    unavailableChunks:points.reduce((sum,p)=>sum+p.unavailableCount,0),
+    partial:points.some(p=>p.unavailableCount>0 || p.archiveUnavailable)};
 }
-
-function summarizeBucket(kind, key, label, startMs, endMs, items, combo) {
-  if (!items.length) {
-    return {
-      kind, key, label, startMs, endMs, chunkId: null, entry: null,
-      chunkCount: 0, availableCount: 0, unavailableCount: 0, value: null, status: "no_data",
-    };
-  }
-  let sum = 0;
-  let avail = 0;
-  let unavail = 0;
+function summarizeBucket(kind,key,label,startMs,endMs,items,combo,failedDates=[]) {
+  let sum=0, avail=0;
+  const states={};
+  const configs=new Map();
   for (const item of items) {
-    const info = getChunkComboInfo(item.entry, combo);
-    if (info.state === "available") {
-      avail += 1;
-      sum += info.count;
-    } else {
-      unavail += 1;
-    }
+    const info=seriesInfo(item.entry,combo);
+    if (info.state === "available") {avail++;sum+=info.count;}
+    else states[info.state]=(states[info.state]||0)+1;
+    const prov=item.prov || chunkProvenance(item.entry);
+    configs.set(prov.key,prov);
   }
-  const status = avail === 0 ? "unavailable" : unavail > 0 ? "partial" : "available";
-  return {
-    kind, key, label, startMs, endMs,
-    chunkId: items.length === 1 ? items[0].entry.id : null,
-    entry: items.length === 1 ? items[0].entry : null,
-    chunkCount: items.length,
-    availableCount: avail,
-    unavailableCount: unavail,
-    value: avail > 0 ? sum : null,
-    status,
-  };
+  const archiveUnavailable=failedDates.includes(limaDateString(new Date(startMs)));
+  const unavail=items.length-avail;
+  return {kind,key,label,startMs,endMs,chunkId:kind === "chunk" ? items[0]?.entry.id : null,
+    entry:kind === "chunk" ? items[0]?.entry : null,
+    chunkCount:items.length, availableCount:avail, unavailableCount:unavail,
+    value:avail ? sum : null,
+    status:!items.length ? (archiveUnavailable ? "archive_unavailable" : "no_data") : !avail ? "unavailable" : unavail || archiveUnavailable ? "partial" : "available",
+    states, archiveUnavailable, configurations:[...configs.values()],
+    timestampConflict:items.some(item=>item.timestampInfo?.conflict),
+    publicationIdentity:kind === "chunk" ? publicationIdentity(items[0]?.entry) : ""};
 }
 
 function csvCell(value) {
@@ -591,4 +581,40 @@ export function buildCoincidenceCsv(rows) {
     ].join(","));
   }
   return lines.join("\n") + "\n";
+}
+
+// Versioned scientific exports are separate from the original eight-column CSV.
+export const TIME_ASSIGNMENT_POLICY = "full_chunk_by_measurement_start_America/Lima";
+function writeCsv(header, rows) {
+  return [header.join(","),...rows.map(row=>row.map(csvCell).join(","))].join("\n")+"\n";
+}
+function configExport(configurations) {
+  const list=configurations || [];
+  const single=list.length===1 ? list[0] : {};
+  return [single.algorithm_revision,single.analyzer_version,single.coincidence_window_ns,single.coincidence_mode,
+    single.baseline_mode,single.baseline_value_adc,single.timing_quality,
+    list.length>1 ? "mixed_exploratory" : list.some(c=>c.isUnknown || c.isIncomplete) ? "unknown_or_incomplete" : list.length ? "single" : "unavailable",
+    JSON.stringify(list.map(c=>c.key)),JSON.stringify(list)];
+}
+const SCIENCE_COLUMNS=["algorithm_revision","analyzer_version","coincidence_window_ns","coincidence_mode","baseline_mode","baseline_value_adc","timing_quality","configuration_status","configuration_keys","configuration_provenance"];
+export function buildChunkRecordsCsv(rows,{failedDates=[]}={}) {
+  const header=["schema_version","measurement_timestamp_lima","source_timestamp","timestamp_source","timestamp_id_conflict","timezone","chunk_id","publication_identity","storage","commit","manifest","series_type","combination","multiplicity","coincidence_count","count_availability","valid_contributing_chunks","unavailable_contributing_chunks",...SCIENCE_COLUMNS,"time_assignment_policy","metric","archive_query_partial","failed_archive_dates"];
+  return writeCsv(header,(rows || []).map(row=>[2,limaIsoFromMs(row.tsMs),row.sourceTimestamp,row.timestampSource,Boolean(row.timestampConflict),LIMA_TZ,
+    row.chunkId,row.publicationIdentity || publicationIdentity(row.entry),row.entry?.storage,row.entry?.commit,row.entry?.manifest,
+    row.seriesType || "inclusive",row.seriesType==="exclusive" ? "" : row.combination,row.multiplicity,
+    row.availability==="available" ? row.count : "",row.availability,row.availability==="available"?1:0,row.availability==="available"?0:1,
+    ...configExport([row.provenance]),TIME_ASSIGNMENT_POLICY,"counts",failedDates.length>0,failedDates.join(";")]));
+}
+export function buildTimeSeriesCsv(seriesList,{range,failedDates=[]}={}) {
+  const header=["schema_version","series_type","combination","multiplicity","resolution","bucket_start_lima","bucket_end_lima","timezone","chunk_id","publication_identity","coincidence_count","count_availability","count_state_breakdown","published_chunks","valid_contributing_chunks","unavailable_contributing_chunks","partial_coverage","archive_unavailable","range_clipped",...SCIENCE_COLUMNS,"query_start_lima","query_end_lima","time_assignment_policy","metric","archive_query_partial","failed_archive_dates"];
+  const rows=[];
+  for (const series of seriesList || []) for (const point of series.points) {
+    const exclusive=/^exclusive:[234]$/.test(series.combo);
+    rows.push([2,exclusive?"exclusive":"inclusive",exclusive?"":series.combo,exclusive?series.combo.split(":")[1]:"",series.granularity,
+      limaIsoFromMs(point.startMs),limaIsoFromMs(point.endMs),LIMA_TZ,point.chunkId,point.publicationIdentity,
+      point.value,point.status,JSON.stringify(point.states),point.chunkCount,point.availableCount,point.unavailableCount,point.status==="partial",point.archiveUnavailable,
+      Boolean(range?.valid&&(point.startMs<range.startMs||point.endMs>range.endMs)),...configExport(point.configurations),
+      range?.valid?limaIsoFromMs(range.startMs):"",range?.valid?limaIsoFromMs(range.endMs):"",TIME_ASSIGNMENT_POLICY,"counts",failedDates.length>0,failedDates.join(";")]);
+  }
+  return writeCsv(header,rows);
 }

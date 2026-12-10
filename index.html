@@ -15,8 +15,8 @@
   </script>
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=12">
-  <script src="app.js?v=13" defer></script>
+  <link rel="stylesheet" href="styles.css?v=13">
+  <script src="app.js?v=14" defer></script>
 </head>
 <body>
   <script>
@@ -215,14 +215,25 @@
                 <p id="coinc-chart-subtitle" class="coinc-note muted"></p>
               </div>
               <div class="coinc-chart-controls">
-                <button id="coinc-clear-bucket" type="button" class="coinc-btn" hidden data-i18n="coincClearBucket"></button>
-                <label class="coinc-inline-select"><span data-i18n="coincGranularity"></span><select id="coinc-granularity"><option value="auto" data-i18n="coincGranAuto"></option><option value="chunk" data-i18n="coincGranChunk"></option><option value="hour" data-i18n="coincGranHour"></option><option value="day" data-i18n="coincGranDay"></option></select></label>
+                <label class="coinc-inline-select"><span data-i18n="statisticalSeries"></span><select id="coinc-series-type"><option value="inclusive" data-i18n="coincInclusive"></option><option value="exclusive" data-i18n="coincExclusive"></option></select></label>
+                <label id="coinc-exclusive-selector" class="coinc-inline-select" hidden><span data-i18n="coincExclusive"></span><select id="coinc-exclusive-series"><option value="2" data-i18n="exclusiveTwo"></option><option value="3" data-i18n="exclusiveThree"></option><option value="4" data-i18n="exclusiveFour"></option></select></label>
+                <label class="coinc-inline-select"><span data-i18n="statisticalMetric"></span><select id="coinc-metric" aria-describedby="coinc-rate-note"><option value="counts" data-i18n="coincidenceCounts"></option><option value="rate" disabled data-i18n="rateUnavailable"></option></select></label>
+                <button id="coinc-clear-bucket" type="button" class="coinc-btn" hidden data-i18n="clearTimeFilter"></button>
+                <label class="coinc-inline-select"><span data-i18n="timeResolution"></span><select id="coinc-granularity"><option value="auto" data-i18n="coincGranAuto"></option><option value="chunk" data-i18n="coincGranChunk"></option><option value="hour" data-i18n="coincGranHour"></option><option value="day" data-i18n="coincGranDay"></option></select></label>
               </div>
             </div>
-            <div class="coinc-chart-box">
+            <p id="coinc-rate-note" class="coinc-note muted" data-i18n="rateUnavailableReason"></p>
+            <p id="coinc-timestamp-warning" class="coinc-warning" hidden></p>
+            <div id="coinc-chart-stats" class="coinc-chart-stats"></div>
+            <div id="coinc-chart-legend" class="coinc-chart-legend"></div>
+            <div class="coinc-chart-box" tabindex="0" role="region" data-i18n-aria-label="coincChartAria">
               <svg id="coinc-time-chart" viewBox="0 0 760 175" role="img" data-i18n-aria-label="coincChartAria"></svg>
               <p id="coinc-chart-empty" class="coinc-chart-empty" hidden></p>
             </div>
+            <div id="coinc-chart-paging" class="coinc-chart-controls" hidden><button id="coinc-chart-prev" type="button" class="coinc-btn" data-i18n="previousChartWindow"></button><span id="coinc-chart-window"></span><button id="coinc-chart-next" type="button" class="coinc-btn" data-i18n="nextChartWindow"></button></div>
+            <p class="coinc-note muted" data-i18n="chartAvailabilityKey"></p>
+            <p id="coinc-point-detail" class="coinc-point-detail" role="status"></p>
+            <p class="coinc-note muted" data-i18n="chartScopeNote"></p>
           </div>
 
           <div class="coinc-section">
@@ -233,9 +244,12 @@
               </div>
               <div class="coinc-table-controls">
                 <label class="coinc-check"><input id="coinc-show-zero" type="checkbox"><span data-i18n="coincShowZero"></span></label>
+                <label class="coinc-check"><input id="coinc-show-unavailable" type="checkbox"><span data-i18n="showUnavailableRecords"></span></label>
                 <label class="coinc-inline-input"><span data-i18n="coincMinCount"></span><input id="coinc-min-count" type="number" min="0" step="1" value="1"></label>
                 <label class="coinc-inline-select"><span data-i18n="coincSortBy"></span><select id="coinc-sort"><option value="count_desc" data-i18n="coincSortCount"></option><option value="time_desc" data-i18n="coincSortNewest"></option><option value="time_asc" data-i18n="coincSortOldest"></option></select></label>
-                <button id="coinc-export-csv" type="button" class="coinc-btn coinc-btn-primary" data-i18n="coincExportCsv"></button>
+                <button id="coinc-export-csv" type="button" class="coinc-btn" data-i18n="legacyInclusiveCsv"></button>
+                <button id="coinc-export-records" type="button" class="coinc-btn coinc-btn-primary" data-i18n="exportChunkRecords"></button>
+                <button id="coinc-export-chart" type="button" class="coinc-btn coinc-btn-primary" data-i18n="exportChartData"></button>
               </div>
             </div>
             <div class="coinc-table-wrap">
@@ -244,7 +258,7 @@
                   <tr>
                     <th data-i18n="coincColTime"></th>
                     <th data-i18n="coincColChunk"></th>
-                    <th data-i18n="coincColCombo"></th>
+                    <th data-i18n="statisticalSeries"></th>
                     <th data-i18n="coincColEvents"></th>
                     <th data-i18n="coincColConfig"></th>
                     <th data-i18n="coincColAction"></th>

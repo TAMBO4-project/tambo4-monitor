@@ -29,6 +29,7 @@ data/*/cache/
 !/tests/test_summary.py
 !/tests/test_analysis.py
 !/tests/test_overview.py
+!/tests/test_statistics.py
 /requirements.txt
 /.qa/
 

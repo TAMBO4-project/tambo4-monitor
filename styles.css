@@ -1667,3 +1667,31 @@ body.dark-mode #coincidence-panel { --summary-accent: #bdd4f0; }
   #overview-view .status-item { padding: 8px 6px; }
   #overview-view .state { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 }
+/* UI-5: readable statistical chart at native pixel scale, with internal scrolling. */
+#coincidence-panel .coinc-chart-box { overflow-x: auto; min-width: 0; min-height: 0; }
+#coinc-time-chart { max-width: none; }
+#coinc-time-chart text { font-size: 12px; }
+#coinc-time-chart .coinc-bar { fill: var(--series-color); }
+#coinc-time-chart .coinc-bar.zero { fill: var(--surface); stroke: var(--series-color); }
+#coinc-time-chart .coinc-bar.unavailable { fill: none; stroke: var(--muted); stroke-dasharray: 2 2; }
+#coinc-time-chart .coinc-bar.partial { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 3 2; }
+#coinc-time-chart .coinc-bar.active-bucket { stroke: var(--ink); stroke-width: 2; }
+#coinc-time-chart .coinc-bar:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+.coinc-chart-stats p { margin: 3px 0; font-size: 12px; line-height: 1.5; }
+.coinc-chart-stats strong { color: var(--badge-ink); font-weight: 500; }
+.coinc-chart-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; }
+.coinc-series-label { display: inline-flex; align-items: center; gap: 6px; }
+.coinc-series-label::before { content: ''; width: 15px; height: 5px; background: var(--series-color); }
+.coinc-point-detail { margin: 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+#coincidence-panel .coinc-chart-controls { align-items: center; }
+#coincidence-panel .coinc-chart-controls select { max-width: 100%; min-width: 0; }
+#coincidence-panel .coinc-inline-select { flex-wrap: wrap; min-width: 0; }
+#coincidence-panel .coinc-table small { display: block; }
+#coincidence-panel .coinc-table details p { margin: 6px 0; font-size: 11px; overflow-wrap: anywhere; }
+#coincidence-panel .coinc-table details summary { cursor: pointer; }
+#coinc-chart-window { font-size: 12px; }
+@media (max-width: 600px) {
+  #coincidence-panel .coinc-chart-controls { width: 100%; gap: 8px; }
+  #coincidence-panel .coinc-chart-controls label { flex: 1 1 150px; }
+  #coincidence-panel .coinc-table-controls { justify-content: flex-start; }
+}
