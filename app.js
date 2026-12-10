@@ -53,6 +53,90 @@ EN: {
   running: "Running", waiting: "Waiting", stopping: "Stopping", stopped: "Stopped", error: "Error", unknown: "Unknown",
   availablePlots: "{count} available plots",
   summaryView: "Summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
+  coincidenceSummary: "Coincidence Summary",
+  coincTitle: "Coincidence summary & event search",
+  coincPeriodLabel: "Period selection",
+  coincToday: "Today",
+  coincYesterday: "Yesterday",
+  coincLast24h: "Last 24h",
+  coincLast7d: "Last 7 days",
+  coincCustom: "Custom",
+  coincStartDate: "Start",
+  coincEndDate: "End",
+  coincApply: "Apply",
+  coincRefresh: "Refresh",
+  coincConfigFilter: "Configuration",
+  coincConfigAll: "All configurations ({count})",
+  coincConfigUnknown: "Unknown provenance",
+  coincPeriodRolling: "Rolling 24h (America/Lima)",
+  coincPeriodCalendar: "Calendar range (America/Lima)",
+  coincStatPeriod: "Selected period",
+  coincStatAnalyzed: "Analyzed chunks",
+  coincStatAvailable: "With coincidence counts",
+  coincStatIncomplete: "Unavailable / incomplete",
+  coincStatConfig: "Analysis configuration",
+  coincStatLatest: "Latest measurement",
+  coincMixedBadge: "Mixed ({count})",
+  coincSingleConfig: "Uniform",
+  coincMixedWarning: "Mixed analysis configurations detected in this period ({configs}). Use the Configuration filter to avoid combining incompatible settings.",
+  coincUnknownWarning: "Some chunks in this period lack analysis provenance metadata (analyzer version / window / mode).",
+  coincBoundaryNote: "Chunks are matched by chunk start measurement time (America/Lima). Boundary-overlapping chunks reflect full chunk totals, not event-level time slicing.",
+  coincComboHeading: "Coincidence totals by combination",
+  coincNonExclusiveNote: "Counts are evaluated independently per combination (coincidence_mode). Combinations overlap and are NOT mutually exclusive — do not sum across combinations as unique physical events.",
+  coincGroupDouble: "Double coincidences",
+  coincGroupTriple: "Triple coincidences",
+  coincGroupQuadruple: "Quadruple coincidence",
+  coincMultiSelect: "Multi-select",
+  coincMatchRule: "Match",
+  coincMatchAny: "ANY selected",
+  coincMatchAll: "ALL selected",
+  coincChunksHit: "{count} chunks",
+  coincAvailCov: "{avail}/{total} avail",
+  coincUnavailCov: "{unavail} unavail",
+  coincNotAnalyzedCov: "{na} not analyzed",
+  coincChartTitle: "Coincidences over time · {combo}",
+  coincChartSubChunk: "Per-chunk counts · click a bar to open its plots",
+  coincChartSubBucket: "Aggregated {unit} counts · gaps indicate no analyzed chunks (not zero) · click a bar to filter table",
+  coincUnitHour: "hourly",
+  coincUnitDay: "daily",
+  coincGranularity: "View",
+  coincGranAuto: "Auto",
+  coincGranChunk: "Chunk",
+  coincGranHour: "Hourly",
+  coincGranDay: "Daily",
+  coincClearBucket: "Clear time filter",
+  coincChartAria: "Coincidence count distribution over time",
+  coincChartEmpty: "No analyzed chunks in the selected period.",
+  coincTableTitle: "Matching chunks ({chunks} chunks · {rows} rows)",
+  coincTableSubSingle: "Showing combination {combo}",
+  coincTableSubMulti: "Showing {combos} ({rule} rule)",
+  coincShowZero: "Show zero-event chunks",
+  coincMinCount: "Min",
+  coincSortBy: "Sort",
+  coincSortCount: "Count (high → low)",
+  coincSortNewest: "Time (newest)",
+  coincSortOldest: "Time (oldest)",
+  coincExportCsv: "Export CSV",
+  coincColTime: "Measurement time (Lima)",
+  coincColChunk: "Chunk ID",
+  coincColCombo: "Combination",
+  coincColEvents: "Events",
+  coincColConfig: "Configuration",
+  coincColAction: "Plots",
+  coincOpenPlot: "Open plot",
+  coincArchiveBadge: "Archive",
+  coincStateUnavailable: "Unavailable",
+  coincStateNotAnalyzed: "Not analyzed",
+  coincStateMalformed: "Malformed",
+  coincLoading: "Loading archive index files for the selected period…",
+  coincFailed: "Could not load archive index files. Click Refresh to retry.",
+  coincPartial: "Partially loaded: failed to fetch {count} daily index file(s) ({dates}). Showing available days.",
+  coincInvalidRange: "Choose valid start and end dates (start ≤ end ≤ today in America/Lima).",
+  coincRangeTooLarge: "Custom range is limited to 90 days to avoid excessive requests.",
+  coincEmptyNoChunks: "No analyzed chunks found in this period.",
+  coincEmptyZeroEvents: "Analyzed chunks exist in this period ({count}), but none matched the active coincidence filter (all confirmed 0 or below minimum). Enable 'Show zero-event chunks' to inspect them.",
+  coincNoDataGap: "No analyzed chunks",
+  coincBucketFiltered: "Filtered to {label}",
   staleStatus: "Telemetry stale · last reported {state} ({time})",
   statusStoppedFresh: "Acquisition stopped · confirmed {time}",
   statusStoppedOld: "Last confirmed stopped ({time}) · current state unconfirmed",
@@ -139,6 +223,90 @@ KO: {
   running: "실행 중", waiting: "대기 중", stopping: "종료 중", stopped: "중지됨", error: "오류", unknown: "알 수 없음",
   availablePlots: "그래프 {count}개",
   summaryView: "요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
+  coincidenceSummary: "동시검출 요약",
+  coincTitle: "동시검출 요약 및 청크 검색",
+  coincPeriodLabel: "기간 선택",
+  coincToday: "오늘",
+  coincYesterday: "어제",
+  coincLast24h: "최근 24시간",
+  coincLast7d: "최근 7일",
+  coincCustom: "사용자 지정",
+  coincStartDate: "시작일",
+  coincEndDate: "종료일",
+  coincApply: "적용",
+  coincRefresh: "새로고침",
+  coincConfigFilter: "분석 설정",
+  coincConfigAll: "모든 설정 ({count}개)",
+  coincConfigUnknown: "분석 출처 미상",
+  coincPeriodRolling: "최근 24시간 이동 구간 (리마 시각)",
+  coincPeriodCalendar: "달력 날짜 구간 (리마 시각)",
+  coincStatPeriod: "선택 기간",
+  coincStatAnalyzed: "분석 완료 청크",
+  coincStatAvailable: "집계 가능 청크",
+  coincStatIncomplete: "미제공 / 불완전",
+  coincStatConfig: "분석 설정 상태",
+  coincStatLatest: "최근 측정 시각",
+  coincMixedBadge: "혼합 ({count}종)",
+  coincSingleConfig: "단일 설정",
+  coincMixedWarning: "선택한 기간에 서로 다른 분석 설정이 혼합되어 있습니다 ({configs}). 호환되지 않는 결과를 합산하지 않도록 상단 '분석 설정' 필터를 선택하세요.",
+  coincUnknownWarning: "이 기간의 일부 청크에는 분석 설정 출처(버전/윈도우/모드)가 기록되어 있지 않습니다.",
+  coincBoundaryNote: "기간 필터는 청크 시작 측정 시각(America/Lima) 기준입니다. 경계에 걸친 청크는 이벤트 단위 절단이 아닌 해당 청크 전체 집계를 표시합니다.",
+  coincComboHeading: "조합별 동시검출 집계",
+  coincNonExclusiveNote: "각 조합의 횟수는 조합별 독립 매칭(coincidence_mode) 결과로 상호 배타적이지 않습니다. 서로 다른 조합의 합을 고유 물리 이벤트 수로 해석하지 마세요.",
+  coincGroupDouble: "2중 동시검출 (Double)",
+  coincGroupTriple: "3중 동시검출 (Triple)",
+  coincGroupQuadruple: "4중 동시검출 (Quadruple)",
+  coincMultiSelect: "복수 조합 선택",
+  coincMatchRule: "일치 조건",
+  coincMatchAny: "하나라도 충족 (ANY)",
+  coincMatchAll: "모두 충족 (ALL)",
+  coincChunksHit: "청크 {count}개",
+  coincAvailCov: "{avail}/{total} 확인",
+  coincUnavailCov: "{unavail} 미제공",
+  coincNotAnalyzedCov: "{na} 미분석",
+  coincChartTitle: "시간별 동시검출 추이 · {combo}",
+  coincChartSubChunk: "청크별 횟수 · 막대를 클릭하면 해당 청크 그래프를 엽니다",
+  coincChartSubBucket: "{unit} 단위 집계 · 빈 구간은 0이 아닌 미관측/미분석 구간입니다 · 막대를 클릭하면 표를 필터링합니다",
+  coincUnitHour: "시간별",
+  coincUnitDay: "일별",
+  coincGranularity: "표시 단위",
+  coincGranAuto: "자동",
+  coincGranChunk: "청크별",
+  coincGranHour: "시간별",
+  coincGranDay: "일별",
+  coincClearBucket: "시간 필터 해제",
+  coincChartAria: "시간별 동시검출 분포 그래프",
+  coincChartEmpty: "선택한 기간에 분석된 청크가 없습니다.",
+  coincTableTitle: "조건 일치 청크 ({chunks}개 청크 · {rows}행)",
+  coincTableSubSingle: "선택 조합: {combo}",
+  coincTableSubMulti: "선택 조합: {combos} ({rule} 조건)",
+  coincShowZero: "0건 청크 표시",
+  coincMinCount: "최소 건수",
+  coincSortBy: "정렬",
+  coincSortCount: "건수 높은 순",
+  coincSortNewest: "최신 측정 순",
+  coincSortOldest: "오래된 측정 순",
+  coincExportCsv: "CSV 내보내기",
+  coincColTime: "측정 시각 (리마)",
+  coincColChunk: "청크 ID",
+  coincColCombo: "조합",
+  coincColEvents: "이벤트 수",
+  coincColConfig: "분석 설정",
+  coincColAction: "그래프",
+  coincOpenPlot: "그래프 열기",
+  coincArchiveBadge: "아카이브",
+  coincStateUnavailable: "미제공",
+  coincStateNotAnalyzed: "미분석",
+  coincStateMalformed: "형식 오류",
+  coincLoading: "선택한 기간의 일별 아카이브 인덱스를 불러오는 중…",
+  coincFailed: "아카이브 인덱스를 불러오지 못했습니다. 새로고침을 눌러 다시 시도하세요.",
+  coincPartial: "일부 로드됨: {count}개 일별 인덱스 로드 실패 ({dates}). 불러온 날짜만 표시합니다.",
+  coincInvalidRange: "올바른 시작일과 종료일을 입력하세요 (리마 시각 기준 시작일 ≤ 종료일 ≤ 오늘).",
+  coincRangeTooLarge: "사용자 지정 기간은 과도한 요청 방지를 위해 최대 90일로 제한됩니다.",
+  coincEmptyNoChunks: "선택한 기간에 분석 완료된 청크가 없습니다.",
+  coincEmptyZeroEvents: "분석된 청크({count}개)는 존재하지만 현재 필터 조건과 일치하는 동시검출이 없습니다(모두 0건 또는 최소 건수 미만). '0건 청크 표시'를 켜서 확인할 수 있습니다.",
+  coincNoDataGap: "분석된 청크 없음",
+  coincBucketFiltered: "선택 구간: {label}",
   staleStatus: "상태 지연(stale) · 마지막 보고 {state} ({time})",
   statusStoppedFresh: "수집 정상 중지 · 확인 시각 {time}",
   statusStoppedOld: "마지막 중지 확인 ({time}) · 현재 상태 미확인",
@@ -225,6 +393,90 @@ ES: {
   running: "En ejecución", waiting: "En espera", stopping: "Deteniendo", stopped: "Detenido", error: "Error", unknown: "Desconocido",
   availablePlots: "{count} gráficos disponibles",
   summaryView: "Resumen", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
+  coincidenceSummary: "Resumen de coincidencias",
+  coincTitle: "Resumen de coincidencias y búsqueda de bloques",
+  coincPeriodLabel: "Selección de período",
+  coincToday: "Hoy",
+  coincYesterday: "Ayer",
+  coincLast24h: "Últimas 24 h",
+  coincLast7d: "Últimos 7 días",
+  coincCustom: "Personalizado",
+  coincStartDate: "Inicio",
+  coincEndDate: "Fin",
+  coincApply: "Aplicar",
+  coincRefresh: "Actualizar",
+  coincConfigFilter: "Configuración",
+  coincConfigAll: "Todas las configuraciones ({count})",
+  coincConfigUnknown: "Procedencia desconocida",
+  coincPeriodRolling: "Últimas 24 h móviles (America/Lima)",
+  coincPeriodCalendar: "Rango de calendario (America/Lima)",
+  coincStatPeriod: "Período seleccionado",
+  coincStatAnalyzed: "Bloques analizados",
+  coincStatAvailable: "Con conteos disponibles",
+  coincStatIncomplete: "No disponibles / incompletos",
+  coincStatConfig: "Configuración del análisis",
+  coincStatLatest: "Última medición",
+  coincMixedBadge: "Mixta ({count})",
+  coincSingleConfig: "Uniforme",
+  coincMixedWarning: "Se detectaron configuraciones de análisis mixtas en este período ({configs}). Use el filtro de Configuración para evitar combinar resultados incompatibles.",
+  coincUnknownWarning: "Algunos bloques de este período carecen de metadatos de procedencia (versión / ventana / modo).",
+  coincBoundaryNote: "Los bloques se seleccionan por su hora de inicio de medición (America/Lima). Los bloques que cruzan un límite muestran el total del bloque completo, no un recorte por evento.",
+  coincComboHeading: "Totales de coincidencias por combinación",
+  coincNonExclusiveNote: "Los conteos se evalúan de forma independiente por combinación (coincidence_mode). Las combinaciones se superponen y NO son mutuamente excluyentes: no sume combinaciones distintas como eventos físicos únicos.",
+  coincGroupDouble: "Coincidencias dobles",
+  coincGroupTriple: "Coincidencias triples",
+  coincGroupQuadruple: "Coincidencia cuádruple",
+  coincMultiSelect: "Selección múltiple",
+  coincMatchRule: "Regla",
+  coincMatchAny: "CUALQUIERA (ANY)",
+  coincMatchAll: "TODAS (ALL)",
+  coincChunksHit: "{count} bloques",
+  coincAvailCov: "{avail}/{total} disp.",
+  coincUnavailCov: "{unavail} no disp.",
+  coincNotAnalyzedCov: "{na} sin analizar",
+  coincChartTitle: "Coincidencias en el tiempo · {combo}",
+  coincChartSubChunk: "Conteos por bloque · haga clic en una barra para abrir sus gráficos",
+  coincChartSubBucket: "Conteos agregados ({unit}) · los vacíos indican ausencia de bloques analizados (no cero) · haga clic para filtrar",
+  coincUnitHour: "por hora",
+  coincUnitDay: "por día",
+  coincGranularity: "Vista",
+  coincGranAuto: "Auto",
+  coincGranChunk: "Bloque",
+  coincGranHour: "Por hora",
+  coincGranDay: "Por día",
+  coincClearBucket: "Quitar filtro temporal",
+  coincChartAria: "Distribución temporal de coincidencias",
+  coincChartEmpty: "No hay bloques analizados en el período seleccionado.",
+  coincTableTitle: "Bloques coincidentes ({chunks} bloques · {rows} filas)",
+  coincTableSubSingle: "Mostrando combinación {combo}",
+  coincTableSubMulti: "Mostrando {combos} (regla {rule})",
+  coincShowZero: "Mostrar bloques con 0 eventos",
+  coincMinCount: "Mín.",
+  coincSortBy: "Ordenar",
+  coincSortCount: "Conteo (mayor → menor)",
+  coincSortNewest: "Hora (más reciente)",
+  coincSortOldest: "Hora (más antigua)",
+  coincExportCsv: "Exportar CSV",
+  coincColTime: "Hora de medición (Lima)",
+  coincColChunk: "ID de bloque",
+  coincColCombo: "Combinación",
+  coincColEvents: "Eventos",
+  coincColConfig: "Configuración",
+  coincColAction: "Gráficos",
+  coincOpenPlot: "Abrir gráfico",
+  coincArchiveBadge: "Archivo",
+  coincStateUnavailable: "No disponible",
+  coincStateNotAnalyzed: "No analizado",
+  coincStateMalformed: "Mal formado",
+  coincLoading: "Cargando índices diarios del archivo para el período seleccionado…",
+  coincFailed: "No se pudieron cargar los índices del archivo. Pulse Actualizar para reintentar.",
+  coincPartial: "Carga parcial: fallaron {count} archivo(s) diarios ({dates}). Se muestran los días disponibles.",
+  coincInvalidRange: "Elija fechas válidas de inicio y fin (inicio ≤ fin ≤ hoy en America/Lima).",
+  coincRangeTooLarge: "El rango personalizado está limitado a 90 días para evitar solicitudes excesivas.",
+  coincEmptyNoChunks: "No se encontraron bloques analizados en este período.",
+  coincEmptyZeroEvents: "Existen bloques analizados ({count}), pero ninguno coincide con el filtro activo (todos son 0 o menores al mínimo). Active 'Mostrar bloques con 0 eventos' para inspeccionarlos.",
+  coincNoDataGap: "Sin bloques analizados",
+  coincBucketFiltered: "Filtrado a {label}",
   staleStatus: "Telemetría desactualizada (stale) · último estado {state} ({time})",
   statusStoppedFresh: "Adquisición detenida · confirmado {time}",
   statusStoppedOld: "Última detención confirmada ({time}) · estado actual sin confirmar",
@@ -321,7 +573,7 @@ function applyLanguage(value, persist = true) {
   document.documentElement.dataset.language = language;
   $("language-select").value = language;
   translateUI();
-  renderSelection(); renderStatus(); renderHistory(); renderCalendar(); renderViewer(); renderConnection();
+  renderSelection(); renderStatus(); renderHistory(); renderCalendar(); renderCoincidenceView(); renderViewer(); renderConnection();
   if (persist) {
     try { localStorage.setItem("language", language); } catch { /* Language still works without storage. */ }
   }
@@ -504,15 +756,18 @@ function initialize() {
     chip.addEventListener("click", () => togglePanel(panel));
     $("selection-chips").append(chip);
   });
-  $("select-all").addEventListener("click", () => { state.summaryView = false; state.selected = new Set(state.selected.size === panels.length ? [] : panels); renderSelection(); renderViewer(); });
-  $("latest-tab").addEventListener("click", () => { leaveCalendar("latest"); state.historyId = null; showHistory(false); renderViewer(); });
-  $("summary-toggle").addEventListener("click", () => { state.summaryView = !state.summaryView; renderViewer(); });
+  $("select-all").addEventListener("click", () => { if (state.mode === "coincidence") leaveCoincidence("latest"); state.summaryView = false; state.selected = new Set(state.selected.size === panels.length ? [] : panels); renderSelection(); renderViewer(); });
+  $("latest-tab").addEventListener("click", () => { leaveCoincidence("latest"); leaveCalendar("latest"); state.historyId = null; showHistory(false); renderViewer(); });
+  $("summary-toggle").addEventListener("click", () => { if (state.mode === "coincidence") return; state.summaryView = !state.summaryView; renderViewer(); });
   $("history-tab").addEventListener("click", () => {
+    leaveCoincidence("history");
     leaveCalendar("history");
     showHistory($("history-list").hidden);
     renderViewer();
   });
-  $("calendar-tab").addEventListener("click", openCalendar);
+  $("calendar-tab").addEventListener("click", () => { leaveCoincidence("calendar"); openCalendar(); });
+  $("coincidence-tab").addEventListener("click", openCoincidenceSummary);
+  initCoincidenceControls();
   $("archive-date").addEventListener("change", event => loadArchiveDay(event.target.value));
   $("archive-days").addEventListener("change", event => loadArchiveDay(event.target.value));
   $("archive-version").addEventListener("change", event => chooseArchiveChunk(archive.entry.id, event.target.value));
@@ -552,7 +807,7 @@ function imageWithFallback(img, desired, fallback, alt, onFallback) {
   };
   probe.src = desired;
 }
-function togglePanel(panel) { state.summaryView = false; state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
+function togglePanel(panel) { if (state.mode === "coincidence") leaveCoincidence("latest"); state.summaryView = false; state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
 function renderSelection() {
   document.querySelectorAll("[data-panel]").forEach(node => {
     node.setAttribute("aria-label", t("selectPanel", {panel:node.dataset.panel}));
@@ -721,6 +976,28 @@ function renderHistory() {
   }
 }
 function renderViewer() {
+  const isCoinc = state.mode === "coincidence";
+  document.querySelector(".workspace")?.classList.toggle("coincidence-mode", isCoinc);
+  document.querySelector(".viewer")?.classList.toggle("coincidence-mode", isCoinc);
+  document.querySelector(".plot-controls").hidden = isCoinc;
+  $("plot-stage").hidden = isCoinc;
+  $("coincidence-panel").hidden = !isCoinc;
+  $("latest-tab").setAttribute("aria-selected", String(state.mode === "latest"));
+  $("history-tab").setAttribute("aria-selected", String(state.mode === "history"));
+  $("calendar-tab").setAttribute("aria-selected", String(state.mode === "calendar"));
+  $("coincidence-tab").setAttribute("aria-selected", String(isCoinc));
+  if (isCoinc) {
+    $("summary-toggle").hidden = true;
+    $("open-plot").hidden = true;
+    $("viewer-title").textContent = I18N.coincTitle;
+    $("dataset-label").textContent = coinc.lastRange?.valid
+      ? `${coinc.lastRange.startDate}${coinc.lastRange.endDate !== coinc.lastRange.startDate ? " – " + coinc.lastRange.endDate : ""}`
+      : "";
+    $("plot-caption").textContent = I18N.coincBoundaryNote;
+    renderTemperature();
+    renderCoincidenceView();
+    return;
+  }
   const dataset = currentDataset();
   const hasSummary = Boolean(dataset?.summary?.plots?.length);
   const showingSummary = hasSummary && state.summaryView;
@@ -738,9 +1015,6 @@ function renderViewer() {
   }
   state.lastPanelKey = key;
   $("viewer-title").textContent = showingSummary ? I18N.summaryView : !key ? I18N.noSelection : t(state.selected.size === 1 ? "panel" : "panels", {panel:key, panels:key.replaceAll("-", " + ")});
-  $("latest-tab").setAttribute("aria-selected", String(state.mode === "latest"));
-  $("history-tab").setAttribute("aria-selected", String(state.mode === "history"));
-  $("calendar-tab").setAttribute("aria-selected", String(state.mode === "calendar"));
   $("dataset-label").textContent = dataset ? (state.mode === "calendar"
     ? `${I18N.archiveMeasurement} · ${archive.entry.timestamp.slice(0, 16).replace("T", " ")} · ${dataset.id}`
     : stamp(dataset.id)) : I18N.noDataset;
@@ -992,12 +1266,12 @@ async function refresh() {
       const signature = JSON.stringify(history);
       if (signature !== state.manifestSignature) {
         state.manifestSignature = signature; state.history = history;
-        if (resetHistory && state.mode !== "calendar") {
+        if (resetHistory && state.mode !== "calendar" && state.mode !== "coincidence") {
           state.mode = "latest"; state.historyId = null; state.plotId = null;
           showHistory(false);
         }
-        renderHistory(); if (state.mode !== "calendar") renderViewer();
-      } else if (!state.frameUrl && state.mode !== "calendar") renderViewer();
+        renderHistory(); if (state.mode !== "calendar" && state.mode !== "coincidence") renderViewer();
+      } else if (!state.frameUrl && state.mode !== "calendar" && state.mode !== "coincidence") renderViewer();
     }
     if (results[1].status === "fulfilled") {
       acceptStatusPayload(results[1].value);
@@ -1155,6 +1429,631 @@ async function chooseArchiveChunk(id, version = "current") {
     if (request.active()) archive.message = "archiveFailed";
   }
   if (request.active()) archiveUpdate();
+}
+
+/* Cross-chunk Coincidence Summary & Event Search */
+const coinc = {
+  mod: null,
+  preset: "last24h",
+  customStart: "",
+  customEnd: "",
+  configFilter: "all",
+  multiSelect: false,
+  matchMode: "any",
+  selectedCombos: ["A-D"],
+  userSelectedCombo: false,
+  showZero: false,
+  minCount: 1,
+  sortBy: "count_desc",
+  granularity: "auto",
+  bucketFilter: null,
+  calendar: null,
+  dayCache: new Map(),
+  failedDates: [],
+  loadedChunks: [],
+  loading: false,
+  errorKey: null,
+  requestId: 0,
+  abort: null,
+  lastAgg: null,
+  lastRange: null,
+};
+
+async function getCoincModule() {
+  if (!coinc.mod) coinc.mod = await import("./coincidence_summary.mjs");
+  return coinc.mod;
+}
+
+function initCoincidenceControls() {
+  const today = limaToday();
+  coinc.customStart = today;
+  coinc.customEnd = today;
+  $("coinc-start-date").value = today;
+  $("coinc-end-date").value = today;
+  $("coinc-start-date").max = today;
+  $("coinc-end-date").max = today;
+
+  $("coinc-presets").addEventListener("click", event => {
+    const btn = event.target.closest("button[data-preset]");
+    if (!btn) return;
+    coinc.preset = btn.dataset.preset;
+    coinc.bucketFilter = null;
+    $("coinc-custom-dates").hidden = coinc.preset !== "custom";
+    updateCoincPresetButtons();
+    if (coinc.preset !== "custom") loadCoincidencePeriod({ forceRefresh: false });
+    else renderCoincidenceView();
+  });
+  $("coinc-apply-custom").addEventListener("click", () => {
+    coinc.preset = "custom";
+    coinc.customStart = $("coinc-start-date").value;
+    coinc.customEnd = $("coinc-end-date").value;
+    coinc.bucketFilter = null;
+    loadCoincidencePeriod({ forceRefresh: false });
+  });
+  $("coinc-refresh").addEventListener("click", () => loadCoincidencePeriod({ forceRefresh: true }));
+  $("coinc-config-filter").addEventListener("change", event => {
+    coinc.configFilter = event.target.value || "all";
+    coinc.bucketFilter = null;
+    renderCoincidenceView();
+  });
+  $("coinc-multi-toggle").addEventListener("change", event => {
+    coinc.multiSelect = Boolean(event.target.checked);
+    if (!coinc.multiSelect && coinc.selectedCombos.length > 1) {
+      coinc.selectedCombos = [coinc.selectedCombos[0]];
+    }
+    $("coinc-match-mode-wrap").hidden = !coinc.multiSelect;
+    renderCoincidenceView();
+  });
+  $("coinc-match-mode").addEventListener("change", event => {
+    coinc.matchMode = event.target.value === "all" ? "all" : "any";
+    renderCoincidenceView();
+  });
+  $("coinc-granularity").addEventListener("change", event => {
+    coinc.granularity = event.target.value || "auto";
+    coinc.bucketFilter = null;
+    renderCoincidenceView();
+  });
+  $("coinc-clear-bucket").addEventListener("click", () => {
+    coinc.bucketFilter = null;
+    renderCoincidenceView();
+  });
+  $("coinc-show-zero").addEventListener("change", event => {
+    coinc.showZero = Boolean(event.target.checked);
+    if (coinc.showZero && Number($("coinc-min-count").value) === 1) {
+      coinc.minCount = 0;
+      $("coinc-min-count").value = "0";
+    } else if (!coinc.showZero && Number($("coinc-min-count").value) === 0) {
+      coinc.minCount = 1;
+      $("coinc-min-count").value = "1";
+    }
+    renderCoincidenceView();
+  });
+  $("coinc-min-count").addEventListener("input", event => {
+    const val = Math.max(0, Math.floor(Number(event.target.value) || 0));
+    coinc.minCount = val;
+    if (val === 0 && !coinc.showZero) {
+      coinc.showZero = true;
+      $("coinc-show-zero").checked = true;
+    }
+    renderCoincidenceView();
+  });
+  $("coinc-sort").addEventListener("change", event => {
+    coinc.sortBy = event.target.value || "count_desc";
+    renderCoincidenceView();
+  });
+  $("coinc-export-csv").addEventListener("click", exportCoincidenceCsv);
+}
+
+function updateCoincPresetButtons() {
+  document.querySelectorAll("#coinc-presets .coinc-preset").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.preset === coinc.preset));
+  });
+}
+
+function leaveCoincidence(nextMode) {
+  if (state.mode === "coincidence") {
+    coinc.abort?.abort();
+    coinc.loading = false;
+  }
+  state.mode = nextMode;
+}
+
+async function openCoincidenceSummary() {
+  if (state.mode === "calendar") leaveCalendar("coincidence");
+  else state.mode = "coincidence";
+  showHistory(false);
+  frameAbort?.abort();
+  state.frameUrl = null;
+  renderStatus();
+  renderViewer();
+  await loadCoincidencePeriod({ forceRefresh: false });
+}
+
+async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
+  const mod = await getCoincModule();
+  const reqId = ++coinc.requestId;
+  coinc.abort?.abort();
+  const controller = new AbortController();
+  coinc.abort = controller;
+  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]);
+  const isActive = () => coinc.requestId === reqId && !controller.signal.aborted;
+
+  const today = mod.limaDateString();
+  $("coinc-start-date").max = today;
+  $("coinc-end-date").max = today;
+
+  const range = mod.computePeriodRange(coinc.preset, {
+    nowMs: Date.now(),
+    customStart: coinc.customStart,
+    customEnd: coinc.customEnd,
+  });
+  coinc.lastRange = range;
+  coinc.errorKey = null;
+  coinc.failedDates = [];
+
+  if (!range.valid) {
+    coinc.loading = false;
+    coinc.loadedChunks = [];
+    coinc.errorKey = range.errorKey;
+    if (state.mode === "coincidence") renderViewer();
+    return;
+  }
+
+  coinc.loading = true;
+  if (state.mode === "coincidence") renderViewer();
+
+  try {
+    if (forceRefresh || !coinc.calendar) {
+      const cal = await archiveJson("calendar.json", signal);
+      if (!isActive()) return;
+      if (cal.version !== 1 || cal.timezone !== "America/Lima" || !cal.days) {
+        throw new Error("Invalid archive calendar");
+      }
+      coinc.calendar = cal;
+      archive.calendar = cal;
+      if (forceRefresh) {
+        for (const d of range.candidateDates) coinc.dayCache.delete(d);
+      }
+    }
+
+    const datesToLoad = mod.filterCalendarDates(range.candidateDates, coinc.calendar.days);
+    const missingDates = datesToLoad.filter(d => !coinc.dayCache.has(d));
+
+    if (missingDates.length) {
+      const outcomes = await mod.mapWithConcurrency(missingDates, 4, async date => {
+        const day = await archiveJson(`days/${date}.json`, signal);
+        if (day.version !== 1 || day.date !== date || !Array.isArray(day.chunks)) {
+          throw new Error(`Invalid archive day: ${date}`);
+        }
+        return { date, chunks: day.chunks };
+      });
+      if (!isActive()) return;
+      outcomes.forEach((res, idx) => {
+        if (res.status === "fulfilled") {
+          coinc.dayCache.set(res.value.date, res.value.chunks);
+        } else {
+          coinc.failedDates.push(missingDates[idx]);
+        }
+      });
+    }
+
+    const combined = [];
+    for (const d of datesToLoad) {
+      const list = coinc.dayCache.get(d);
+      if (Array.isArray(list)) combined.push(...list);
+    }
+    coinc.loadedChunks = combined;
+    coinc.loading = false;
+
+    // On first non-user-selected load, default to the combination with the most hits if A-D has 0.
+    if (!coinc.userSelectedCombo && combined.length) {
+      const preview = mod.aggregatePeriod(combined, range, { configFilter: coinc.configFilter });
+      const currentStat = preview.comboStats[coinc.selectedCombos[0]];
+      if (!currentStat || (currentStat.total ?? 0) === 0) {
+        const best = mod.ALL_COMBOS
+          .map(c => preview.comboStats[c])
+          .filter(s => s && (s.total ?? 0) > 0)
+          .sort((a, b) => b.total - a.total)[0];
+        if (best) coinc.selectedCombos = [best.combo];
+      }
+    }
+
+    if (coinc.failedDates.length && coinc.failedDates.length === datesToLoad.length && !combined.length) {
+      coinc.errorKey = "coincFailed";
+    }
+    if (state.mode === "coincidence") renderViewer();
+  } catch (error) {
+    if (!isActive()) return;
+    if (error?.name === "AbortError") return;
+    coinc.loading = false;
+    coinc.errorKey = "coincFailed";
+    if (state.mode === "coincidence") renderViewer();
+  }
+}
+
+function toggleCoincCombo(combo) {
+  coinc.userSelectedCombo = true;
+  if (!coinc.multiSelect) {
+    coinc.selectedCombos = [combo];
+  } else {
+    const idx = coinc.selectedCombos.indexOf(combo);
+    if (idx >= 0) {
+      if (coinc.selectedCombos.length > 1) coinc.selectedCombos.splice(idx, 1);
+    } else {
+      coinc.selectedCombos.push(combo);
+    }
+  }
+  coinc.bucketFilter = null;
+  renderCoincidenceView();
+}
+
+function availabilityLabel(stateName) {
+  if (stateName === "not_analyzed") return I18N.coincStateNotAnalyzed;
+  if (stateName === "malformed") return I18N.coincStateMalformed;
+  return I18N.coincStateUnavailable;
+}
+
+function renderCoincidenceView() {
+  if (state.mode !== "coincidence") return;
+  updateCoincPresetButtons();
+  $("coinc-custom-dates").hidden = coinc.preset !== "custom";
+  $("coinc-multi-toggle").checked = coinc.multiSelect;
+  $("coinc-match-mode-wrap").hidden = !coinc.multiSelect;
+  $("coinc-match-mode").value = coinc.matchMode;
+  $("coinc-show-zero").checked = coinc.showZero;
+  $("coinc-min-count").value = String(coinc.minCount);
+  $("coinc-sort").value = coinc.sortBy;
+  $("coinc-granularity").value = coinc.granularity;
+  $("coinc-boundary-note").textContent = I18N.coincBoundaryNote;
+
+  const banner = $("coinc-banner");
+  const warning = $("coinc-mixed-warning");
+  banner.className = "coinc-banner";
+  if (coinc.loading) {
+    banner.hidden = false;
+    banner.textContent = I18N.coincLoading;
+  } else if (coinc.errorKey) {
+    banner.hidden = false;
+    banner.classList.add("error");
+    banner.textContent = I18N[coinc.errorKey] || coinc.errorKey;
+  } else if (coinc.failedDates.length) {
+    banner.hidden = false;
+    banner.classList.add("partial");
+    banner.textContent = t("coincPartial", { count: coinc.failedDates.length, dates: coinc.failedDates.join(", ") });
+  } else {
+    banner.hidden = true;
+  }
+
+  if (!coinc.mod || !coinc.lastRange?.valid) {
+    warning.hidden = true;
+    $("coinc-overview").replaceChildren();
+    $("coinc-combo-groups").replaceChildren();
+    $("coinc-table-body").replaceChildren();
+    $("coinc-export-csv").disabled = true;
+    return;
+  }
+
+  const mod = coinc.mod;
+  const agg = mod.aggregatePeriod(coinc.loadedChunks, coinc.lastRange, {
+    configFilter: coinc.configFilter,
+    selectedCombos: coinc.selectedCombos,
+    matchMode: coinc.matchMode,
+    showZero: coinc.showZero,
+    minCount: coinc.minCount,
+    sortBy: coinc.sortBy,
+    bucketRange: coinc.bucketFilter,
+  });
+  coinc.lastAgg = agg;
+
+  // Populate configuration filter while keeping user selection valid.
+  const cfgSelect = $("coinc-config-filter");
+  const availableKeys = new Set(agg.configurations.map(c => c.key));
+  if (coinc.configFilter !== "all" && !availableKeys.has(coinc.configFilter)) {
+    coinc.configFilter = "all";
+  }
+  cfgSelect.replaceChildren(new Option(t("coincConfigAll", { count: agg.periodChunkCount }), "all"));
+  for (const cfg of agg.configurations) {
+    const label = cfg.isUnknown ? I18N.coincConfigUnknown : cfg.label;
+    cfgSelect.add(new Option(`${label} (${cfg.count})`, cfg.key));
+  }
+  cfgSelect.value = coinc.configFilter;
+
+  // Mixed / unknown configuration warning banner.
+  const warnParts = [];
+  if (agg.filteredMixedConfig) {
+    const cfgList = agg.configurations
+      .map(c => (c.isUnknown ? I18N.coincConfigUnknown : c.label))
+      .join(" | ");
+    warnParts.push(t("coincMixedWarning", { configs: cfgList }));
+  }
+  if (agg.filteredUnknownConfig) {
+    warnParts.push(I18N.coincUnknownWarning);
+  }
+  warning.hidden = !warnParts.length;
+  warning.textContent = warnParts.join(" ");
+
+  // Overview stats strip.
+  const ov = $("coinc-overview");
+  ov.replaceChildren();
+  const rangeText = coinc.lastRange.startDate === coinc.lastRange.endDate
+    ? coinc.lastRange.startDate
+    : `${coinc.lastRange.startDate} – ${coinc.lastRange.endDate}`;
+  const rangeKindText = coinc.lastRange.kind === "rolling" ? I18N.coincPeriodRolling : I18N.coincPeriodCalendar;
+  const cfgSummary = agg.totalChunks === 0
+    ? "—"
+    : agg.filteredMixedConfig
+      ? t("coincMixedBadge", { count: agg.configurations.length })
+      : agg.filteredUnknownConfig
+        ? I18N.coincConfigUnknown
+        : (agg.configurations.find(c => coinc.configFilter === "all" || c.key === coinc.configFilter)?.label || I18N.coincSingleConfig);
+  const latestText = agg.latestTimestampMs !== null
+    ? mod.limaIsoFromMs(agg.latestTimestampMs).slice(0, 19).replace("T", " ")
+    : "—";
+
+  const stats = [
+    [I18N.coincStatPeriod, rangeText, rangeKindText],
+    [I18N.coincStatAnalyzed, String(agg.totalChunks), coinc.configFilter !== "all" ? `${agg.periodChunkCount} total` : ""],
+    [I18N.coincStatAvailable, String(agg.chunksWithAnyAvailable), `${agg.chunksFullyAvailable}/${agg.totalChunks}`],
+    [I18N.coincStatIncomplete, String(agg.chunksWithUnavailable), agg.chunksWithMalformed ? `${agg.chunksWithMalformed} ${I18N.coincStateMalformed}` : ""],
+    [I18N.coincStatConfig, cfgSummary, ""],
+    [I18N.coincStatLatest, latestText, agg.latestChunkId || ""],
+  ];
+  for (const [label, value, sub] of stats) {
+    const card = element("div", "coinc-stat");
+    card.append(element("span", "coinc-stat-label", label), element("span", "coinc-stat-value", value));
+    if (sub) card.append(element("span", "coinc-stat-sub", sub));
+    ov.append(card);
+  }
+
+  // Combination cards grouped into Double, Triple, Quadruple.
+  const groupsWrap = $("coinc-combo-groups");
+  groupsWrap.replaceChildren();
+  const groupDefs = [
+    [I18N.coincGroupDouble, mod.DOUBLE_COMBOS],
+    [I18N.coincGroupTriple, mod.TRIPLE_COMBOS],
+    [I18N.coincGroupQuadruple, mod.QUADRUPLE_COMBOS],
+  ];
+  for (const [groupTitle, combos] of groupDefs) {
+    const groupBox = element("div", "coinc-group");
+    groupBox.append(element("div", "coinc-group-label", groupTitle));
+    const grid = element("div", "coinc-combo-grid");
+    for (const combo of combos) {
+      const st = agg.comboStats[combo];
+      const selected = coinc.selectedCombos.includes(combo);
+      const btn = element("button", `coinc-combo-card${(st.total ?? 0) > 0 ? " has-events" : ""}`);
+      btn.type = "button";
+      btn.dataset.combo = combo;
+      btn.setAttribute("aria-pressed", String(selected));
+      btn.addEventListener("click", () => toggleCoincCombo(combo));
+
+      const head = element("div", "coinc-combo-head");
+      head.append(element("span", "coinc-combo-name", combo));
+      const totalEl = element("span", `coinc-combo-total${st.total === null ? " unavail" : ""}`,
+        st.total === null ? "—" : String(st.total));
+      const metaEl = element("span", "coinc-combo-meta",
+        `${t("coincChunksHit", { count: st.matchingChunks })} · ${t("coincAvailCov", { avail: st.availableChunks, total: agg.totalChunks })}`);
+      btn.append(head, totalEl, metaEl);
+      if (st.unavailableChunks > 0 || st.notAnalyzedChunks > 0) {
+        const covParts = [];
+        if (st.unavailableChunks > 0) covParts.push(t("coincUnavailCov", { unavail: st.unavailableChunks }));
+        if (st.notAnalyzedChunks > 0) covParts.push(t("coincNotAnalyzedCov", { na: st.notAnalyzedChunks }));
+        btn.append(element("span", "coinc-combo-cov", covParts.join(" · ")));
+      }
+      grid.append(btn);
+    }
+    groupBox.append(grid);
+    groupsWrap.append(groupBox);
+  }
+
+  // Time-distribution chart for primary selected combination.
+  const primaryCombo = coinc.selectedCombos[0] || "A-D";
+  renderCoincidenceChart(agg, primaryCombo);
+
+  // Matching chunks table.
+  $("coinc-table-title").textContent = t("coincTableTitle", { chunks: agg.matchingChunkCount, rows: agg.rows.length });
+  const ruleText = coinc.matchMode === "all" ? I18N.coincMatchAll : I18N.coincMatchAny;
+  let tableSub = coinc.selectedCombos.length > 1
+    ? t("coincTableSubMulti", { combos: coinc.selectedCombos.join(", "), rule: ruleText })
+    : t("coincTableSubSingle", { combo: primaryCombo });
+  if (coinc.bucketFilter) tableSub += ` · ${t("coincBucketFiltered", { label: coinc.bucketFilter.label })}`;
+  $("coinc-table-subtitle").textContent = tableSub;
+
+  const tbody = $("coinc-table-body");
+  tbody.replaceChildren();
+  const emptyEl = $("coinc-table-empty");
+  $("coinc-export-csv").disabled = agg.rows.length === 0;
+
+  if (!agg.rows.length) {
+    emptyEl.hidden = false;
+    emptyEl.textContent = agg.totalChunks === 0
+      ? I18N.coincEmptyNoChunks
+      : t("coincEmptyZeroEvents", { count: agg.totalChunks });
+    return;
+  }
+  emptyEl.hidden = true;
+
+  for (const row of agg.rows) {
+    const tr = document.createElement("tr");
+    const timeStr = row.timestamp.slice(0, 19).replace("T", " ");
+    tr.append(element("td", "", timeStr));
+
+    const tdChunk = document.createElement("td");
+    tdChunk.textContent = row.chunkId;
+    if (row.entry.storage === "git-history") {
+      tdChunk.append(element("span", "coinc-tag", I18N.coincArchiveBadge));
+    }
+    tr.append(tdChunk);
+
+    tr.append(element("td", "", row.combination));
+
+    const tdCount = document.createElement("td");
+    if (row.availability === "available") {
+      tdCount.append(element("span", `coinc-count-pill${row.count === 0 ? " zero" : ""}`, String(row.count)));
+    } else {
+      tdCount.append(element("span", "coinc-count-pill unavail", availabilityLabel(row.availability)));
+    }
+    tr.append(tdCount);
+
+    const cfgText = row.provenance.isUnknown ? I18N.coincConfigUnknown : row.provenance.label;
+    tr.append(element("td", "", cfgText));
+
+    const tdAct = document.createElement("td");
+    const openBtn = element("button", "coinc-open-btn", I18N.coincOpenPlot);
+    openBtn.type = "button";
+    openBtn.dataset.chunkId = row.chunkId;
+    openBtn.dataset.combo = row.combination;
+    openBtn.addEventListener("click", () => openCoincidenceChunkPlot(row.entry, row.combination));
+    tdAct.append(openBtn);
+    tr.append(tdAct);
+
+    tbody.append(tr);
+  }
+}
+
+function renderCoincidenceChart(agg, combo) {
+  const mod = coinc.mod;
+  const svg = $("coinc-time-chart");
+  const emptyEl = $("coinc-chart-empty");
+  svg.replaceChildren();
+  $("coinc-clear-bucket").hidden = !coinc.bucketFilter;
+  $("coinc-chart-title").textContent = t("coincChartTitle", { combo });
+
+  const series = mod.buildTimeSeries(agg.filteredItems, combo, coinc.lastRange, coinc.granularity);
+  const unitLabel = series.granularity === "day" ? I18N.coincUnitDay : I18N.coincUnitHour;
+  $("coinc-chart-subtitle").textContent = series.granularity === "chunk"
+    ? I18N.coincChartSubChunk
+    : t("coincChartSubBucket", { unit: unitLabel });
+
+  if (!series.points.length || agg.totalChunks === 0) {
+    svg.hidden = true;
+    emptyEl.hidden = false;
+    emptyEl.textContent = I18N.coincChartEmpty;
+    return;
+  }
+  svg.hidden = false;
+  emptyEl.hidden = true;
+
+  const left = 36, right = 746, top = 16, bottom = 142;
+  const plotW = right - left, plotH = bottom - top;
+  const maxVal = Math.max(1, series.maxVal);
+  const n = series.points.length;
+
+  // Horizontal grid lines & Y axis labels.
+  const yTicks = [0, Math.ceil(maxVal / 2), maxVal];
+  const uniqueTicks = [...new Set(yTicks)];
+  for (const tick of uniqueTicks) {
+    const y = bottom - (tick / maxVal) * plotH;
+    svg.append(svgNode("line", { class: "coinc-grid", x1: left, y1: y, x2: right, y2: y, "stroke-dasharray": "3 4" }));
+    svg.append(svgNode("text", { x: left - 6, y: y + 3, "text-anchor": "end" }, String(tick)));
+  }
+
+  const slot = plotW / Math.max(1, n);
+  const barW = Math.max(2, Math.min(28, slot * 0.78));
+
+  series.points.forEach((pt, idx) => {
+    if (pt.status === "no_data") return; // Leave empty gap for missing observations (never zero!).
+    const cx = left + slot * idx + slot / 2;
+    const x = cx - barW / 2;
+    const isUnavail = pt.value === null;
+    const h = isUnavail ? 8 : pt.value === 0 ? 3 : Math.max(4, (pt.value / maxVal) * plotH);
+    const y = bottom - h;
+    const classes = ["coinc-bar"];
+    if (isUnavail) classes.push("unavailable");
+    else if (pt.value === 0) classes.push("zero");
+    if (coinc.bucketFilter && coinc.bucketFilter.key === pt.key) classes.push("active-bucket");
+
+    const rect = svgNode("rect", {
+      class: classes.join(" "),
+      x: x.toFixed(1),
+      y: y.toFixed(1),
+      width: barW.toFixed(1),
+      height: h.toFixed(1),
+      rx: "1.5",
+      tabindex: "0",
+      role: "button",
+      "data-key": pt.key,
+    });
+    const tipText = isUnavail
+      ? `${pt.label} · ${combo}: ${availabilityLabel(pt.status)}`
+      : `${pt.label} · ${combo}: ${pt.value} (${t("coincChunksHit", { count: pt.chunkCount })})`;
+    rect.setAttribute("aria-label", tipText);
+    rect.append(svgNode("title", {}, tipText));
+    const activate = () => {
+      if (pt.kind === "chunk" && pt.entry) {
+        openCoincidenceChunkPlot(pt.entry, combo);
+      } else {
+        coinc.bucketFilter = coinc.bucketFilter?.key === pt.key
+          ? null
+          : { key: pt.key, label: pt.label, startMs: pt.startMs, endMs: pt.endMs };
+        renderCoincidenceView();
+      }
+    };
+    rect.addEventListener("click", activate);
+    rect.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
+    });
+    svg.append(rect);
+  });
+
+  // X axis labels (up to 5 evenly spaced labels).
+  const labelIndices = n <= 5
+    ? Array.from({ length: n }, (_, i) => i)
+    : [0, Math.floor((n - 1) * 0.25), Math.floor((n - 1) * 0.5), Math.floor((n - 1) * 0.75), n - 1];
+  for (const idx of [...new Set(labelIndices)]) {
+    const pt = series.points[idx];
+    const x = left + slot * idx + slot / 2;
+    const anchor = idx === 0 ? "start" : idx === n - 1 ? "end" : "middle";
+    svg.append(svgNode("text", { x: x.toFixed(1), y: bottom + 18, "text-anchor": anchor }, pt.label));
+  }
+}
+
+async function openCoincidenceChunkPlot(entry, combo) {
+  if (!entry || !entry.id) return;
+  const mod = await getCoincModule();
+  const tsMs = mod.parseChunkTimestampMs(entry);
+  const date = Number.isFinite(tsMs) ? mod.limaDateString(new Date(tsMs)) : (entry.timestamp || "").slice(0, 10);
+
+  // Select exact detector combination and switch cleanly to archive viewer.
+  state.selected = new Set(combo.split("-").filter(ch => panels.includes(ch)));
+  state.summaryView = false;
+  state.plotId = null;
+  leaveCoincidence("calendar");
+  renderSelection();
+
+  if (coinc.calendar) archive.calendar = coinc.calendar;
+  archive.date = date;
+  const cachedDay = coinc.dayCache.get(date);
+  if (Array.isArray(cachedDay) && cachedDay.length) {
+    archive.chunks = [...cachedDay].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+    archive.count = archive.chunks.length;
+    archive.message = null;
+    if (!archive.chunks.some(c => c.id === entry.id)) {
+      archive.chunks.unshift(entry);
+      archive.count = archive.chunks.length;
+    }
+  } else {
+    archive.chunks = [entry];
+    archive.count = 1;
+    archive.message = null;
+  }
+  await chooseArchiveChunk(entry.id, "current");
+}
+
+function exportCoincidenceCsv() {
+  if (!coinc.mod || !coinc.lastAgg || !coinc.lastAgg.rows.length) return;
+  const csv = coinc.mod.buildCoincidenceCsv(coinc.lastAgg.rows);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const rangeTag = coinc.lastRange?.valid
+    ? `${coinc.lastRange.startDate}_to_${coinc.lastRange.endDate}`
+    : coinc.preset;
+  link.href = url;
+  link.download = `tambo4-coincidences-${rangeTag}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 initialize();

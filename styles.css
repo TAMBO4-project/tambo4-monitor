@@ -1014,3 +1014,439 @@ a {
 }
 
 .archive-controls label[hidden] { display: none; }
+
+/* Cross-chunk Coincidence Summary workspace */
+.viewer.coincidence-mode {
+  overflow: visible;
+}
+.workspace.coincidence-mode {
+  height: auto;
+  min-height: 650px;
+}
+.coincidence-panel {
+  padding: 16px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.coinc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--subtle);
+}
+.coinc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.coinc-preset {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  padding: 5px 10px;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.coinc-preset:hover {
+  border-color: var(--selected-line);
+  color: var(--ink);
+}
+.coinc-preset[aria-pressed="true"] {
+  background: var(--pale);
+  border-color: var(--selected-line);
+  color: var(--green);
+  font-weight: 600;
+}
+.coinc-custom-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.coinc-custom-dates label,
+.coinc-config-wrap,
+.coinc-inline-select,
+.coinc-inline-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.coinc-custom-dates input,
+.coinc-config-wrap select,
+.coinc-inline-select select,
+.coinc-inline-input input {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 4px 8px;
+  font-size: 11px;
+  height: 28px;
+}
+.coinc-inline-input input[type="number"] {
+  width: 62px;
+  font-variant-numeric: tabular-nums;
+}
+.coinc-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.coinc-btn {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  padding: 5px 10px;
+  height: 28px;
+  white-space: nowrap;
+}
+.coinc-btn:hover:not(:disabled) {
+  background: var(--pale);
+  border-color: var(--selected-line);
+  color: var(--green);
+}
+.coinc-btn-primary {
+  background: var(--pale);
+  border-color: var(--selected-line);
+  color: var(--green);
+  font-weight: 600;
+}
+.coinc-banner {
+  font-size: 11px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--subtle);
+  color: var(--ink);
+}
+.coinc-banner.partial {
+  border-color: var(--badge-line);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+}
+.coinc-banner.error {
+  border-color: var(--red);
+  color: var(--red);
+}
+.coinc-warning {
+  font-size: 11px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--badge-line);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+}
+.coinc-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.coinc-stat {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 11px;
+  background: var(--controls);
+  min-width: 0;
+}
+.coinc-stat-label {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.coinc-stat-value {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.coinc-stat-sub {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.coinc-note {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.coinc-section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.coinc-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.coinc-section-header h3 {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.coinc-multi-controls,
+.coinc-chart-controls,
+.coinc-table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.coinc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.coinc-combo-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.coinc-group-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.coinc-combo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 7px;
+}
+.coinc-combo-card {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--subtle);
+  padding: 8px 9px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color .12s, background .12s;
+}
+.coinc-combo-card:hover {
+  border-color: var(--selected-line);
+  background: var(--pale);
+}
+.coinc-combo-card[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--pale);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.coinc-combo-card.has-events .coinc-combo-total {
+  color: var(--green);
+}
+.coinc-combo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.coinc-combo-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.coinc-combo-total {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.coinc-combo-total.unavail {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.coinc-combo-meta {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.coinc-combo-cov {
+  font-size: 9px;
+  color: var(--amber);
+}
+.coinc-chart-box {
+  position: relative;
+  width: 100%;
+  min-height: 165px;
+}
+#coinc-time-chart {
+  width: 100%;
+  height: 175px;
+  display: block;
+  overflow: visible;
+}
+#coinc-time-chart text {
+  font-family: var(--font);
+  fill: var(--muted);
+  font-size: 10px;
+}
+#coinc-time-chart .coinc-grid {
+  stroke: var(--chart-grid);
+}
+#coinc-time-chart .coinc-bar {
+  fill: var(--green);
+  cursor: pointer;
+  transition: opacity .12s;
+}
+#coinc-time-chart .coinc-bar:hover,
+#coinc-time-chart .coinc-bar:focus-visible {
+  opacity: .8;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+#coinc-time-chart .coinc-bar.zero {
+  fill: var(--line);
+}
+#coinc-time-chart .coinc-bar.unavailable {
+  fill: var(--amber);
+  fill-opacity: .45;
+  stroke: var(--amber);
+  stroke-dasharray: 2 2;
+}
+#coinc-time-chart .coinc-bar.active-bucket {
+  fill: var(--chart-band);
+}
+.coinc-chart-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.coinc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.coinc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.coinc-table th {
+  text-align: left;
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line);
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.coinc-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.coinc-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.coinc-table tbody tr:hover {
+  background: var(--subtle);
+}
+.coinc-count-pill {
+  display: inline-block;
+  min-width: 28px;
+  text-align: center;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: var(--pale);
+  color: var(--green);
+}
+.coinc-count-pill.zero {
+  background: var(--subtle);
+  color: var(--muted);
+  font-weight: 500;
+}
+.coinc-count-pill.unavail {
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  font-weight: 500;
+}
+.coinc-tag {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 5px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--subtle);
+}
+.coinc-open-btn {
+  border: 1px solid var(--selected-line);
+  border-radius: 5px;
+  background: var(--pale);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+.coinc-open-btn:hover {
+  border-color: var(--green);
+}
+.coinc-table-empty {
+  margin: 0;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .coincidence-panel {
+    padding: 12px;
+    gap: 10px;
+  }
+  .coinc-toolbar-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .coinc-combo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coinc-table th,
+  .coinc-table td {
+    padding: 6px 6px;
+    font-size: 10px;
+  }
+}
