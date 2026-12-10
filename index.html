@@ -15,8 +15,8 @@
   </script>
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script src="app.js?v=11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script src="app.js?v=12" defer></script>
 </head>
 <body>
   <script>
@@ -64,37 +64,60 @@
     </section>
     <section id="analysis-view" data-primary-view="analysis" aria-labelledby="analysis-heading" hidden>
       <h2 id="analysis-heading" class="page-heading" data-i18n="analysisPage"></h2>
-    <section class="workspace">
-      <aside class="setup card">
-        <div class="section-heading"><h2 data-i18n="setup"></h2><span class="section-number">03</span></div>
-        <p class="setup-description" data-i18n="selectInstructions"></p>
-        <div class="map" id="setup-map">
-          <img id="satellite" src="assets/satellite-placeholder.svg" alt="">
-          <span class="map-tag" data-i18n="arrayView"></span>
-          <div id="panel-markers"></div>
-          <span class="map-caption" id="map-caption"></span>
+      <section class="analysis-controls card" aria-label="Chunk analysis controls" data-i18n-aria-label="analysisControls">
+        <section class="dataset-controls" aria-labelledby="dataset-heading">
+          <h3 id="dataset-heading" data-i18n="dataset"></h3>
+          <div class="time-controls">
+            <div class="time-tabs dataset-sources" role="group" data-i18n-aria-label="datasetSource">
+              <button id="latest-tab" type="button" aria-pressed="true" data-i18n="latestChunk"></button>
+              <button id="history-tab" type="button" aria-pressed="false" aria-controls="history-list" data-i18n="recentChunks"></button>
+              <button id="calendar-tab" type="button" aria-pressed="false" aria-controls="archive-controls" data-i18n="selectDate"></button>
+            </div>
+            <p id="dataset-source-note" class="muted"></p>
+            <div id="history-list" hidden><label><span data-i18n="recentChunks"></span><select id="history-select"></select></label></div>
+          </div>
+          <div id="archive-controls" class="archive-controls" hidden>
+            <label><span data-i18n="archiveDate"></span><input id="archive-date" type="date" list="archive-days"></label>
+            <datalist id="archive-days"></datalist>
+            <label><span data-i18n="archiveChunk"></span><select id="archive-chunk"></select></label>
+            <label hidden><span data-i18n="archiveVersion"></span><select id="archive-version"></select></label>
+            <p id="archive-status" role="status"></p>
+          </div>
+        </section>
+        <div class="analysis-options">
+          <section class="analysis-mode-controls" aria-labelledby="analysis-mode-heading">
+            <h3 id="analysis-mode-heading" data-i18n="analysisMode"></h3>
+            <div class="analysis-modes" role="group" data-i18n-aria-label="analysisMode">
+              <button id="detector-mode" type="button" aria-pressed="true" data-i18n="detectorAnalysis"></button>
+              <button id="summary-toggle" type="button" aria-pressed="false" data-i18n="summaryView"></button>
+            </div>
+          </section>
+          <section id="detector-controls" aria-labelledby="detector-heading">
+            <div class="selection-heading"><h3 id="detector-heading" data-i18n="detectorCombination"></h3><button type="button" class="text-button" id="select-all" data-i18n="selectAll"></button></div>
+            <div id="selection-chips" class="selection-chips"></div>
+            <p id="selection-summary" class="muted"></p>
+            <details id="detector-layout" class="detector-layout">
+              <summary data-i18n="showLayout"></summary>
+              <div class="map" id="setup-map">
+                <img id="satellite" src="assets/satellite-placeholder.svg" alt="">
+                <span class="map-tag" data-i18n="arrayView"></span>
+                <div id="panel-markers"></div>
+                <span class="map-caption" id="map-caption"></span>
+              </div>
+            </details>
+          </section>
+          <label class="visualization-control"><span data-i18n="visualization"></span><select id="visualization-select"></select></label>
         </div>
-        <div class="selection-heading"><span data-i18n="selectedPanels"></span><button type="button" class="text-button" id="select-all" data-i18n="selectAll"></button></div>
-        <div id="selection-chips" class="selection-chips"></div>
-        <div class="selection-summary"><span class="selection-dot"></span><span id="selection-summary"></span></div>
-        <div class="setup-footer"><span class="tiny-grid" aria-hidden="true">▦</span><p data-i18n="selectionHelp"></p></div>
-      </aside>
-      <section class="viewer card">
-        <div class="viewer-heading"><div><span class="eyebrow" data-i18n="analysisWorkspace"></span><h2 id="viewer-title"></h2></div><a id="open-plot" class="outline-button" target="_blank" rel="noopener" hidden><span data-i18n="openPlot"></span><span aria-hidden="true">↗</span></a></div>
-        <div class="plot-controls"><button id="scroll-left" class="scroll-button" type="button" data-i18n-aria-label="scrollLeft">‹</button><div id="plot-tabs" class="plot-tabs" role="tablist" data-i18n-aria-label="plots"></div><button id="scroll-right" class="scroll-button" type="button" data-i18n-aria-label="scrollRight">›</button></div>
-        <div class="time-controls"><div class="time-tabs" role="tablist"><button id="latest-tab" type="button" role="tab" aria-selected="true" data-i18n="latest"></button><button id="history-tab" type="button" role="tab" aria-selected="false" aria-expanded="false" aria-controls="history-list" data-i18n="lastDay"></button><button id="calendar-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-controls" data-i18n="calendar"></button></div><span id="dataset-label" class="dataset-label"></span><div id="history-list" class="history-list" hidden></div></div>
-        <div id="archive-controls" class="archive-controls" hidden>
-          <label><span data-i18n="archiveDate"></span><input id="archive-date" type="date"></label>
-          <label><span data-i18n="archiveAvailable"></span><select id="archive-days"></select></label>
-          <label><span data-i18n="archiveChunk"></span><select id="archive-chunk"></select></label>
-          <label hidden><span data-i18n="archiveVersion"></span><select id="archive-version"></select></label>
-          <p id="archive-status" role="status"></p>
-        </div>
-        <div class="chunk-display-controls"><button id="summary-toggle" type="button" aria-pressed="false" data-i18n="summaryView" hidden></button></div>
-        <div class="plot-stage" id="plot-stage"><div id="plot-empty" class="plot-empty"><div class="empty-icon" aria-hidden="true">⌁</div><h3 id="empty-title"></h3><p id="empty-description"></p></div><iframe id="plot-frame" title="" sandbox="allow-scripts allow-downloads" hidden></iframe></div>
-        <div class="viewer-footer"><span id="plot-caption"></span><span data-i18n="retention"></span></div>
+        <p id="analysis-scope-note" class="muted" hidden data-i18n="datasetSummaryScope"></p>
       </section>
-    </section>
+      <section class="viewer card" aria-labelledby="viewer-title">
+        <div class="viewer-heading"><div><h3 id="dataset-label"></h3><h2 id="viewer-title"></h2></div><div class="analysis-actions"><button id="view-daily-summary" type="button" class="outline-button" data-i18n="viewDailySummary" disabled></button><a id="open-plot" class="outline-button" target="_blank" rel="noopener" hidden><span data-i18n="openPlot"></span><span aria-hidden="true">&#8599;</span></a></div></div>
+        <p id="analysis-provenance" class="analysis-provenance"></p>
+        <p id="analysis-result-status" class="analysis-result-status" role="status"></p>
+        <details id="dataset-metadata" class="dataset-metadata"><summary data-i18n="scientificMetadata"></summary><dl id="analysis-metadata"></dl></details>
+        <div class="plot-stage" id="plot-stage"><div id="plot-empty" class="plot-empty"><div class="empty-icon" aria-hidden="true">&#8961;</div><h3 id="empty-title"></h3><p id="empty-description"></p></div><iframe id="plot-frame" title="" sandbox="allow-scripts allow-downloads" hidden></iframe></div>
+        <div class="viewer-footer"><span id="plot-caption"></span><span data-i18n="plotSizeNote"></span></div>
+      </section>
     </section>
     <section id="coincidence-summary-view" data-primary-view="coincidence-summary" aria-labelledby="coincidence-heading" hidden>
       <h2 id="coincidence-heading" class="page-heading" data-i18n="coincidenceSummary"></h2>

@@ -1,6 +1,18 @@
 /* All dashboard UI copy lives here, including dynamic labels and accessibility text. */
 const i18n = {
 EN: {
+  dataset: "Dataset", datasetSource: "Dataset source", analysisControls: "Chunk analysis controls",
+  latestChunk: "Latest chunk", recentChunks: "Recent chunks", selectDate: "Select date",
+  followingLatest: "Follows the most recently published analyzed dataset.", recentWindow: "Published analyzed chunks in the existing 24-hour history window. Your selection stays fixed.",
+  analysisMode: "Analysis mode", detectorAnalysis: "Detector analysis", detectorCombination: "Detector combination",
+  visualization: "Visualization", showLayout: "Show detector layout", scientificMetadata: "Scientific metadata",
+  viewDailySummary: "View daily coincidence summary", selectedCombination: "Selected combination: {panels} · {kind}",
+  datasetSummaryScope: "Summary of the selected published dataset and its documented analysis window. Some publications combine independently analyzed chunks. This is separate from the Daily/Period Coincidence Summary.",
+  plotSizeNote: "Embedded files may have fixed dimensions. Open the full plot for more space.",
+  chunkId: "Chunk ID", measurementTime: "Measurement start (America/Lima)", nominalDuration: "Configured acquisition duration (s)", measuredDuration: "Actual measured duration (s)",
+  algorithmRevision: "Scientific algorithm revision", analyzerVersion: "Analyzer version", coincidenceWindow: "Coincidence window (±ns)", timingQuality: "Timing quality", calibrationStatus: "Calibration status", availableChannels: "Available detector channels",
+  revisionUnknown: "Scientific revision not recorded; corrected scientific status is unverified.", legacyResult: "Legacy analysis", recordedRevision: "Recorded scientific revision: {revision}",
+  resultCount: "Published count for this detector combination: {count}.", resultZero: "Published count: 0 (valid zero).", resultUnavailable: "Scientific result unavailable", resultReady: "Published plot available", publication: "Publication", baselineSettings: "Baseline settings",
   coincDaily: "Daily Summary", coincPeriod: "Period Summary", coincSummaryMode: "Summary mode",
   coincDate: "Lima date", coincPrevDay: "Previous day", coincNextDay: "Next day",
   coincInclusive: "Inclusive coincidences", coincExclusive: "Exclusive multiplicity",
@@ -68,7 +80,7 @@ EN: {
   language: "Language",
   running: "Running", waiting: "Waiting", stopping: "Stopping", stopped: "Stopped", error: "Error", unknown: "Unknown",
   availablePlots: "{count} available plots",
-  summaryView: "Chunk summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
+  summaryView: "Dataset summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
   coincidenceSummary: "Coincidence Summary",
   coincTitle: "Coincidence summary & event search",
   coincPeriodLabel: "Period selection",
@@ -188,6 +200,18 @@ EN: {
   }
 },
 KO: {
+  dataset: "데이터셋", datasetSource: "데이터셋 출처", analysisControls: "청크 분석 조작",
+  latestChunk: "최신 청크", recentChunks: "최근 청크", selectDate: "날짜 선택",
+  followingLatest: "가장 최근 게시된 분석 데이터셋을 자동으로 따라갑니다.", recentWindow: "기존 24시간 이력에 게시된 분석 청크입니다. 선택한 청크는 유지됩니다.",
+  analysisMode: "분석 모드", detectorAnalysis: "검출기 분석", detectorCombination: "검출기 조합",
+  visualization: "그래프 종류", showLayout: "검출기 배치도 보기", scientificMetadata: "과학적 메타데이터",
+  viewDailySummary: "해당 날짜 통계 보기", selectedCombination: "선택 조합: {panels} · {kind}",
+  datasetSummaryScope: "선택한 게시 데이터셋과 그 분석 구간의 요약입니다. 일부 게시본은 독립 분석된 여러 청크를 합산합니다. 일별·기간별 동시사건 통계와는 별개입니다.",
+  plotSizeNote: "내장 그래프의 크기가 고정되어 있을 수 있습니다. 전체 그래프 열기로 더 넓게 확인하세요.",
+  chunkId: "청크 ID", measurementTime: "측정 시작 (America/Lima)", nominalDuration: "설정된 취득 시간 (초)", measuredDuration: "실제 측정 시간 (초)",
+  algorithmRevision: "과학 알고리즘 리비전", analyzerVersion: "분석기 버전", coincidenceWindow: "동시사건 창 (±ns)", timingQuality: "타이밍 품질", calibrationStatus: "보정 상태", availableChannels: "사용 가능한 검출기 채널",
+  revisionUnknown: "과학 리비전 기록이 없어 보정된 과학 결과인지 확인할 수 없습니다.", legacyResult: "기존 분석 결과", recordedRevision: "기록된 과학 리비전: {revision}",
+  resultCount: "이 검출기 조합의 게시된 횟수: {count}.", resultZero: "게시된 횟수: 0 (유효한 0건).", resultUnavailable: "과학적 결과 확인 불가", resultReady: "게시된 그래프 사용 가능", publication: "게시본", baselineSettings: "기저선 설정",
   coincDaily: "일별 통계", coincPeriod: "기간별 통계", coincSummaryMode: "통계 모드",
   coincDate: "리마 날짜", coincPrevDay: "이전 날짜", coincNextDay: "다음 날짜",
   coincInclusive: "포함 동시사건", coincExclusive: "배타적 다중도",
@@ -254,7 +278,7 @@ KO: {
   useDarkMode: "다크 모드로 전환", useLightMode: "라이트 모드로 전환", language: "언어",
   running: "실행 중", waiting: "대기 중", stopping: "종료 중", stopped: "중지됨", error: "오류", unknown: "알 수 없음",
   availablePlots: "그래프 {count}개",
-  summaryView: "청크 요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
+  summaryView: "데이터셋 요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
   coincidenceSummary: "동시검출 요약",
   coincTitle: "동시검출 요약 및 청크 검색",
   coincPeriodLabel: "기간 선택",
@@ -374,6 +398,18 @@ KO: {
   }
 },
 ES: {
+  dataset: "Conjunto de datos", datasetSource: "Origen del conjunto de datos", analysisControls: "Controles de análisis por bloque",
+  latestChunk: "Último bloque", recentChunks: "Bloques recientes", selectDate: "Seleccionar fecha",
+  followingLatest: "Sigue el conjunto analizado publicado más reciente.", recentWindow: "Bloques analizados publicados en el historial existente de 24 horas. La selección permanece fija.",
+  analysisMode: "Modo de análisis", detectorAnalysis: "Análisis de detectores", detectorCombination: "Combinación de detectores",
+  visualization: "Visualización", showLayout: "Ver disposición de detectores", scientificMetadata: "Metadatos científicos",
+  viewDailySummary: "Ver resumen diario de coincidencias", selectedCombination: "Combinación seleccionada: {panels} · {kind}",
+  datasetSummaryScope: "Resumen del conjunto publicado seleccionado y su intervalo de análisis documentado. Algunas publicaciones combinan bloques analizados de forma independiente. Es distinto del resumen diario o por período.",
+  plotSizeNote: "Los archivos incrustados pueden tener dimensiones fijas. Abra el gráfico completo para disponer de más espacio.",
+  chunkId: "ID del bloque", measurementTime: "Inicio de medición (America/Lima)", nominalDuration: "Duración de adquisición configurada (s)", measuredDuration: "Duración medida real (s)",
+  algorithmRevision: "Revisión del algoritmo científico", analyzerVersion: "Versión del analizador", coincidenceWindow: "Ventana de coincidencia (±ns)", timingQuality: "Calidad temporal", calibrationStatus: "Estado de calibración", availableChannels: "Canales detectores disponibles",
+  revisionUnknown: "Sin revisión científica registrada; no se ha verificado que sean resultados corregidos.", legacyResult: "Análisis anterior", recordedRevision: "Revisión científica registrada: {revision}",
+  resultCount: "Conteo publicado de esta combinación: {count}.", resultZero: "Conteo publicado: 0 (cero válido).", resultUnavailable: "Resultado científico no disponible", resultReady: "Gráfico publicado disponible", publication: "Publicación", baselineSettings: "Configuración de línea base",
   coincDaily: "Resumen diario", coincPeriod: "Resumen por período", coincSummaryMode: "Modo de resumen",
   coincDate: "Fecha de Lima", coincPrevDay: "Día anterior", coincNextDay: "Día siguiente",
   coincInclusive: "Coincidencias inclusivas", coincExclusive: "Multiplicidad exclusiva",
@@ -440,7 +476,7 @@ ES: {
   useDarkMode: "Cambiar al modo oscuro", useLightMode: "Cambiar al modo claro", language: "Idioma",
   running: "En ejecución", waiting: "En espera", stopping: "Deteniendo", stopped: "Detenido", error: "Error", unknown: "Desconocido",
   availablePlots: "{count} gráficos disponibles",
-  summaryView: "Resumen del bloque", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
+  summaryView: "Resumen del conjunto", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
   coincidenceSummary: "Resumen de coincidencias",
   coincTitle: "Resumen de coincidencias y búsqueda de bloques",
   coincPeriodLabel: "Selección de período",
@@ -595,6 +631,7 @@ const $ = (id) => document.getElementById(id);
 const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), I18N[key]);
 const state = { page: "overview", selected: new Set(["A"]), mode: "latest", historyId: null, plotId: null,
   history: { datasets: [] }, status: null, statusError: false, statusMalformed: false, statusAcceptedAtMs: null,
+  plotChoices: {detector:null, summary:null}, pendingFrameUrl:null, fullPlotUrl:null,
   temperature: null, frameUrl: null, frameRequest: 0, manifestSignature: null, connectionFailed:false };
 const SUPPORTED_STATUSES = new Set(["Running", "Waiting", "Stopping", "Stopped", "Error", "Unknown"]);
 const DEFAULT_STALE_AFTER_MS = 960 * 1000;
@@ -804,12 +841,25 @@ function initialize() {
     chip.addEventListener("click", () => togglePanel(panel));
     $("selection-chips").append(chip);
   });
-  $("select-all").addEventListener("click", () => { state.summaryView = false; state.selected = new Set(state.selected.size === panels.length ? [] : panels); renderSelection(); renderViewer(); });
+  $("select-all").addEventListener("click", () => {
+    const available = currentDataset()?.valid_channels?.filter(p => panels.includes(p)) || panels;
+    state.selected = new Set(available.every(p => state.selected.has(p)) ? [] : available);
+    renderSelection(); renderViewer();
+  });
   $("latest-tab").addEventListener("click", () => { leaveCalendar("latest"); state.historyId = null; showHistory(false); renderViewer(); });
-  $("summary-toggle").addEventListener("click", () => { state.summaryView = !state.summaryView; renderViewer(); });
+  $("summary-toggle").addEventListener("click", () => { state.summaryView = true; renderViewer(); });
+  $("detector-mode").addEventListener("click", () => { state.summaryView = false; renderViewer(); });
+  $("history-select").addEventListener("change", event => { state.historyId = event.target.value; renderViewer(); });
+  $("visualization-select").addEventListener("change", event => {
+    state.plotId = event.target.value;
+    state.plotChoices[state.summaryView ? "summary" : "detector"] = state.plotId;
+    renderViewer();
+  });
+  $("view-daily-summary").addEventListener("click", viewDatasetDailySummary);
   $("history-tab").addEventListener("click", () => {
     leaveCalendar("history");
-    showHistory($("history-list").hidden);
+    if (!state.historyId) state.historyId = state.history.datasets[0]?.id || null;
+    showHistory(true);
     renderViewer();
   });
   $("calendar-tab").addEventListener("click", () => { openCalendar(); });
@@ -818,24 +868,8 @@ function initialize() {
   });
   initCoincidenceControls();
   $("archive-date").addEventListener("change", event => loadArchiveDay(event.target.value));
-  $("archive-days").addEventListener("change", event => loadArchiveDay(event.target.value));
   $("archive-version").addEventListener("change", event => chooseArchiveChunk(archive.entry.id, event.target.value));
   $("archive-chunk").addEventListener("change", event => chooseArchiveChunk(event.target.value));
-  $("scroll-left").addEventListener("click", () => $("plot-tabs").scrollBy({left:-240, behavior:"smooth"}));
-  $("scroll-right").addEventListener("click", () => $("plot-tabs").scrollBy({left:240, behavior:"smooth"}));
-  $("plot-tabs").addEventListener("scroll", updateScrollButtons);
-  $("plot-tabs").addEventListener("keydown", event => {
-    const tabs = [...$("plot-tabs").querySelectorAll("button")];
-    const current = tabs.indexOf(document.activeElement);
-    if (current < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-    tabs[next].click();
-    $("plot-tabs").querySelectorAll("button")[next].focus();
-  });
-  window.addEventListener("resize", updateScrollButtons);
-  document.addEventListener("click", event => { if (!event.target.closest(".time-controls")) showHistory(false); });
-  document.addEventListener("keydown", event => { if (event.key === "Escape" && state.page === "analysis") { showHistory(false); $("history-tab").focus(); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
   $("language-select").addEventListener("change", event => applyLanguage(event.target.value));
   window.addEventListener("hashchange", applyRoute);
@@ -858,15 +892,20 @@ function imageWithFallback(img, desired, fallback, alt, onFallback) {
   };
   probe.src = desired;
 }
-function togglePanel(panel) { state.summaryView = false; state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
+function togglePanel(panel) { state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
 function renderSelection() {
+  const dataset = currentDataset();
   document.querySelectorAll("[data-panel]").forEach(node => {
-    node.setAttribute("aria-label", t("selectPanel", {panel:node.dataset.panel}));
+    const unavailable = Array.isArray(dataset?.valid_channels) && !dataset.valid_channels.includes(node.dataset.panel);
+    node.disabled = unavailable;
+    node.dataset.unavailable = String(unavailable);
+    node.setAttribute("aria-label", `${t("selectPanel", {panel:node.dataset.panel})}${unavailable ? ` · ${I18N.coincStateUnavailable}` : ""}`);
     const selected = state.selected.has(node.dataset.panel);
     node.setAttribute("aria-pressed", String(selected)); node.classList.toggle("selected", selected);
   });
-  $("select-all").textContent = state.selected.size === panels.length ? I18N.clearAll : I18N.selectAll;
-  $("selection-summary").textContent = state.selected.size === 1 ? I18N.single : state.selected.size ? t("coincidence", {count:state.selected.size}) : I18N.noSelection;
+  const available = dataset?.valid_channels?.filter(p => panels.includes(p)) || panels;
+  $("select-all").textContent = available.every(p => state.selected.has(p)) ? I18N.clearAll : I18N.selectAll;
+  $("selection-summary").textContent = state.selected.size ? t("selectedCombination", {panels:selection(), kind:state.selected.size === 1 ? I18N.single : t("coincidence", {count:state.selected.size})}) : I18N.noSelection;
 }
 function parseStatusTimestamp(raw) {
   if (typeof raw !== "string" || !raw.trim()) return null;
@@ -1015,91 +1054,141 @@ function showHistory(open) {
   $("history-tab").setAttribute("aria-expanded", String(open));
   if (open) renderHistory();
 }
+function measurementMs(dataset) {
+  const raw = dataset?.timestamp;
+  const ms = typeof raw === "string" && /(?:Z|[+-]\d{2}:\d{2})$/.test(raw) ? Date.parse(raw) : NaN;
+  return Number.isFinite(ms) ? ms : datasetStartTime(dataset);
+}
+function measurementLabel(dataset) {
+  const ms = measurementMs(dataset);
+  return Number.isFinite(ms) ? new Intl.DateTimeFormat(locales[language], {timeZone:"America/Lima", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"}).format(new Date(ms)) : I18N.noDataset;
+}
 function renderHistory() {
-  const container = $("history-list"); container.replaceChildren();
-  if (!state.history.datasets.length) container.append(element("p", "", I18N.noHistory));
-  for (const dataset of state.history.datasets) {
-    const button = element("button"); button.type = "button";
-    button.append(element("span", "", stamp(dataset.id)), element("small", "", dataset.id));
-    button.setAttribute("aria-current", String(state.mode === "history" && state.historyId === dataset.id));
-    button.addEventListener("click", () => { state.mode = "history"; state.historyId = dataset.id; showHistory(false); renderViewer(); });
-    container.append(button);
-  }
+  const select = $("history-select");
+  select.replaceChildren(new Option(I18N.recentChunks, ""));
+  for (const dataset of state.history.datasets) select.add(new Option(measurementLabel(dataset), dataset.id));
+  select.value = state.historyId || "";
+  select.disabled = !state.history.datasets.length;
 }
 function renderViewer() {
   // Hidden telemetry/translation updates must not load or clear the analysis iframe.
   if (state.page !== "analysis") return;
-  $("latest-tab").setAttribute("aria-selected", String(state.mode === "latest"));
-  $("history-tab").setAttribute("aria-selected", String(state.mode === "history"));
-  $("calendar-tab").setAttribute("aria-selected", String(state.mode === "calendar"));
+  $("latest-tab").setAttribute("aria-pressed", String(state.mode === "latest"));
+  $("history-tab").setAttribute("aria-pressed", String(state.mode === "history"));
+  $("calendar-tab").setAttribute("aria-pressed", String(state.mode === "calendar"));
+  showHistory(state.mode === "history");
+  $("dataset-source-note").textContent = state.mode === "latest" ? I18N.followingLatest : state.mode === "history" ? I18N.recentWindow : "";
   const dataset = currentDataset();
   const hasSummary = Boolean(dataset?.summary?.plots?.length);
-  const showingSummary = hasSummary && state.summaryView;
+  const showingSummary = Boolean(state.summaryView);
   const key = showingSummary ? "summary" : selection();
-  const summaryToggle = $("summary-toggle");
-  summaryToggle.hidden = !hasSummary;
-  summaryToggle.setAttribute("aria-pressed", String(Boolean(showingSummary)));
+  $("summary-toggle").disabled = !hasSummary;
+  $("summary-toggle").setAttribute("aria-pressed", String(showingSummary));
+  $("detector-mode").setAttribute("aria-pressed", String(!showingSummary));
+  $("detector-controls").hidden = showingSummary;
+  document.querySelector(".analysis-options").classList.toggle("summary-mode", showingSummary);
+  $("analysis-scope-note").hidden = !showingSummary;
   $("plot-frame").title = t("plotFrame", {panels:showingSummary ? I18N.summaryView : key});
-  renderTemperature(); // Keep the acquisition band synchronized even when no plot is available.
-  const set = showingSummary ? dataset.summary : dataset?.panel_sets?.[key];
+  renderSelection();
+  renderTemperature();
+  const unsupported = !showingSummary && Array.isArray(dataset?.valid_channels) && [...state.selected].some(p => !dataset.valid_channels.includes(p));
+  const set = unsupported ? null : showingSummary ? dataset?.summary : dataset?.panel_sets?.[key];
   const plots = (set?.plots || []).filter(plot => /^[\w.-]+\.html$/.test(plot.filename) && plot.id);
-  // Preserve the exact plot across history changes. Fall back only on a panel change.
-  if (!state.plotId || state.lastPanelKey !== key || (state.mode === "calendar" && !plots.some(plot => plot.id === state.plotId))) {
-    if (!plots.some(plot => plot.id === state.plotId)) state.plotId = plots[0]?.id || null;
-  }
-  state.lastPanelKey = key;
+  const mode = showingSummary ? "summary" : "detector";
+  const previous = state.plotChoices[mode];
+  state.plotId = plots.some(p => p.id === previous) ? previous : plots[0]?.id || null;
+  state.plotChoices[mode] = state.plotId;
   $("viewer-title").textContent = showingSummary ? I18N.summaryView : !key ? I18N.noSelection : t(state.selected.size === 1 ? "panel" : "panels", {panel:key, panels:key.replaceAll("-", " + ")});
-  $("dataset-label").textContent = dataset ? (state.mode === "calendar"
-    ? `${I18N.archiveMeasurement} · ${archive.entry.timestamp.slice(0, 16).replace("T", " ")} · ${dataset.id}`
-    : stamp(dataset.id)) : I18N.noDataset;
-  const caption = plots.length ? t("availablePlots", {count:plots.length}) : I18N.noPlots;
-  $("plot-caption").textContent = dataset?.analysis_source === "chunk-merged" ? `${caption} · ${I18N.chunkMerged}` : caption;
-  const tabs = $("plot-tabs"); const oldScroll = tabs.scrollLeft; tabs.replaceChildren();
-  for (const plot of plots) {
-    const button = element("button", "plot-tab", plotLabel(plot.id));
-    button.type = "button"; button.setAttribute("role", "tab");
-    button.setAttribute("aria-selected", String(plot.id === state.plotId));
-    button.addEventListener("click", () => { state.plotId = plot.id; state.frameUrl = null; renderViewer(); });
-    tabs.append(button);
-  }
-  if (!plots.length) tabs.append(element("span", "empty-tabs", I18N.noPlots));
-  tabs.scrollLeft = oldScroll;
-  const active = tabs.querySelector('[aria-selected="true"]');
-  if (active) {
-    const tabBounds = active.getBoundingClientRect(), barBounds = tabs.getBoundingClientRect();
-    if (tabBounds.left < barBounds.left) tabs.scrollLeft += tabBounds.left - barBounds.left;
-    else if (tabBounds.right > barBounds.right) tabs.scrollLeft += tabBounds.right - barBounds.right;
-  }
-  updateScrollButtons();
-  if (state.mode === "calendar" && !dataset) {
-    return emptyPlot(archive.message || "archiveChoose", archive.message || "archiveChoose");
-  }
+  const identity = dataset || (state.mode === "calendar" ? archive.entry : null);
+  $("dataset-label").textContent = identity ? `${measurementLabel(identity)} (America/Lima) | ${identity.id}` : I18N.noDataset;
+  $("plot-caption").textContent = plots.length ? t("availablePlots", {count:plots.length}) : I18N.noPlots;
+  const selector = $("visualization-select");
+  selector.replaceChildren();
+  for (const plot of plots) selector.add(new Option(plotLabel(plot.id), plot.id));
+  if (!plots.length) selector.add(new Option(I18N.noPlots, ""));
+  selector.value = state.plotId || "";
+  selector.disabled = !plots.length;
+  renderDatasetMetadata(dataset, set, showingSummary);
+  if (state.mode === "calendar" && !dataset) return emptyPlot(archive.message || "archiveChoose", archive.message || "archiveChoose");
   if (!key) return emptyPlot("noSelection", "noSelectionDescription");
   if (!dataset) return emptyPlot(state.mode === "history" ? "missingHistory" : "waitingTitle", state.mode === "history" ? "historyExpired" : "waitingDescription");
-  if (!set || set.state === "unavailable") return emptyPlot("noSetTitle", set?.reason === "not_analyzed" ? "unprocessedSet" : "noSetDescription");
+  if (!set || set.state === "unavailable") {
+    const reason = set?.reason === "unverified_calibration" ? "coincUnverified" : set?.reason === "invalid_timing" ? "coincInvalidTiming" : set?.reason === "not_analyzed" ? "unprocessedSet" : "noSetDescription";
+    return emptyPlot("resultUnavailable", reason);
+  }
   const plot = plots.find(item => item.id === state.plotId);
   if (!plot) return emptyPlot("missingPlotTitle", "missingPlotDescription");
   if (!/^\d{6}_\d{6}$/.test(dataset.id)) return emptyPlot("failedTitle", "failedDescription");
   const url = `${CONFIG.dataRoot}plots/${dataset.id}/${key}/${encodeURIComponent(plot.filename)}`;
   loadPlot(url, key, state.mode === "calendar" ? {entry:archive.entry, dataset, filename:plot.filename} : null);
 }
-function updateScrollButtons() {
-  const tabs = $("plot-tabs");
-  $("scroll-left").disabled = tabs.scrollLeft <= 1;
-  $("scroll-right").disabled = tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 1;
+function renderDatasetMetadata(dataset, set, summary) {
+  const identity = dataset || (state.mode === "calendar" ? archive.entry : null);
+  const analysis = dataset?.analysis || {};
+  const acquisition = dataset?.acquisition || {};
+  $("view-daily-summary").disabled = !Number.isFinite(measurementMs(identity));
+  $("analysis-provenance").textContent = !identity ? "" : !dataset ? (archive.message === "archiveLoading" ? I18N.loadingTitle : "") : typeof analysis.algorithm_revision === "string"
+    ? t("recordedRevision", {revision:analysis.algorithm_revision})
+    : `${analysis.analyzer_version === "1.0.0rc3" ? `${I18N.legacyResult} · ` : ""}${I18N.revisionUnknown}`;
+  if (dataset && Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0) $("analysis-provenance").textContent += ` · ±${analysis.coincidence_window_ns} ns`;
+  if (dataset && typeof analysis.timing_quality === "string") $("analysis-provenance").textContent += ` · ${analysis.timing_quality}`;
+  $("analysis-result-status").textContent = !dataset ? "" : set?.state === "unavailable"
+    ? `${I18N.resultUnavailable} · ${set.reason === "not_analyzed" ? I18N.coincStateNotAnalyzed : availabilityLabel(set.reason)}`
+    : !summary && Number.isSafeInteger(set?.events) && set.events >= 0 ? t(set.events === 0 ? "resultZero" : "resultCount", {count:set.events})
+    : set?.plots?.length ? I18N.resultReady : I18N.noPlots;
+  const list = $("analysis-metadata"); list.replaceChildren();
+  if (!identity) return;
+  const add = (label, value) => {
+    if (value === undefined || value === null || value === "") return;
+    list.append(element("dt", "", label), element("dd", "", String(value)));
+  };
+  const numeric = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+  add(I18N.chunkId, identity.id);
+  add(I18N.measurementTime, measurementLabel(identity));
+  add(I18N.nominalDuration, numeric(acquisition.configured_chunk_size_seconds));
+  add(I18N.measuredDuration, numeric(acquisition.measured_duration_seconds));
+  add(I18N.algorithmRevision, analysis.algorithm_revision);
+  add(I18N.analyzerVersion, analysis.analyzer_version);
+  add(I18N.coincidenceWindow, numeric(analysis.coincidence_window_ns));
+  add(I18N.timingQuality, analysis.timing_quality);
+  add(I18N.calibrationStatus, analysis.clock_calibration?.quality_state);
+  add(I18N.availableChannels, Array.isArray(dataset?.valid_channels) ? dataset.valid_channels.join(" · ") : null);
+  add(I18N.baselineSettings, analysis.baseline_mode ? `${analysis.baseline_mode}${analysis.baseline_value_adc !== undefined ? ` · ${analysis.baseline_value_adc}` : ""}` : null);
+  add(I18N.publication, state.mode === "calendar" ? `${archive.entry?.storage || ""}${archive.entry?.commit ? ` · ${archive.entry.commit}` : ""}` : state.mode === "latest" ? I18N.latestChunk : I18N.recentChunks);
 }
+
+async function viewDatasetDailySummary() {
+  const dataset = currentDataset() || (state.mode === "calendar" ? archive.entry : null);
+  const ms = measurementMs(dataset);
+  if (!Number.isFinite(ms)) return;
+  const mod = await getCoincModule();
+  coinc.summaryMode = "daily";
+  coinc.dailyDate = mod.limaDateString(new Date(ms));
+  coinc.bucketFilter = null;
+  location.hash = "coincidence-summary";
+  loadCoincidencePeriod();
+}
+
 function emptyPlot(title, description) {
+  $("plot-stage").classList.add("is-empty");
+  if (state.fullPlotUrl) { URL.revokeObjectURL(state.fullPlotUrl); state.fullPlotUrl = null; }
   frameAbort?.abort(); state.frameRequest++;
-  state.frameUrl = null; $("plot-frame").hidden = true; $("plot-frame").removeAttribute("src");
+  state.frameUrl = null; state.pendingFrameUrl = null; $("plot-frame").hidden = true; $("plot-frame").removeAttribute("src");
   $("plot-frame").removeAttribute("srcdoc");
   $("open-plot").hidden = true; $("plot-empty").hidden = false;
   $("empty-title").textContent = I18N[title]; $("empty-description").textContent = I18N[description];
 }
 async function loadPlot(url, key, historical = null) {
   const identity = historical ? `archive:${historical.entry.commit}:${url}` : url;
-  if (identity === state.frameUrl) return;
+  if (identity === state.frameUrl || identity === state.pendingFrameUrl) {
+    if (identity === state.pendingFrameUrl) {
+      $("empty-title").textContent = I18N.loadingTitle; $("empty-description").textContent = I18N.loadingDescription;
+    }
+    return;
+  }
   emptyPlot("loadingTitle", "loadingDescription");
   const request = ++state.frameRequest;
+  state.pendingFrameUrl = identity;
   frameAbort = new AbortController();
   try {
     let html, source = url;
@@ -1120,12 +1209,13 @@ async function loadPlot(url, key, historical = null) {
     const frame = $("plot-frame");
     frame.title = t("plotFrame", {panels:key === "summary" ? I18N.summaryView : key});
     frame.hidden = false;
-    if (historical) {
+    {
       // A sandboxed iframe reports readiness without exposing its DOM to the dashboard.
       const token = crypto.getRandomValues(new Uint32Array(4)).join("-");
+      const needsPlotly = html.includes("Plotly.newPlot(");
       const script = `<script>window.addEventListener("load", async () => {
         for (let i = 0; i < 40; i++) {
-          if (window.Plotly && document.querySelector(".plotly-graph-div")?._fullLayout) {
+          if (!${needsPlotly} || (window.Plotly && document.querySelector(".plotly-graph-div")?._fullLayout)) {
             parent.postMessage({archiveReady:${JSON.stringify(token)}}, "*");
             return;
           }
@@ -1150,11 +1240,24 @@ async function loadPlot(url, key, historical = null) {
         else frame.srcdoc = html.replace("</head>", script + "</head>");
       });
       if (request !== state.frameRequest) return;
-    } else frame.srcdoc = html;
+    }
+    state.pendingFrameUrl = null;
+    $("plot-stage").classList.remove("is-empty");
     $("plot-empty").hidden = true;
     $("open-plot").href = source;
     // Raw GitHub HTML is text/plain and is displayed through srcdoc.
-    $("open-plot").hidden = historical?.entry.storage === "git-history";
+    if (historical?.entry.storage === "git-history") {
+      if (state.fullPlotUrl) URL.revokeObjectURL(state.fullPlotUrl);
+      const full = document.implementation.createHTMLDocument(frame.title);
+      const meta = full.createElement("meta"); meta.name = "viewport"; meta.content = "width=device-width, initial-scale=1"; full.head.append(meta);
+      const isolated = full.createElement("iframe");
+      isolated.title = frame.title; isolated.setAttribute("sandbox", "allow-scripts allow-downloads");
+      isolated.srcdoc = frame.srcdoc; isolated.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+      full.body.append(isolated);
+      state.fullPlotUrl = URL.createObjectURL(new Blob([full.documentElement.outerHTML], {type:"text/html"}));
+      $("open-plot").href = state.fullPlotUrl;
+    }
+    $("open-plot").hidden = false;
   } catch (error) {
     if (error.name !== "AbortError" && request === state.frameRequest) emptyPlot("failedTitle", "failedDescription");
   }
@@ -1362,12 +1465,11 @@ function renderCalendar() {
   $("archive-date").value = archive.date;
   const days = $("archive-days");
   days.replaceChildren(new Option(I18N.archiveChoose, ""));
-  for (const [date, count] of available) days.add(new Option(`${date} · ${t("archiveCount", {count})}`, date));
-  days.value = Object.hasOwn(archive.calendar?.days || {}, archive.date) ? archive.date : "";
+  for (const [date, count] of available) days.append(new Option(`${date} · ${t("archiveCount", {count})}`, date));
   const selector = $("archive-chunk");
   selector.replaceChildren(new Option(I18N.archiveChunk, ""));
-  for (const entry of archive.chunks) {
-    const time = entry.timestamp.slice(11, 19);
+  for (const entry of [...archive.chunks].sort((a,b) => Date.parse(a.timestamp)-Date.parse(b.timestamp))) {
+    const time = measurementLabel(entry);
     selector.add(new Option(time, entry.id));
   }
   selector.value = archive.entry?.id || "";
@@ -1376,7 +1478,7 @@ function renderCalendar() {
   const selected = archive.chunks.find(entry => entry.id === archive.entry?.id);
   version.parentElement.hidden = !selected?.legacy;
   version.replaceChildren(new Option(I18N.archiveAnalyzer, "current"), new Option(I18N.archiveLegacy, "legacy"));
-  version.value = archive.entry?.storage === "git-history" ? "legacy" : "current";
+  version.value = archive.version || "current";
   $("archive-status").textContent = archive.message ? I18N[archive.message]
     : archive.count === null ? "" : t("archiveCount", {count:archive.count});
 }
@@ -1420,7 +1522,7 @@ async function openCalendar() {
 
 async function loadArchiveDay(date) {
   const request = archiveRequest();
-  Object.assign(archive, {date, chunks:[], entry:null, manifest:null, count:null});
+  Object.assign(archive, {date, chunks:[], entry:null, manifest:null, count:null, version:"current"});
   const time = Date.parse(date + "T00:00:00Z");
   if (!date) archive.message = "archiveChoose";
   else if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(time)
@@ -1449,6 +1551,7 @@ async function chooseArchiveChunk(id, version = "current") {
   const request = archiveRequest();
   const selected = archive.chunks.find(entry => entry.id === id);
   archive.entry = (version === "legacy" ? selected?.legacy : selected) || null;
+  archive.version = version;
   archive.manifest = null;
   archive.message = archive.entry ? "archiveLoading" : "archiveChunk";
   archiveUpdate();

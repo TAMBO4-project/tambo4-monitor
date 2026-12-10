@@ -1550,3 +1550,65 @@ body.dark-mode #coincidence-panel { --summary-accent: #bdd4f0; }
   .coinc-custom-dates label { flex-wrap: wrap; }
   .coinc-custom-dates input { min-width: 0; max-width: 100%; }
 }
+/* UI-3: dataset -> mode -> detectors -> visualization -> result. */
+#analysis-view .analysis-controls { padding: 16px 20px; margin-bottom: 16px; }
+#analysis-view h3 { margin: 0; font-size: 13px; }
+#analysis-view .time-controls { display: block; padding: 0; border: 0; }
+#analysis-view .time-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#analysis-view .time-tabs button, #analysis-view .analysis-modes button {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 4px; padding: 8px 12px; min-height: 36px; font-size: 12px;
+}
+#analysis-view :is(.time-tabs, .analysis-modes) button[aria-pressed="true"] { background: var(--subtle); color: var(--ink); border-color: #6f8aa8; box-shadow: inset 0 -2px #6f8aa8; }
+#analysis-view #dataset-source-note { margin: 7px 0; font-size: 11px; }
+#analysis-view label { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 12px; }
+#analysis-view select, #analysis-view input { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; min-height: 36px; min-width: 0; max-width: 100%; font: inherit; }
+#analysis-view #history-list { position: static; max-height: none; width: min(100%, 520px); padding: 0; border: 0; box-shadow: none; }
+#analysis-view .archive-controls { padding: 8px 0 0; }
+#analysis-view #archive-status { margin: 4px 0; flex-basis: 100%; font-size: 11px; }
+#analysis-view .analysis-options { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(240px, 1fr) minmax(180px, 1fr); gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 10px; align-items: start; }
+#analysis-view .analysis-options.summary-mode { grid-template-columns: minmax(240px, 1fr) minmax(180px, 2fr); }
+#analysis-view .analysis-modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#analysis-view .selection-heading { margin: 0 0 8px; display: flex; gap: 12px; justify-content: space-between; }
+#analysis-view .selection-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#analysis-view .chip { min-width: 42px; min-height: 36px; font-size: 13px; }
+#analysis-view [data-unavailable="true"] { opacity: .5; border-style: dashed; }
+#analysis-view #selection-summary { font-size: 11px; margin: 6px 0; }
+#analysis-view .detector-layout { margin-top: 6px; font-size: 12px; }
+#analysis-view summary { cursor: pointer; color: var(--ink); padding: 5px 0; }
+#analysis-view .map { width: min(100%, 270px); height: 220px; min-height: 0; margin-top: 8px; }
+#analysis-view .visualization-control { font-weight: 600; }
+#analysis-view #analysis-scope-note { font-size: 12px; margin: 10px 0 0; }
+#analysis-view .viewer { overflow: visible; height: auto; min-height: 0; }
+#analysis-view .viewer-heading { padding: 15px 20px 8px; flex-wrap: wrap; }
+#analysis-view .viewer-heading h3 { font-size: 12px; color: var(--muted); font-weight: 500; overflow-wrap: anywhere; }
+#analysis-view .viewer-heading h2 { font-size: 19px; }
+#analysis-view .analysis-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#analysis-view .outline-button { min-height: 36px; padding: 8px 12px; font-size: 11px; background: var(--surface); white-space: normal; text-align: center; }
+#analysis-view .analysis-provenance, #analysis-view .analysis-result-status { margin: 0 20px 8px; font-size: 12px; overflow-wrap: anywhere; }
+#analysis-view .analysis-provenance { color: var(--muted); }
+#analysis-view .dataset-metadata { padding: 0 20px 10px; font-size: 12px; border-bottom: 1px solid var(--line); }
+#analysis-view dl { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); gap: 6px 16px; }
+#analysis-view dt { color: var(--muted); }
+#analysis-view dd { margin: 0; overflow-wrap: anywhere; }
+#analysis-view .plot-stage { flex: none; min-height: 640px; height: auto; }
+#analysis-view .plot-stage.is-empty { min-height: 220px; height: 220px; overflow: hidden; }
+#analysis-view .plot-stage iframe { position: static; display: block; height: 660px; min-height: 640px; width: 100%; }
+#analysis-view .viewer-footer { padding: 10px 20px; flex-wrap: wrap; gap: 6px 16px; }
+#analysis-view :is(button, select, input, summary, a):focus-visible { outline: 2px solid #6f8aa8; outline-offset: 2px; }
+@media (max-width: 900px) {
+  #analysis-view .analysis-options, #analysis-view .analysis-options.summary-mode { grid-template-columns: 1fr 1fr; }
+  #analysis-view .visualization-control { grid-column: 1/-1; }
+}
+@media (max-width: 600px) {
+  #analysis-view .analysis-controls { padding: 12px; }
+  #analysis-view .analysis-options, #analysis-view .analysis-options.summary-mode { grid-template-columns: 1fr; gap: 10px; }
+  #analysis-view .visualization-control { grid-column: auto; }
+  #analysis-view .dataset-sources button { flex: 1; min-height: 40px; padding: 8px; }
+  #analysis-view .viewer-heading { padding: 12px 12px 8px; }
+  #analysis-view .analysis-provenance, #analysis-view .analysis-result-status { margin-inline: 12px; }
+  #analysis-view .dataset-metadata { padding-inline: 12px; }
+  #analysis-view dl { grid-template-columns: 1fr; gap: 4px; }
+  #analysis-view dd { margin-bottom: 6px; }
+  #analysis-view .chip { min-height: 40px; min-width: 46px; }
+}
