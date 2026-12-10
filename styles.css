@@ -982,9 +982,6 @@ a {
   }
 }
 
-.time-tabs #summary-toggle[hidden] { display: none; }
-.time-tabs #summary-toggle[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
-
 .archive-controls {
   display: flex;
   flex-wrap: wrap;
@@ -1015,14 +1012,53 @@ a {
 
 .archive-controls label[hidden] { display: none; }
 
+/* Shared page navigation; local dataset and display controls stay inside Analysis. */
+.primary-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+}
+.primary-nav a {
+  color: var(--muted);
+  padding: 10px 14px;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.primary-nav a[aria-current="page"] {
+  color: #203d60;
+  background: #edf1f6;
+  border-bottom-color: #203d60;
+}
+body.dark-mode .primary-nav a[aria-current="page"] {
+  color: #c2d7f0;
+  background: #273547;
+  border-bottom-color: #a8c7ed;
+}
+.primary-nav a:focus-visible, .latest-analysis-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.page-heading { margin: 18px 0 12px; font-size: 20px; }
+[data-primary-view] { min-width: 0; }
+.latest-analysis-link { margin-block: 12px; width: fit-content; }
+.chunk-display-controls { padding: 8px 18px; border-bottom: 1px solid var(--line); }
+.chunk-display-controls button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.chunk-display-controls button[aria-pressed="true"] { background: var(--pale); }
+@media (max-width: 600px) {
+  .primary-nav a { padding: 9px 10px; font-size: 13px; overflow-wrap: anywhere; }
+}
+
 /* Cross-chunk Coincidence Summary workspace */
-.viewer.coincidence-mode {
-  overflow: visible;
-}
-.workspace.coincidence-mode {
-  height: auto;
-  min-height: 650px;
-}
 .coincidence-panel {
   padding: 16px 22px 20px;
   display: flex;

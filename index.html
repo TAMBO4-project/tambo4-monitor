@@ -15,8 +15,8 @@
   </script>
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="app.js?v=9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="app.js?v=10" defer></script>
 </head>
 <body>
   <script>
@@ -36,6 +36,13 @@
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true">&#127769;</span></button>
       </div>
     </header>
+    <nav class="primary-nav" data-i18n-aria-label="primaryNavigation">
+      <a id="overview-tab" href="#overview" data-page="overview" data-i18n="overviewPage" aria-current="page"></a>
+      <a id="analysis-tab" href="#analysis" data-page="analysis" data-i18n="analysisPage"></a>
+      <a id="coincidence-tab" href="#coincidence-summary" data-page="coincidence-summary" data-i18n="coincidenceSummary"></a>
+    </nav>
+    <section id="overview-view" data-primary-view="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading" class="page-heading" data-i18n="overviewPage"></h2>
     <section class="overview">
       <div class="brand card">
         <div class="logo-box"><img id="logo" src="assets/logo-placeholder.svg" alt="" data-i18n-alt="logoAlt"></div>
@@ -53,6 +60,10 @@
         <div class="chart-footer"><span id="temperature-legend"></span><span id="temperature-caption"></span></div>
       </section>
     </section>
+      <a class="outline-button latest-analysis-link" href="#analysis" data-i18n="latestAnalysis"></a>
+    </section>
+    <section id="analysis-view" data-primary-view="analysis" aria-labelledby="analysis-heading" hidden>
+      <h2 id="analysis-heading" class="page-heading" data-i18n="analysisPage"></h2>
     <section class="workspace">
       <aside class="setup card">
         <div class="section-heading"><h2 data-i18n="setup"></h2><span class="section-number">03</span></div>
@@ -71,7 +82,7 @@
       <section class="viewer card">
         <div class="viewer-heading"><div><span class="eyebrow" data-i18n="analysisWorkspace"></span><h2 id="viewer-title"></h2></div><a id="open-plot" class="outline-button" target="_blank" rel="noopener" hidden><span data-i18n="openPlot"></span><span aria-hidden="true">↗</span></a></div>
         <div class="plot-controls"><button id="scroll-left" class="scroll-button" type="button" data-i18n-aria-label="scrollLeft">‹</button><div id="plot-tabs" class="plot-tabs" role="tablist" data-i18n-aria-label="plots"></div><button id="scroll-right" class="scroll-button" type="button" data-i18n-aria-label="scrollRight">›</button></div>
-        <div class="time-controls"><div class="time-tabs" role="tablist"><button id="latest-tab" type="button" role="tab" aria-selected="true" data-i18n="latest"></button><button id="history-tab" type="button" role="tab" aria-selected="false" aria-expanded="false" aria-controls="history-list" data-i18n="lastDay"></button><button id="calendar-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-controls" data-i18n="calendar"></button><button id="coincidence-tab" type="button" role="tab" aria-selected="false" aria-controls="coincidence-panel" data-i18n="coincidenceSummary"></button><button id="summary-toggle" type="button" aria-pressed="false" data-i18n="summaryView" hidden></button></div><span id="dataset-label" class="dataset-label"></span><div id="history-list" class="history-list" hidden></div></div>
+        <div class="time-controls"><div class="time-tabs" role="tablist"><button id="latest-tab" type="button" role="tab" aria-selected="true" data-i18n="latest"></button><button id="history-tab" type="button" role="tab" aria-selected="false" aria-expanded="false" aria-controls="history-list" data-i18n="lastDay"></button><button id="calendar-tab" type="button" role="tab" aria-selected="false" aria-controls="archive-controls" data-i18n="calendar"></button></div><span id="dataset-label" class="dataset-label"></span><div id="history-list" class="history-list" hidden></div></div>
         <div id="archive-controls" class="archive-controls" hidden>
           <label><span data-i18n="archiveDate"></span><input id="archive-date" type="date"></label>
           <label><span data-i18n="archiveAvailable"></span><select id="archive-days"></select></label>
@@ -79,8 +90,15 @@
           <label hidden><span data-i18n="archiveVersion"></span><select id="archive-version"></select></label>
           <p id="archive-status" role="status"></p>
         </div>
+        <div class="chunk-display-controls"><button id="summary-toggle" type="button" aria-pressed="false" data-i18n="summaryView" hidden></button></div>
         <div class="plot-stage" id="plot-stage"><div id="plot-empty" class="plot-empty"><div class="empty-icon" aria-hidden="true">⌁</div><h3 id="empty-title"></h3><p id="empty-description"></p></div><iframe id="plot-frame" title="" sandbox="allow-scripts allow-downloads" hidden></iframe></div>
-        <section id="coincidence-panel" class="coincidence-panel" hidden>
+        <div class="viewer-footer"><span id="plot-caption"></span><span data-i18n="retention"></span></div>
+      </section>
+    </section>
+    </section>
+    <section id="coincidence-summary-view" data-primary-view="coincidence-summary" aria-labelledby="coincidence-heading" hidden>
+      <h2 id="coincidence-heading" class="page-heading" data-i18n="coincidenceSummary"></h2>
+        <section id="coincidence-panel" class="coincidence-panel card">
           <div class="coinc-toolbar">
             <div class="coinc-presets" id="coinc-presets" role="group" data-i18n-aria-label="coincPeriodLabel">
               <button type="button" class="coinc-preset" data-preset="today" data-i18n="coincToday"></button>
@@ -168,8 +186,6 @@
             </div>
           </div>
         </section>
-        <div class="viewer-footer"><span id="plot-caption"></span><span data-i18n="retention"></span></div>
-      </section>
     </section>
     <footer class="page-footer"><span data-i18n="footer"></span><span id="updated-at"></span></footer>
   </main>

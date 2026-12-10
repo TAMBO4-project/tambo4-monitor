@@ -1,6 +1,7 @@
 /* All dashboard UI copy lives here, including dynamic labels and accessibility text. */
 const i18n = {
 EN: {
+  overviewPage: "Overview", analysisPage: "Chunk Analysis", primaryNavigation: "Primary navigation", latestAnalysis: "Latest chunk analysis",
   archiveVersion: "Analysis version",
   archiveAnalyzer: "TAMBO-4 Analyzer",
   archiveLegacy: "Original Monitor",
@@ -52,7 +53,7 @@ EN: {
   language: "Language",
   running: "Running", waiting: "Waiting", stopping: "Stopping", stopped: "Stopped", error: "Error", unknown: "Unknown",
   availablePlots: "{count} available plots",
-  summaryView: "Summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
+  summaryView: "Chunk summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
   coincidenceSummary: "Coincidence Summary",
   coincTitle: "Coincidence summary & event search",
   coincPeriodLabel: "Period selection",
@@ -172,6 +173,7 @@ EN: {
   }
 },
 KO: {
+  overviewPage: "개요", analysisPage: "청크 분석", primaryNavigation: "주 탐색", latestAnalysis: "최신 청크 분석",
   archiveVersion: "분석 버전",
   archiveAnalyzer: "TAMBO-4 Analyzer",
   archiveLegacy: "기존 모니터",
@@ -222,7 +224,7 @@ KO: {
   useDarkMode: "다크 모드로 전환", useLightMode: "라이트 모드로 전환", language: "언어",
   running: "실행 중", waiting: "대기 중", stopping: "종료 중", stopped: "중지됨", error: "오류", unknown: "알 수 없음",
   availablePlots: "그래프 {count}개",
-  summaryView: "요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
+  summaryView: "청크 요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
   coincidenceSummary: "동시검출 요약",
   coincTitle: "동시검출 요약 및 청크 검색",
   coincPeriodLabel: "기간 선택",
@@ -342,6 +344,7 @@ KO: {
   }
 },
 ES: {
+  overviewPage: "Resumen general", analysisPage: "Análisis por bloque", primaryNavigation: "Navegación principal", latestAnalysis: "Análisis del último bloque",
   archiveVersion: "Versión del análisis",
   archiveAnalyzer: "TAMBO-4 Analyzer",
   archiveLegacy: "Monitor original",
@@ -392,7 +395,7 @@ ES: {
   useDarkMode: "Cambiar al modo oscuro", useLightMode: "Cambiar al modo claro", language: "Idioma",
   running: "En ejecución", waiting: "En espera", stopping: "Deteniendo", stopped: "Detenido", error: "Error", unknown: "Desconocido",
   availablePlots: "{count} gráficos disponibles",
-  summaryView: "Resumen", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
+  summaryView: "Resumen del bloque", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
   coincidenceSummary: "Resumen de coincidencias",
   coincTitle: "Resumen de coincidencias y búsqueda de bloques",
   coincPeriodLabel: "Selección de período",
@@ -545,7 +548,7 @@ let I18N = i18n[language];
 const locales = {EN:"en-GB", KO:"ko-KR", ES:"es-PE"};
 const $ = (id) => document.getElementById(id);
 const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), I18N[key]);
-const state = { selected: new Set(["A"]), mode: "latest", historyId: null, plotId: null,
+const state = { page: "overview", selected: new Set(["A"]), mode: "latest", historyId: null, plotId: null,
   history: { datasets: [] }, status: null, statusError: false, statusMalformed: false, statusAcceptedAtMs: null,
   temperature: null, frameUrl: null, frameRequest: 0, manifestSignature: null, connectionFailed:false };
 const SUPPORTED_STATUSES = new Set(["Running", "Waiting", "Stopping", "Stopped", "Error", "Unknown"]);
@@ -756,17 +759,18 @@ function initialize() {
     chip.addEventListener("click", () => togglePanel(panel));
     $("selection-chips").append(chip);
   });
-  $("select-all").addEventListener("click", () => { if (state.mode === "coincidence") leaveCoincidence("latest"); state.summaryView = false; state.selected = new Set(state.selected.size === panels.length ? [] : panels); renderSelection(); renderViewer(); });
-  $("latest-tab").addEventListener("click", () => { leaveCoincidence("latest"); leaveCalendar("latest"); state.historyId = null; showHistory(false); renderViewer(); });
-  $("summary-toggle").addEventListener("click", () => { if (state.mode === "coincidence") return; state.summaryView = !state.summaryView; renderViewer(); });
+  $("select-all").addEventListener("click", () => { state.summaryView = false; state.selected = new Set(state.selected.size === panels.length ? [] : panels); renderSelection(); renderViewer(); });
+  $("latest-tab").addEventListener("click", () => { leaveCalendar("latest"); state.historyId = null; showHistory(false); renderViewer(); });
+  $("summary-toggle").addEventListener("click", () => { state.summaryView = !state.summaryView; renderViewer(); });
   $("history-tab").addEventListener("click", () => {
-    leaveCoincidence("history");
     leaveCalendar("history");
     showHistory($("history-list").hidden);
     renderViewer();
   });
-  $("calendar-tab").addEventListener("click", () => { leaveCoincidence("calendar"); openCalendar(); });
-  $("coincidence-tab").addEventListener("click", openCoincidenceSummary);
+  $("calendar-tab").addEventListener("click", () => { openCalendar(); });
+  document.querySelector(".latest-analysis-link").addEventListener("click", () => {
+    leaveCalendar("latest"); state.historyId = null; state.summaryView = false;
+  });
   initCoincidenceControls();
   $("archive-date").addEventListener("change", event => loadArchiveDay(event.target.value));
   $("archive-days").addEventListener("change", event => loadArchiveDay(event.target.value));
@@ -786,9 +790,11 @@ function initialize() {
   });
   window.addEventListener("resize", updateScrollButtons);
   document.addEventListener("click", event => { if (!event.target.closest(".time-controls")) showHistory(false); });
-  document.addEventListener("keydown", event => { if (event.key === "Escape") { showHistory(false); $("history-tab").focus(); } });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && state.page === "analysis") { showHistory(false); $("history-tab").focus(); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
   $("language-select").addEventListener("change", event => applyLanguage(event.target.value));
+  window.addEventListener("hashchange", applyRoute);
+  applyRoute();
   applyLanguage(language, false);
   document.documentElement.classList.remove("i18n-pending");
   refresh();
@@ -807,7 +813,7 @@ function imageWithFallback(img, desired, fallback, alt, onFallback) {
   };
   probe.src = desired;
 }
-function togglePanel(panel) { if (state.mode === "coincidence") leaveCoincidence("latest"); state.summaryView = false; state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
+function togglePanel(panel) { state.summaryView = false; state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
 function renderSelection() {
   document.querySelectorAll("[data-panel]").forEach(node => {
     node.setAttribute("aria-label", t("selectPanel", {panel:node.dataset.panel}));
@@ -854,7 +860,7 @@ function acceptStatusPayload(data) {
 function renderStatus() {
   $("panel-status").replaceChildren();
   const statusNote = $("status-note");
-  $("status-heading").textContent = state.mode === "calendar" ? I18N.liveDetector : I18N.channelStatus;
+  $("status-heading").textContent = I18N.channelStatus;
   const data = state.status;
   const nowMs = Date.now();
   const obsDate = data ? statusObservationDate(data) : null;
@@ -976,28 +982,11 @@ function renderHistory() {
   }
 }
 function renderViewer() {
-  const isCoinc = state.mode === "coincidence";
-  document.querySelector(".workspace")?.classList.toggle("coincidence-mode", isCoinc);
-  document.querySelector(".viewer")?.classList.toggle("coincidence-mode", isCoinc);
-  document.querySelector(".plot-controls").hidden = isCoinc;
-  $("plot-stage").hidden = isCoinc;
-  $("coincidence-panel").hidden = !isCoinc;
+  // Hidden telemetry/translation updates must not load or clear the analysis iframe.
+  if (state.page !== "analysis") return;
   $("latest-tab").setAttribute("aria-selected", String(state.mode === "latest"));
   $("history-tab").setAttribute("aria-selected", String(state.mode === "history"));
   $("calendar-tab").setAttribute("aria-selected", String(state.mode === "calendar"));
-  $("coincidence-tab").setAttribute("aria-selected", String(isCoinc));
-  if (isCoinc) {
-    $("summary-toggle").hidden = true;
-    $("open-plot").hidden = true;
-    $("viewer-title").textContent = I18N.coincTitle;
-    $("dataset-label").textContent = coinc.lastRange?.valid
-      ? `${coinc.lastRange.startDate}${coinc.lastRange.endDate !== coinc.lastRange.startDate ? " – " + coinc.lastRange.endDate : ""}`
-      : "";
-    $("plot-caption").textContent = I18N.coincBoundaryNote;
-    renderTemperature();
-    renderCoincidenceView();
-    return;
-  }
   const dataset = currentDataset();
   const hasSummary = Boolean(dataset?.summary?.plots?.length);
   const showingSummary = hasSummary && state.summaryView;
@@ -1266,12 +1255,12 @@ async function refresh() {
       const signature = JSON.stringify(history);
       if (signature !== state.manifestSignature) {
         state.manifestSignature = signature; state.history = history;
-        if (resetHistory && state.mode !== "calendar" && state.mode !== "coincidence") {
+        if (resetHistory && state.mode !== "calendar") {
           state.mode = "latest"; state.historyId = null; state.plotId = null;
           showHistory(false);
         }
-        renderHistory(); if (state.mode !== "calendar" && state.mode !== "coincidence") renderViewer();
-      } else if (!state.frameUrl && state.mode !== "calendar" && state.mode !== "coincidence") renderViewer();
+        renderHistory(); if (state.mode !== "calendar") renderViewer();
+      } else if (!state.frameUrl && state.mode !== "calendar") renderViewer();
     }
     if (results[1].status === "fulfilled") {
       acceptStatusPayload(results[1].value);
@@ -1550,28 +1539,37 @@ function updateCoincPresetButtons() {
   });
 }
 
-function leaveCoincidence(nextMode) {
-  if (state.mode === "coincidence") {
-    coinc.abort?.abort();
-    coinc.loading = false;
+// Dataset mode belongs only to Chunk Analysis; routing never changes it.
+function applyRoute() {
+  const route = location.hash.slice(1);
+  const page = ["overview", "analysis", "coincidence-summary"].includes(route) ? route : "overview";
+  if (route !== page) history.replaceState(null, "", `${location.pathname}${location.search}#${page}`);
+  const previous = state.page;
+  state.page = page;
+  document.querySelectorAll("[data-primary-view]").forEach(view => { view.hidden = view.dataset.primaryView !== page; });
+  document.querySelectorAll(".primary-nav [data-page]").forEach(link => {
+    if (link.dataset.page === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  showHistory(false);
+  if (page === "analysis") { renderCalendar(); renderViewer(); }
+  if (page === "overview") renderTemperature();
+  if (page === "coincidence-summary") openCoincidenceSummary();
+  // Move focus out of the view that has just become hidden.
+  if (previous !== page && document.activeElement?.closest("[data-primary-view][hidden]")) {
+    document.querySelector(`.primary-nav [data-page="${page}"]`).focus();
   }
-  state.mode = nextMode;
 }
 
 async function openCoincidenceSummary() {
-  if (state.mode === "calendar") leaveCalendar("coincidence");
-  else state.mode = "coincidence";
-  showHistory(false);
-  frameAbort?.abort();
-  state.frameUrl = null;
-  renderStatus();
-  renderViewer();
-  await loadCoincidencePeriod({ forceRefresh: false });
+  renderCoincidenceView();
+  if (!coinc.loading && !coinc.lastRange) await loadCoincidencePeriod();
 }
 
 async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
-  const mod = await getCoincModule();
   const reqId = ++coinc.requestId;
+  const mod = await getCoincModule();
+  if (reqId !== coinc.requestId) return;
   coinc.abort?.abort();
   const controller = new AbortController();
   coinc.abort = controller;
@@ -1595,14 +1593,15 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
     coinc.loading = false;
     coinc.loadedChunks = [];
     coinc.errorKey = range.errorKey;
-    if (state.mode === "coincidence") renderViewer();
+    if (state.page === "coincidence-summary") renderCoincidenceView();
     return;
   }
 
   coinc.loading = true;
-  if (state.mode === "coincidence") renderViewer();
+  if (state.page === "coincidence-summary") renderCoincidenceView();
 
   try {
+    if (!coinc.calendar && archive.calendar) coinc.calendar = archive.calendar;
     if (forceRefresh || !coinc.calendar) {
       const cal = await archiveJson("calendar.json", signal);
       if (!isActive()) return;
@@ -1661,13 +1660,13 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
     if (coinc.failedDates.length && coinc.failedDates.length === datesToLoad.length && !combined.length) {
       coinc.errorKey = "coincFailed";
     }
-    if (state.mode === "coincidence") renderViewer();
+    if (state.page === "coincidence-summary") renderCoincidenceView();
   } catch (error) {
     if (!isActive()) return;
     if (error?.name === "AbortError") return;
     coinc.loading = false;
     coinc.errorKey = "coincFailed";
-    if (state.mode === "coincidence") renderViewer();
+    if (state.page === "coincidence-summary") renderCoincidenceView();
   }
 }
 
@@ -1694,7 +1693,7 @@ function availabilityLabel(stateName) {
 }
 
 function renderCoincidenceView() {
-  if (state.mode !== "coincidence") return;
+  if (state.page !== "coincidence-summary") return;
   updateCoincPresetButtons();
   $("coinc-custom-dates").hidden = coinc.preset !== "custom";
   $("coinc-multi-toggle").checked = coinc.multiSelect;
@@ -2017,7 +2016,8 @@ async function openCoincidenceChunkPlot(entry, combo) {
   state.selected = new Set(combo.split("-").filter(ch => panels.includes(ch)));
   state.summaryView = false;
   state.plotId = null;
-  leaveCoincidence("calendar");
+  archiveAbort?.abort();
+  state.mode = "calendar";
   renderSelection();
 
   if (coinc.calendar) archive.calendar = coinc.calendar;
@@ -2036,7 +2036,10 @@ async function openCoincidenceChunkPlot(entry, combo) {
     archive.count = 1;
     archive.message = null;
   }
-  await chooseArchiveChunk(entry.id, "current");
+  const loading = chooseArchiveChunk(entry.id, "current");
+  location.hash = "analysis";
+  applyRoute();
+  await loading;
 }
 
 function exportCoincidenceCsv() {
