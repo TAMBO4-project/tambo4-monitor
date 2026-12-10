@@ -38,7 +38,7 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
         ui_dir = Path(tmp.name).resolve()
 
         # Copy Monitor frontend assets into isolated test server root
-        for fname in ('index.html', 'app.js', 'styles.css', 'archive_loader.mjs', 'coincidence_summary.mjs'):
+        for fname in ('index.html', 'app.js', 'styles.css', 'design-tokens.css', 'archive_loader.mjs', 'coincidence_summary.mjs'):
             shutil.copy2(ui_src / fname, ui_dir / fname)
         if (ui_src / 'assets').is_dir():
             shutil.copytree(ui_src / 'assets', ui_dir / 'assets')

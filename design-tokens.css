@@ -1,0 +1,45 @@
+/* TAMBO-4 semantic tokens. Visual contract: DESIGN.md. */
+@font-face { font-family: Geist; src: url('assets/fonts/Geist.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('assets/fonts/GeistMono.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --paper: #fafafa; --surface: #ffffff; --elevated: #ffffff; --subtle: #f4f4f5; --hover: #f0f0f2;
+  --ink: #18181b; --muted: #71717a; --line: #e4e4e7; --control-border: #8c8c96;
+  --accent: #2563eb; --accent-ink: #1d4ed8; --selected: #eff6ff; --selected-line: #2563eb; --focus: #2563eb;
+  --green: #15803d; --amber: #b45309; --red: #dc2626; --orange: #b45309; --neutral: #71717a;
+  --warning-bg: #fffbeb; --warning-border: #d97706; --error-bg: #fef2f2;
+  --disabled-bg: #f4f4f5; --disabled-ink: #71717a; --table-head: #f4f4f5;
+  --chart-grid: #e4e4e7; --chart-axis: #52525b; --chart-unavailable: #71717a; --chart-partial: #b45309;
+  --series-1: #2563eb; --series-2: #9333ea; --series-3: #0e7490; --series-4: #a21caf; --series-5: #475569; --series-6: #6d28d9;
+  --series-7: #0369a1; --series-8: #9d174d; --series-9: #4338ca; --series-10: #57534e; --series-11: #155e75;
+  --map-bg: #18181b; --map-ink: #fafafa; --map-control: #27272a;
+  --shadow: 0 4px 16px #18181b10;
+  --font: Geist, 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'Malgun Gothic', monospace;
+  --text-xs: 12px; --text-sm: 13px; --text-body: 14px; --text-section: 17px; --text-title: 28px; --text-kpi: 32px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --control-height: 40px; --content-max: 1680px;
+  --motion-page: 200ms; --motion-navigation: 190ms; --motion-hover: 130ms; --motion-press: 90ms;
+  --motion-detector: 120ms; --motion-expand: 200ms; --motion-theme: 180ms; --motion-tooltip: 100ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  /* Existing rendering bridges consume these aliases. Green remains status-only. */
+  --pale: var(--selected); --controls: var(--surface); --faint: var(--muted); --summary-accent: var(--accent);
+  --badge-bg: var(--warning-bg); --badge-line: var(--warning-border); --badge-ink: var(--amber);
+  --chart-band: var(--accent); --chart-band-ink: var(--accent-ink); --empty-glow: var(--subtle); --empty-line: var(--line); --empty-ink: var(--muted);
+}
+body.dark-mode {
+  color-scheme: dark;
+  --paper: #0a0a0a; --surface: #141414; --elevated: #1c1c1c; --subtle: #1c1c1c; --hover: #232323;
+  --ink: #fafafa; --muted: #a1a1aa; --line: #2a2a2a; --control-border: #73737d;
+  --accent: #60a5fa; --accent-ink: #93c5fd; --selected: #14243d; --selected-line: #60a5fa; --focus: #60a5fa;
+  --green: #4ade80; --amber: #fbbf24; --red: #f87171; --orange: #fbbf24; --neutral: #a1a1aa;
+  --warning-bg: #292313; --warning-border: #a18329; --error-bg: #301919;
+  --disabled-bg: #1c1c1c; --disabled-ink: #a1a1aa; --table-head: #1c1c1c;
+  --chart-grid: #2a2a2a; --chart-axis: #a1a1aa; --chart-unavailable: #a1a1aa; --chart-partial: #fbbf24;
+  --series-1: #60a5fa; --series-2: #c084fc; --series-3: #22d3ee; --series-4: #e879f9; --series-5: #cbd5e1; --series-6: #a78bfa;
+  --series-7: #38bdf8; --series-8: #f9a8d4; --series-9: #a5b4fc; --series-10: #d6d3d1; --series-11: #67e8f9;
+  --shadow: 0 4px 16px #00000040;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-page: 0ms; --motion-navigation: 0ms; --motion-hover: 0ms; --motion-press: 0ms; --motion-detector: 0ms; --motion-expand: 0ms; --motion-theme: 0ms; --motion-tooltip: 0ms; }
+}

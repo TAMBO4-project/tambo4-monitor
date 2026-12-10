@@ -36,7 +36,7 @@ class DailyPeriodSummaryTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         source = Path(__file__).resolve().parents[1]
-        for name in ('index.html', 'styles.css', 'app.js', 'coincidence_summary.mjs', 'archive_loader.mjs'):
+        for name in ('index.html', 'styles.css', 'design-tokens.css', 'app.js', 'coincidence_summary.mjs', 'archive_loader.mjs'):
             shutil.copy2(source/name, self.root/name)
         shutil.copytree(source/'assets', self.root/'assets')
         a = entry('261210_000000', '2026-12-10T05:00:00Z', 2)

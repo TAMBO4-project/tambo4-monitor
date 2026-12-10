@@ -15,8 +15,9 @@
   </script>
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=13">
-  <script src="app.js?v=14" defer></script>
+  <link rel="stylesheet" href="design-tokens.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="app.js?v=15" defer></script>
 </head>
 <body>
   <script>
@@ -25,13 +26,13 @@
   </script>
   <main class="dashboard">
     <header class="masthead">
-      <span data-i18n="eyebrow"></span>
+      <a class="app-brand" href="#overview"><img id="logo" src="assets/logo-placeholder.svg" alt="TAMBO-4"><span data-i18n="eyebrow"></span></a>
       <div class="header-actions">
         <span id="connection" class="connection" role="status"></span>
         <select id="language-select" class="language-select" data-i18n-aria-label="language">
-          <option value="EN" lang="en">🇺🇸 English</option>
-          <option value="ES" lang="es">🇵🇪 Español</option>
-          <option value="KO" lang="ko">🇰🇷 한국어</option>
+          <option value="EN" lang="en">English</option>
+          <option value="ES" lang="es">Español</option>
+          <option value="KO" lang="ko">한국어</option>
         </select>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true">&#127769;</span></button>
       </div>
@@ -42,7 +43,7 @@
       <a id="coincidence-tab" href="#coincidence-summary" data-page="coincidence-summary" data-i18n="coincidenceSummary"></a>
     </nav>
     <section id="overview-view" data-primary-view="overview" aria-labelledby="overview-heading">
-      <div class="overview-brand"><img id="logo" src="assets/logo-placeholder.svg" alt="" data-i18n-alt="logoAlt"><h2 id="overview-heading" data-i18n="experimentOverview"></h2></div>
+      <div class="overview-brand"><h2 id="overview-heading" data-i18n="experimentOverview"></h2></div>
       <div class="overview-status-row">
         <section class="overview-section card" aria-labelledby="acquisition-heading">
           <h3 id="acquisition-heading" data-i18n="acquisitionStatus"></h3>
@@ -73,8 +74,7 @@
         <div id="overview-exclusive" class="overview-exclusive" role="group" data-i18n-aria-label="coincExclusive"></div>
         <h4 data-i18n="coincInclusive"></h4>
         <dl id="overview-inclusive" class="overview-inclusive"></dl>
-        <p class="muted" data-i18n="overviewInclusiveNote"></p>
-        <p class="muted" data-i18n="coincBoundaryNote"></p>
+        <details class="scientific-details"><summary data-i18n="aggregationPolicy"></summary><p class="muted" data-i18n="overviewInclusiveNote"></p><p class="muted" data-i18n="coincBoundaryNote"></p></details>
         <p id="overview-archive-freshness" class="muted"></p>
       </section>
       <details id="overview-temperature" class="overview-section card">
@@ -231,9 +231,9 @@
               <p id="coinc-chart-empty" class="coinc-chart-empty" hidden></p>
             </div>
             <div id="coinc-chart-paging" class="coinc-chart-controls" hidden><button id="coinc-chart-prev" type="button" class="coinc-btn" data-i18n="previousChartWindow"></button><span id="coinc-chart-window"></span><button id="coinc-chart-next" type="button" class="coinc-btn" data-i18n="nextChartWindow"></button></div>
-            <p class="coinc-note muted" data-i18n="chartAvailabilityKey"></p>
+            <div id="coinc-availability-legend" class="availability-legend"></div><details class="scientific-details"><summary data-i18n="availabilityGuide"></summary><p class="coinc-note muted" data-i18n="chartAvailabilityKey"></p><p class="coinc-note muted" data-i18n="chartScopeNote"></p></details>
             <p id="coinc-point-detail" class="coinc-point-detail" role="status"></p>
-            <p class="coinc-note muted" data-i18n="chartScopeNote"></p>
+
           </div>
 
           <div class="coinc-section">
@@ -247,12 +247,18 @@
                 <label class="coinc-check"><input id="coinc-show-unavailable" type="checkbox"><span data-i18n="showUnavailableRecords"></span></label>
                 <label class="coinc-inline-input"><span data-i18n="coincMinCount"></span><input id="coinc-min-count" type="number" min="0" step="1" value="1"></label>
                 <label class="coinc-inline-select"><span data-i18n="coincSortBy"></span><select id="coinc-sort"><option value="count_desc" data-i18n="coincSortCount"></option><option value="time_desc" data-i18n="coincSortNewest"></option><option value="time_asc" data-i18n="coincSortOldest"></option></select></label>
-                <button id="coinc-export-csv" type="button" class="coinc-btn" data-i18n="legacyInclusiveCsv"></button>
-                <button id="coinc-export-records" type="button" class="coinc-btn coinc-btn-primary" data-i18n="exportChunkRecords"></button>
-                <button id="coinc-export-chart" type="button" class="coinc-btn coinc-btn-primary" data-i18n="exportChartData"></button>
+                <details id="coinc-export-menu" class="export-menu">
+                  <summary data-i18n="exportData"></summary>
+                  <div class="export-menu-content">
+                    <button id="coinc-export-csv" type="button" class="coinc-btn" data-i18n="legacyInclusiveCsv"></button>
+                    <button id="coinc-export-records" type="button" class="coinc-btn" data-i18n="exportChunkRecords"></button>
+                    <button id="coinc-export-chart" type="button" class="coinc-btn" data-i18n="exportChartData"></button>
+                    <p data-i18n="exportAvailability"></p>
+                  </div>
+                </details>
               </div>
             </div>
-            <div class="coinc-table-wrap">
+            <div class="coinc-table-wrap" tabindex="0" role="region" data-i18n-aria-label="coincTableTitleLabel">
               <table class="coinc-table" id="coinc-table">
                 <thead>
                   <tr>

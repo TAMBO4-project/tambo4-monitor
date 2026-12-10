@@ -1,6 +1,11 @@
 /* All dashboard UI copy lives here, including dynamic labels and accessibility text. */
 const i18n = {
 EN: {
+  exportData: "Export", exportAvailability: "Original eight-column CSV supports inclusive series only. Records follow table filters; chart data includes every selected bucket.",
+  aggregationPolicy: "Aggregation policy", availabilityGuide: "Availability and chart scope", coincTableTitleLabel: "Matching chunk records",
+  metricTotal: "Total", metricMaximum: "Maximum", metricMean: "Mean / valid bucket", metricCoverage: "Chunk coverage", validBucketCount: "{n} valid buckets · {unit}",
+  metricCoverageDetail: "{available} usable · {unavailable} unavailable",
+  legendZero: "Confirmed zero", legendMissing: "No records", legendUnavailable: "Unavailable", legendTiming: "Invalid timing", legendCalibration: "Calibration unverified", legendPartial: "Partial",
   statisticalSeries: "Statistical series", statisticalMetric: "Metric", coincidenceCounts: "Coincidence counts", timeResolution: "Time resolution",
   exclusiveTwo: "Exclusive 2-fold", exclusiveThree: "Exclusive 3-fold", exclusiveFour: "Exclusive 4-fold",
   rateUnavailable: "Rate unavailable", rateUnavailableReason: "Authoritative combination-specific valid-exposure intervals are not indexed. Rate is unavailable; nominal acquisition duration is not valid exposure.",
@@ -228,6 +233,11 @@ EN: {
   }
 },
 KO: {
+  exportData: "내보내기", exportAvailability: "기존 8열 CSV는 포함 계열만 지원합니다. 기록은 표 필터를 따르며 차트 데이터에는 선택한 모든 버킷이 포함됩니다.",
+  aggregationPolicy: "집계 기준", availabilityGuide: "가용 상태 및 차트 범위", coincTableTitleLabel: "집계 대상 청크 기록",
+  metricTotal: "합계", metricMaximum: "최댓값", metricMean: "유효 버킷당 평균", metricCoverage: "청크 가용 범위", validBucketCount: "유효 버킷 {n}개 · {unit}",
+  metricCoverageDetail: "사용 가능 {available} · 확인 불가 {unavailable}",
+  legendZero: "확인된 0건", legendMissing: "기록 없음", legendUnavailable: "확인 불가", legendTiming: "타이밍 무효", legendCalibration: "보정 미검증", legendPartial: "부분 집계",
   statisticalSeries: "통계 계열", statisticalMetric: "지표", coincidenceCounts: "동시사건 수", timeResolution: "시간 단위",
   exclusiveTwo: "배타적 2중", exclusiveThree: "배타적 3중", exclusiveFour: "배타적 4중",
   rateUnavailable: "Rate 계산 불가", rateUnavailableReason: "조합별 유효 노출 구간이 인덱스에 없어 Rate를 계산할 수 없습니다. 설정된 취득시간은 유효 노출시간이 아닙니다.",
@@ -454,6 +464,11 @@ KO: {
   }
 },
 ES: {
+  exportData: "Exportar", exportAvailability: "El CSV original de ocho columnas solo admite series inclusivas. Los registros siguen los filtros de tabla; el gráfico incluye todos los intervalos seleccionados.",
+  aggregationPolicy: "Criterio de agregación", availabilityGuide: "Disponibilidad y alcance del gráfico", coincTableTitleLabel: "Registros de bloques coincidentes",
+  metricTotal: "Total", metricMaximum: "Máximo", metricMean: "Media / intervalo válido", metricCoverage: "Cobertura de bloques", validBucketCount: "{n} intervalos válidos · {unit}",
+  metricCoverageDetail: "{available} utilizables · {unavailable} no disponibles",
+  legendZero: "Cero confirmado", legendMissing: "Sin registros", legendUnavailable: "No disponible", legendTiming: "Tiempo no válido", legendCalibration: "Calibración sin verificar", legendPartial: "Parcial",
   statisticalSeries: "Serie estadística", statisticalMetric: "Métrica", coincidenceCounts: "Conteos de coincidencias", timeResolution: "Resolución temporal",
   exclusiveTwo: "Exclusiva de multiplicidad 2", exclusiveThree: "Exclusiva de multiplicidad 3", exclusiveFour: "Exclusiva de multiplicidad 4",
   rateUnavailable: "Tasa no disponible", rateUnavailableReason: "El índice no incluye intervalos válidos de exposición por combinación. La duración nominal de adquisición no es exposición válida; no se calcula una tasa.",
@@ -698,15 +713,15 @@ const CONFIG = {
   chunkSizeSeconds: 600,
   timezone: "America/Lima",
   dataRoot: "data/",
-  panelColors: { A: "#398a6b", B: "#558cbb", C: "#bd9147", D: "#9475ad" },
+  panelColors: { A: "var(--series-1)", B: "var(--series-2)", C: "var(--series-3)", D: "var(--series-4)" },
   // Style settings for the "Detector array" label on the setup map.
-  arrayViewColor: "#ffffff",
-  arrayViewBackground: "rgba(0, 0, 0, 0.65)",
-  arrayViewFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  arrayViewColor: "var(--map-ink)",
+  arrayViewBackground: "var(--map-bg)",
+  arrayViewFont: "var(--font)",
   // Style settings for the "TAMBO-4 detector positions" caption on the setup map.
-  satelliteCaptionColor: "#ffffff",
-  satelliteCaptionBackground: "rgba(0, 0, 0, 0.65)",
-  satelliteCaptionFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  satelliteCaptionColor: "var(--map-ink)",
+  satelliteCaptionBackground: "var(--map-bg)",
+  satelliteCaptionFont: "var(--font)"
 };
 let language = Object.hasOwn(i18n, document.documentElement.dataset.language) ? document.documentElement.dataset.language : "EN";
 let I18N = i18n[language];
@@ -795,7 +810,9 @@ function applyTheme(dark) {
 function renderThemeToggle() {
   const dark = document.body.classList.contains("dark-mode");
   const toggle = $("theme-toggle"), label = I18N[dark ? "useLightMode" : "useDarkMode"];
-  toggle.firstElementChild.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  toggle.firstElementChild.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>';
   toggle.setAttribute("aria-pressed", String(dark));
   toggle.setAttribute("aria-label", label);
   toggle.title = label;
@@ -1150,7 +1167,9 @@ function measurementMs(dataset) {
 }
 function measurementLabel(dataset) {
   const ms = measurementMs(dataset);
-  return Number.isFinite(ms) ? new Intl.DateTimeFormat(locales[language], {timeZone:"America/Lima", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"}).format(new Date(ms)) : I18N.noDataset;
+  if (!Number.isFinite(ms)) return I18N.noDataset;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {timeZone:"America/Lima", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"}).formatToParts(new Date(ms)).map(p=>[p.type,p.value]));
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
 }
 function renderHistory() {
   const select = $("history-select");
@@ -1398,6 +1417,7 @@ function renderTemperature() {
   const mock = data?.source_state === "mock";
   const seriesName = mock ? I18N.mockSensor : I18N.pt100;
   $("temperature-badge").textContent = mock ? I18N.mock : data?.source_state === "error" ? I18N.temperatureError : I18N.sensorData;
+  $("temperature-badge").dataset.state = mock || data?.source_state === "error" ? "warning" : "neutral";
   const intervalHasReadings = interval && samples.some(row => row.time >= interval.start && row.time <= interval.end);
   $("temperature-caption").textContent = interval && !intervalHasReadings ? I18N.selectedPeriodEmpty : mock ? I18N.mockCaption : I18N.temperaturePeriod;
   $("chart-empty").textContent = samples.length ? "" : I18N.temperatureEmpty;
@@ -1668,14 +1688,16 @@ function renderOverviewDaily() {
   for (const n of [2,3,4]) {
     const stat = agg.exclusiveStats[n], card = element("div", "overview-exclusive-card");
     card.dataset.multiplicity = String(n);
-    card.append(element("span", "", t("coincExclusiveFold", {n})), element("strong", "", stat.total === null ? I18N.coincStateUnavailable : String(stat.total)),
+    card.append(element("span", "", t("coincExclusiveFold", {n})), element("strong", "", stat.total === null ? "\u2014" : String(stat.total)),
       element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    if(stat.total===null) { const value=card.querySelector("strong");value.classList.add("unavailable-value");value.setAttribute("aria-label",I18N.coincStateUnavailable); }
     decorate(card, stat); exclusive.append(card);
   }
   for (const combo of coinc.mod.ALL_COMBOS) {
     const stat = agg.comboStats[combo], pair = element("div"); pair.dataset.combo = combo;
-    pair.append(element("dt", "", combo), element("dd", "", stat.total === null ? I18N.coincStateUnavailable : String(stat.total)),
+    pair.append(element("dt", "", combo), element("dd", "", stat.total === null ? "\u2014" : String(stat.total)),
       element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    if(stat.total===null) { const value=pair.querySelector("dd");value.classList.add("unavailable-value");value.setAttribute("aria-label",I18N.coincStateUnavailable); }
     decorate(pair, stat); inclusive.append(pair);
   }
 }
@@ -1979,6 +2001,11 @@ function initCoincidenceControls() {
   $("coinc-export-csv").addEventListener("click", exportCoincidenceCsv);
   $("coinc-export-records").addEventListener("click", () => exportScientificCsv("records"));
   $("coinc-export-chart").addEventListener("click", () => exportScientificCsv("chart"));
+  const exportMenu = $("coinc-export-menu");
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && exportMenu.open) { exportMenu.open = false; exportMenu.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", event => { if (exportMenu.open && !exportMenu.contains(event.target)) exportMenu.open = false; });
   $("coinc-series-type").addEventListener("change", event => {
     coinc.seriesType = event.target.value === "exclusive" ? "exclusive" : "inclusive";
     coinc.bucketFilter = null; coinc.chartPage = 0; renderCoincidenceView();
@@ -2509,17 +2536,34 @@ function renderCoincidenceChart(agg) {
   timestampWarning.hidden=!agg.timestampConflicts&&!agg.invalidTimestampRecords;
   timestampWarning.textContent=t("timestampWarning",{conflicts:agg.timestampConflicts,invalid:agg.invalidTimestampRecords});
   const stats=$("coinc-chart-stats"),legend=$("coinc-chart-legend");stats.replaceChildren();legend.replaceChildren();
-  const colors=["#345f92","#84579d","#338398","#886548","#596a98","#986f94","#4c7883","#687043","#735388","#49687a","#8a7665"];
+  const colors=Array.from({length:11},(_,i)=>`var(--series-${i+1})`);
   const number = value=>value===null?I18N.coincStateUnavailable:new Intl.NumberFormat(locales[language],{maximumFractionDigits:2}).format(value);
   list.forEach((series,i)=>{
-    const line=element("p","",t("chartStatistics",{series:statisticalSeriesLabel(series.combo),total:number(series.total),max:series.validBuckets?number(series.maxVal):I18N.coincStateUnavailable,mean:number(series.mean),unit,buckets:series.validBuckets,avail:series.availableChunks,unavail:series.unavailableChunks}));
-    if (series.partial || coinc.failedDates.length) line.append(element("strong","",` | ${I18N.coincPartialTotal}`));
-    if (agg.filteredMixedConfig) line.append(element("strong","",` | ${I18N.coincMixedTotal}`));
-    else if (agg.filteredUnknownConfig || agg.filteredItems.some(item=>item.prov.isIncomplete)) line.append(element("strong","",` | ${I18N.coincUnknownTotal}`));
-    stats.append(line);
+    const card=element("div","series-statistics");
+    card.append(element("h4","",statisticalSeriesLabel(series.combo)));
+    const metrics=element("dl","series-metrics");
+    const addMetric=(label,value,detail="")=>{
+      const group=element("div");group.append(element("dt","",label),element("dd","",value));
+      if(detail) group.append(element("small","",detail));metrics.append(group);
+    };
+    addMetric(I18N.metricTotal,number(series.total));
+    addMetric(I18N.metricMaximum,series.validBuckets?number(series.maxVal):I18N.coincStateUnavailable);
+    addMetric(I18N.metricMean,number(series.mean),t("validBucketCount",{n:series.validBuckets,unit}));
+    addMetric(I18N.metricCoverage,`${series.availableChunks}/${series.availableChunks+series.unavailableChunks}`,t("metricCoverageDetail",{available:series.availableChunks,unavailable:series.unavailableChunks}));
+    card.append(metrics);
+    const qualifications=[];
+    if (series.partial || coinc.failedDates.length) qualifications.push(I18N.coincPartialTotal);
+    if (agg.filteredMixedConfig) qualifications.push(I18N.coincMixedTotal);
+    else if (agg.filteredUnknownConfig || agg.filteredItems.some(item=>item.prov.isIncomplete)) qualifications.push(I18N.coincUnknownTotal);
+    if(qualifications.length) card.append(element("p","",qualifications.join(" | ")));
+    stats.append(card);
     const label=element("span","coinc-series-label",statisticalSeriesLabel(series.combo));
     label.style.setProperty("--series-color",colors[i%colors.length]);legend.append(label);
   });
+  const availabilityLegend=$("coinc-availability-legend");availabilityLegend.replaceChildren();
+  for(const [symbol,key] of [["0","legendZero"],["\u00d7","legendMissing"],["?","legendUnavailable"],["T","legendTiming"],["C","legendCalibration"],["--","legendPartial"]]) {
+    const item=element("span");item.append(element("b","",symbol),element("span","",I18N[key]));availabilityLegend.append(item);
+  }
   const all=list[0]?.points || [], pageSize=120, pages=Math.max(1,Math.ceil(all.length/pageSize));
   coinc.chartPage=Math.min(Math.max(0,coinc.chartPage),pages-1);
   const start=coinc.chartPage*pageSize, points=all.slice(start,start+pageSize);
@@ -2533,7 +2577,7 @@ function renderCoincidenceChart(agg) {
   svg.hidden=false;
   empty.hidden=list.some(series=>series.validBuckets>0);
   empty.textContent=agg.totalChunks ? I18N.coincStateUnavailable : I18N.coincEmptyNoChunks;
-  const left=48,top=30,bottom=212,rightPad=18,height=274;
+  const left=Math.max(48,String(Math.max(1,...list.map(series=>series.maxVal))).length*8+16),top=30,bottom=212,rightPad=18,height=274;
   const viewWidth=Math.max(300,svg.parentElement.clientWidth || 760);
   const width=Math.max(viewWidth,left+rightPad+points.length*Math.max(14,ids.length*10));
   svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.style.width=`${width}px`;svg.style.height=`${height}px`;
@@ -2542,7 +2586,7 @@ function renderCoincidenceChart(agg) {
   for (const tick of [...new Set([0,Math.ceil(max/2),max])]) {
     const y=bottom-tick/max*plotH;
     svg.append(svgNode("line",{class:"coinc-grid",x1:left,y1:y,x2:right,y2:y,"stroke-dasharray":"3 4"}));
-    svg.append(svgNode("text",{x:left-7,y:y+4,"text-anchor":"end"},new Intl.NumberFormat(locales[language],{notation:"compact",maximumFractionDigits:1}).format(tick)));
+    svg.append(svgNode("text",{x:left-7,y:y+4,"text-anchor":"end","data-count-tick":tick},new Intl.NumberFormat(locales[language],{maximumFractionDigits:0}).format(tick)));
   }
   svg.append(svgNode("text",{x:left,y:16},I18N.coincidenceCounts));
   const slot=plotW/points.length,barW=Math.max(2,Math.min(26,slot*.78/ids.length));
@@ -2561,8 +2605,10 @@ function renderCoincidenceChart(agg) {
       else {
         coinc.bucketFilter=coinc.bucketFilter?.key===point.key?null:{key:point.key,label:`${mod.limaIsoFromMs(point.startMs)} / ${mod.limaIsoFromMs(point.endMs)}`,startMs:point.startMs,endMs:point.endMs};
         renderCoincidenceView();
+        [...svg.querySelectorAll(".coinc-bar")].find(node=>node.dataset.key===point.key&&node.dataset.series===series.combo)?.focus();
       }
     };
+    if(point.kind!=="chunk") rect.setAttribute("aria-pressed",String(coinc.bucketFilter?.key===point.key));
     rect.addEventListener("click",activate);rect.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
     svg.append(rect);
     if (marker) svg.append(svgNode("text",{x:cx,y:bottom-8,"text-anchor":"middle","pointer-events":"none"},marker));
