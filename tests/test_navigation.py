@@ -317,8 +317,8 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 self.assertGreaterEqual(snap1['bars'], 2)
                 self.assertFalse(snap1['overflowDesktop'])
 
-                # 2. Switch to "Today" (calendar day in America/Lima: midnight boundary excludes 23:55 yesterday!)
-                await ev('document.querySelector(\'#coinc-presets button[data-preset="today"]\').click()')
+                # 2. Switch to Daily "Today" (calendar day in America/Lima: midnight boundary excludes 23:55 yesterday!)
+                await ev('document.querySelector(\'[data-summary-mode="daily"]\').click(); document.getElementById("coinc-daily-today").click()')
                 await asyncio.sleep(0.3)
                 snap_today = json.loads(await ev('''
                     JSON.stringify({
@@ -339,7 +339,7 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 self.assertEqual(rows_with_zero[1], [id_mid, '0'])
 
                 # 4. Switch to "Yesterday" -> verify unavailable / not_analyzed / malformed labels & NO 0 substitution!
-                await ev('document.querySelector(\'#coinc-presets button[data-preset="yesterday"]\').click()')
+                await ev('document.getElementById("coinc-daily-yesterday").click()')
                 await asyncio.sleep(0.3)
                 snap_yest = json.loads(await ev('''
                     JSON.stringify({
@@ -353,9 +353,9 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 self.assertIn('not analyzed', snap_yest['abcdCov'].lower())
                 self.assertIn('unavail', snap_yest['bcCov'].lower())
 
-                # 5. Switch to "Last 7 days" -> multi-day range, sorting, minCount, multi-select ANY vs ALL, config filter, CSV!
+                # 5. Switch to Period "Last 7 days" -> multi-day range, sorting, minCount, multi-select ANY vs ALL, config filter, CSV!
                 await ev('document.getElementById("coinc-show-zero").click()')  # hide zeros again
-                await ev('document.querySelector(\'#coinc-presets button[data-preset="last7d"]\').click()')
+                await ev('document.querySelector(\'[data-summary-mode="period"]\').click(); document.querySelector(\'#coinc-presets button[data-preset="last7d"]\').click()')
                 await asyncio.sleep(0.4)
                 snap_7d = json.loads(await ev('''
                     JSON.stringify({
@@ -460,16 +460,16 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 ad_refreshed = await ev('document.querySelector(\'.coinc-combo-card[data-combo="A-D"] .coinc-combo-total\')?.textContent')
                 self.assertEqual(ad_refreshed, '25')  # 20 + 5 newly published chunk!
 
-                # Out-of-order test: slow last7d request aborted/superseded by fast today click
+                # Out-of-order test: slow last7d request aborted/superseded by fast daily today click
                 served['delay_day'][day3_str] = 0.6
                 await ev('coinc.dayCache.clear(); document.querySelector(\'#coinc-presets button[data-preset="last7d"]\').click()')
                 await asyncio.sleep(0.08)
-                await ev('document.querySelector(\'#coinc-presets button[data-preset="today"]\').click()')
+                await ev('document.querySelector(\'[data-summary-mode="daily"]\').click(); document.getElementById("coinc-daily-today").click()')
                 await asyncio.sleep(0.8)
                 served['delay_day'].clear()
-                preset_after_race = await ev('coinc.preset')
+                mode_after_race = await ev('coinc.summaryMode')
                 ad_after_race = await ev('document.querySelector(\'.coinc-combo-card[data-combo="A-D"] .coinc-combo-total\')?.textContent')
-                self.assertEqual(preset_after_race, 'today')
+                self.assertEqual(mode_after_race, 'daily')
                 self.assertEqual(ad_after_race, '7')  # Stale slow last7d did NOT overwrite today!
 
                 # 8. Localization (EN, KO, ES) + Dark/Light themes + Mobile (390x844) layout
@@ -594,6 +594,7 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 await ev('document.getElementById("coincidence-tab").click()')
                 await asyncio.sleep(0.3)
                 await ev(f'''(() => {{
+                    document.querySelector('[data-summary-mode="period"]').click();
                     document.querySelector('#coinc-presets button[data-preset="custom"]').click();
                     document.getElementById("coinc-start-date").value = "{day3_str}";
                     document.getElementById("coinc-end-date").value = "{today_str}";

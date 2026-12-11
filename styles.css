@@ -91,8 +91,13 @@ dd { margin: var(--s1) 0 0; overflow-wrap: anywhere; }
 .overview-inclusive dd.unavailable-value { font-size: var(--text-section); color: var(--muted); }
 .overview-inclusive small { display: block; }
 #overview-daily-status { color: var(--amber); }
+.overview-daily-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s4); font-size: var(--text-sm); }
+.advanced-subheading { margin-top: var(--s3); margin-bottom: var(--s1); }
 .scientific-details { color: var(--muted); font-size: var(--text-sm); }
 .scientific-details p { margin-block: var(--s2); }
+.scientific-details .overview-exclusive { margin-top: var(--s3); color: var(--ink); }
+.scientific-details .overview-metadata { margin-top: var(--s3); color: var(--ink); }
+.desktop-notice { color: var(--muted); }
 #overview-temperature > summary { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; font-weight: 500; }
 #overview-temperature > summary::before { content: '+'; }
 #overview-temperature[open] > summary::before { content: '-'; }
@@ -141,6 +146,7 @@ footer { margin-top: var(--s6); padding-top: var(--s4); }
 #viewer-title { font-size: 20px; }
 .analysis-provenance, .analysis-result-status { margin: 0 var(--s6) var(--s3); font-size: var(--text-sm); }
 .analysis-provenance { color: var(--muted); }
+.analysis-result-status[data-has-count=true] { font-weight: 600; color: var(--ink); }
 .dataset-metadata { margin: 0 var(--s6) var(--s4); font-size: var(--text-sm); }
 #analysis-metadata { display: grid; grid-template-columns: minmax(140px,1fr) minmax(0,3fr); gap: var(--s2) var(--s4); padding-block: var(--s3); }
 .plot-stage { min-height: 560px; background: var(--surface); border-top: 1px solid var(--line); }
@@ -152,25 +158,30 @@ footer { margin-top: var(--s6); padding-top: var(--s4); }
 .viewer-footer { padding: var(--s3) var(--s6); border-top: 1px solid var(--line); }
 /* Aggregate workspace. Section boundaries replace nested cards. */
 .coincidence-panel { padding: var(--s6); }
+.coinc-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+.coinc-top-actions { display: flex; align-items: center; gap: var(--s3); }
+.coinc-tz-tag { font-family: var(--mono); font-size: var(--text-xs); color: var(--muted); }
 .coinc-modes, .coinc-presets { display: flex; flex-wrap: wrap; gap: var(--s1); }
-.coinc-modes { width: fit-content; padding: var(--s1); border-radius: var(--r-md); background: var(--subtle); margin-bottom: var(--s4); }
+.coinc-modes { width: fit-content; padding: var(--s1); border-radius: var(--r-md); background: var(--subtle); }
 .coinc-modes button { border-color: transparent; background: transparent; }
 .coinc-modes button[aria-pressed=true] { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); color: var(--accent-ink); }
-.coinc-daily-controls, .coinc-custom-dates, .coinc-toolbar-actions, .coinc-chart-controls, .coinc-table-controls, .coinc-multi-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.coinc-daily-controls, .coinc-custom-dates, .coinc-toolbar-actions, .coinc-chart-controls, .coinc-table-controls, .coinc-multi-controls, .coinc-advanced-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
 .coinc-daily-controls label, .coinc-custom-dates label { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); }
-.coinc-selected-heading { font-size: 22px; margin-top: var(--s5); }
+.coinc-period-controls { display: flex; flex-direction: column; gap: var(--s3); }
+.coinc-selected-heading { font-size: 22px; margin-top: var(--s4); }
 #coinc-date-availability { margin-block: var(--s2); }
-.coinc-toolbar { margin-block: var(--s4); display: flex; flex-wrap: wrap; gap: var(--s4); }
-.coinc-toolbar-actions { flex: 1 1 420px; }
+.coinc-config-bar { margin-block: var(--s3); }
 .coinc-config-wrap { display: flex; align-items: center; gap: var(--s3); min-width: 0; flex: 1; }
-#coinc-config-filter { width: 100%; min-width: 0; }
-.coinc-custom-dates { margin-top: var(--s3); }
+#coinc-config-filter { width: 100%; max-width: 560px; min-width: 0; }
 .coinc-banner, .coinc-warning, .coinc-data-state { padding: var(--s3) var(--s4); border-left: 3px solid var(--warning-border); background: var(--warning-bg); margin-block: var(--s3); font-size: var(--text-sm); overflow-wrap: anywhere; }
 .coinc-banner.error { border-color: var(--red); background: var(--error-bg); }
-.coinc-overview { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); padding: var(--s4) 0; border-block: 1px solid var(--line); font-size: var(--text-sm); }
-.coinc-coverage-config { flex-basis: 100%; color: var(--muted); overflow-wrap: anywhere; }
+.coinc-overview { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); padding: var(--s3) 0; border-block: 1px solid var(--line); margin-top: var(--s3); font-size: var(--text-sm); }
+.coinc-cov-sep { color: var(--muted); }
+.coinc-coverage-config { color: var(--muted); overflow-wrap: anywhere; }
 .coinc-coverage-published { font-weight: 600; }
-#coinc-boundary-note { margin-top: var(--s3); }
+.coinc-disclosure > summary { font-size: var(--text-section); font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.coinc-disclosure-body { padding-top: var(--s4); display: flex; flex-direction: column; gap: var(--s4); }
+.coinc-advanced-controls { margin-top: var(--s2); }
 .coinc-section { border-top: 1px solid var(--line); margin-top: var(--s6); padding-top: var(--s6); min-width: 0; }
 .coinc-section-header { margin-bottom: var(--s4); }
 .coinc-section-header .coinc-note, .coinc-section > .coinc-note { margin-top: var(--s2); }

@@ -16,9 +16,9 @@
   <title></title>
   <link rel="icon" href="assets/logo-placeholder.svg" type="image/svg+xml">
   <link rel="stylesheet" href="design-tokens.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script src="motion.js?v=1" defer></script>
-  <script src="app.js?v=16" defer></script>
+  <script src="app.js?v=17" defer></script>
 </head>
 <body>
   <script>
@@ -51,32 +51,54 @@
           <strong id="acquisition-state" class="acquisition-state" role="status"></strong>
           <p id="telemetry-freshness"></p>
           <p id="telemetry-observed" class="muted"></p>
-          <p id="acquisition-confirmed" class="muted"></p>
-          <p class="muted status-note" id="status-note" role="status"></p>
+          <details id="acquisition-details" class="scientific-details">
+            <summary data-i18n="detailsLabel"></summary>
+            <p id="acquisition-confirmed" class="muted"></p>
+            <p class="muted status-note" id="status-note" role="status"></p>
+          </details>
         </section>
         <section class="overview-section card" aria-labelledby="status-heading">
           <h3 id="status-heading" data-i18n="overviewDetectors"></h3>
           <div id="panel-status" class="status-grid"></div>
-          <p class="muted" data-i18n="detectorTelemetryScope"></p>
+          <details class="scientific-details">
+            <summary data-i18n="detailsLabel"></summary>
+            <p class="muted" data-i18n="detectorTelemetryScope"></p>
+          </details>
         </section>
       </div>
       <section class="overview-section card" aria-labelledby="latest-overview-heading">
         <div class="overview-section-heading"><h3 id="latest-overview-heading" data-i18n="latestAnalyzed"></h3><a class="outline-button latest-analysis-link" href="#analysis" data-i18n="openLatestAnalysis"></a></div>
         <p id="overview-latest-identity"></p>
         <p id="overview-latest-quality" class="muted"></p>
-        <dl id="overview-latest-metadata" class="overview-metadata"></dl>
+        <details id="overview-latest-details" class="scientific-details">
+          <summary data-i18n="scientificMetadata"></summary>
+          <p id="overview-latest-qualification" class="muted"></p>
+          <dl id="overview-latest-metadata" class="overview-metadata"></dl>
+        </details>
       </section>
       <section class="overview-section card" aria-labelledby="overview-daily-heading">
         <div class="overview-section-heading"><h3 id="overview-daily-heading" data-i18n="todayCoincidences"></h3><button id="overview-view-today" type="button" class="outline-button" data-i18n="viewTodaySummary"></button></div>
-        <p id="overview-daily-period" class="muted"></p>
+        <div class="overview-daily-meta">
+          <span id="overview-daily-period" class="muted"></span>
+          <span id="overview-daily-coverage"></span>
+          <span id="overview-daily-config" class="muted"></span>
+        </div>
         <p id="overview-daily-status" role="status"></p>
-        <p id="overview-daily-coverage"></p>
-        <p id="overview-daily-config" class="muted"></p>
-        <div id="overview-exclusive" class="overview-exclusive" role="group" data-i18n-aria-label="coincExclusive"></div>
-        <h4 data-i18n="coincInclusive"></h4>
+        <h4 data-i18n="coincidenceCounts"></h4>
         <dl id="overview-inclusive" class="overview-inclusive"></dl>
-        <details class="scientific-details"><summary data-i18n="aggregationPolicy"></summary><p class="muted" data-i18n="overviewInclusiveNote"></p><p class="muted" data-i18n="coincBoundaryNote"></p></details>
-        <p id="overview-archive-freshness" class="muted"></p>
+        <details id="overview-advanced" class="scientific-details">
+          <summary data-i18n="advancedStatistics"></summary>
+          <h4 class="advanced-subheading" data-i18n="exclusiveEvents"></h4>
+          <p class="muted" data-i18n="coincExclusiveShortNote"></p>
+          <div id="overview-exclusive" class="overview-exclusive" role="group" data-i18n-aria-label="exclusiveEvents"></div>
+        </details>
+        <details class="scientific-details">
+          <summary data-i18n="scientificDetails"></summary>
+          <p id="overview-daily-detail" class="muted"></p>
+          <p class="muted" data-i18n="overviewInclusiveNote"></p>
+          <p class="muted" data-i18n="coincBoundaryNote"></p>
+          <p id="overview-archive-freshness" class="muted"></p>
+        </details>
       </section>
       <details id="overview-temperature" class="overview-section card">
         <summary><span data-i18n="temperature"></span><span id="temperature-badge" class="badge"></span><span id="temperature-value">&#8212;</span><span data-i18n="celsius"></span></summary>
@@ -138,7 +160,7 @@
         <div class="viewer-heading"><div><h3 id="dataset-label"></h3><h2 id="viewer-title"></h2></div><div class="analysis-actions"><button id="view-daily-summary" type="button" class="outline-button" data-i18n="viewDailySummary" disabled></button><a id="open-plot" class="outline-button" target="_blank" rel="noopener" hidden><span data-i18n="openPlot"></span><span aria-hidden="true">&#8599;</span></a></div></div>
         <p id="analysis-provenance" class="analysis-provenance"></p>
         <p id="analysis-result-status" class="analysis-result-status" role="status"></p>
-        <details id="dataset-metadata" class="dataset-metadata"><summary data-i18n="scientificMetadata"></summary><dl id="analysis-metadata"></dl></details>
+        <details id="dataset-metadata" class="dataset-metadata"><summary data-i18n="scientificMetadata"></summary><p id="analysis-qualification" class="muted"></p><dl id="analysis-metadata"></dl></details>
         <div class="plot-stage" id="plot-stage"><div id="plot-empty" class="plot-empty" role="status"><div class="empty-icon" aria-hidden="true">&#8961;</div><h3 id="empty-title"></h3><p id="empty-description"></p></div><iframe id="plot-frame" title="" sandbox="allow-scripts allow-downloads" hidden></iframe></div>
         <div class="viewer-footer"><span id="plot-caption"></span><span data-i18n="plotSizeNote"></span></div>
       </section>
@@ -146,9 +168,15 @@
     <section id="coincidence-summary-view" data-primary-view="coincidence-summary" aria-labelledby="coincidence-heading" hidden>
       <h2 id="coincidence-heading" class="page-heading" data-i18n="coincidenceSummary"></h2>
         <section id="coincidence-panel" class="coincidence-panel card">
-          <div id="coinc-modes" class="coinc-modes" role="group" data-i18n-aria-label="coincSummaryMode">
-            <button type="button" class="coinc-btn" data-summary-mode="daily" aria-pressed="true" data-i18n="coincDaily"></button>
-            <button type="button" class="coinc-btn" data-summary-mode="period" aria-pressed="false" data-i18n="coincPeriod"></button>
+          <div class="coinc-top-bar">
+            <div id="coinc-modes" class="coinc-modes" role="group" data-i18n-aria-label="coincSummaryMode">
+              <button type="button" class="coinc-btn" data-summary-mode="daily" aria-pressed="true" data-i18n="coincDaily"></button>
+              <button type="button" class="coinc-btn" data-summary-mode="period" aria-pressed="false" data-i18n="coincPeriod"></button>
+            </div>
+            <div class="coinc-top-actions">
+              <span class="coinc-tz-tag">America/Lima</span>
+              <button id="coinc-refresh" type="button" class="coinc-btn" data-i18n="coincRefresh"></button>
+            </div>
           </div>
           <div id="coinc-daily-controls" class="coinc-daily-controls">
             <button type="button" id="coinc-prev-day" class="coinc-btn" data-i18n="coincPrevDay"></button>
@@ -157,29 +185,24 @@
             <button type="button" id="coinc-next-day" class="coinc-btn" data-i18n="coincNextDay"></button>
             <button type="button" id="coinc-daily-today" class="coinc-btn" data-i18n="coincToday"></button>
             <button type="button" id="coinc-daily-yesterday" class="coinc-btn" data-i18n="coincYesterday"></button>
-            <span class="coinc-note muted">America/Lima (UTC−05:00)</span>
           </div>
-          <h3 id="coinc-selected-heading" class="coinc-selected-heading" aria-live="polite"></h3>
-          <p id="coinc-date-availability" class="coinc-note muted"></p>
-          <div class="coinc-toolbar">
-            <div id="coinc-period-controls" hidden>
+          <div id="coinc-period-controls" class="coinc-period-controls" hidden>
             <div class="coinc-presets" id="coinc-presets" role="group" data-i18n-aria-label="coincPeriodLabel">
-              <button type="button" class="coinc-preset" data-preset="today" data-i18n="coincToday"></button>
-              <button type="button" class="coinc-preset" data-preset="yesterday" data-i18n="coincYesterday"></button>
               <button type="button" class="coinc-preset" data-preset="last24h" aria-pressed="true" data-i18n="coincLast24h"></button>
               <button type="button" class="coinc-preset" data-preset="last7d" data-i18n="coincLast7d"></button>
               <button type="button" class="coinc-preset" data-preset="custom" data-i18n="coincCustom"></button>
             </div>
-            <div class="coinc-custom-dates" id="coinc-custom-dates" hidden>
+            <div class="coinc-custom-dates" id="coinc-custom-dates">
               <label><span data-i18n="coincStartDate"></span><input id="coinc-start-date" type="date"></label>
               <label><span data-i18n="coincEndDate"></span><input id="coinc-end-date" type="date"></label>
               <button id="coinc-apply-custom" type="button" class="coinc-btn" data-i18n="coincApply"></button>
             </div>
-            </div>
-            <div class="coinc-toolbar-actions">
-              <label class="coinc-config-wrap"><span data-i18n="coincConfigFilter"></span><select id="coinc-config-filter"></select></label>
-              <button id="coinc-refresh" type="button" class="coinc-btn" data-i18n="coincRefresh"></button>
-            </div>
+          </div>
+          <h3 id="coinc-selected-heading" class="coinc-selected-heading" aria-live="polite"></h3>
+          <p id="coinc-date-availability" class="coinc-note muted" hidden></p>
+
+          <div id="coinc-config-bar" class="coinc-config-bar" hidden>
+            <label class="coinc-config-wrap"><span data-i18n="coincConfigFilter"></span><select id="coinc-config-filter"></select></label>
           </div>
 
           <div id="coinc-banner" class="coinc-banner" role="status" hidden></div>
@@ -187,13 +210,12 @@
 
           <div id="coinc-overview" class="coinc-overview"></div>
           <p id="coinc-data-state" class="coinc-data-state" role="status" hidden></p>
-          <p id="coinc-boundary-note" class="coinc-note muted"></p>
 
           <div class="coinc-section">
             <div class="coinc-section-header">
               <div>
-                <h3 data-i18n="coincInclusive"></h3>
-                <p class="coinc-note muted" data-i18n="coincNonExclusiveNote"></p>
+                <h3 data-i18n="coincidenceCounts"></h3>
+                <p class="coinc-note muted" data-i18n="coincSelectHint"></p>
               </div>
               <div class="coinc-multi-controls">
                 <label class="coinc-check"><input id="coinc-multi-toggle" type="checkbox"><span data-i18n="coincMultiSelect"></span></label>
@@ -203,12 +225,6 @@
             <div id="coinc-combo-groups" class="coinc-combo-groups"></div>
           </div>
 
-          <section class="coinc-section" aria-labelledby="coinc-exclusive-heading">
-            <h3 id="coinc-exclusive-heading" data-i18n="coincExclusive"></h3>
-            <p class="coinc-note muted" data-i18n="coincExclusiveNote"></p>
-            <div id="coinc-exclusive-totals" class="coinc-exclusive-grid"></div>
-          </section>
-
           <div class="coinc-section">
             <div class="coinc-section-header">
               <div>
@@ -216,14 +232,10 @@
                 <p id="coinc-chart-subtitle" class="coinc-note muted"></p>
               </div>
               <div class="coinc-chart-controls">
-                <label class="coinc-inline-select"><span data-i18n="statisticalSeries"></span><select id="coinc-series-type"><option value="inclusive" data-i18n="coincInclusive"></option><option value="exclusive" data-i18n="coincExclusive"></option></select></label>
-                <label id="coinc-exclusive-selector" class="coinc-inline-select" hidden><span data-i18n="coincExclusive"></span><select id="coinc-exclusive-series"><option value="2" data-i18n="exclusiveTwo"></option><option value="3" data-i18n="exclusiveThree"></option><option value="4" data-i18n="exclusiveFour"></option></select></label>
-                <label class="coinc-inline-select"><span data-i18n="statisticalMetric"></span><select id="coinc-metric" aria-describedby="coinc-rate-note"><option value="counts" data-i18n="coincidenceCounts"></option><option value="rate" disabled data-i18n="rateUnavailable"></option></select></label>
                 <button id="coinc-clear-bucket" type="button" class="coinc-btn" hidden data-i18n="clearTimeFilter"></button>
                 <label class="coinc-inline-select"><span data-i18n="timeResolution"></span><select id="coinc-granularity"><option value="auto" data-i18n="coincGranAuto"></option><option value="chunk" data-i18n="coincGranChunk"></option><option value="hour" data-i18n="coincGranHour"></option><option value="day" data-i18n="coincGranDay"></option></select></label>
               </div>
             </div>
-            <p id="coinc-rate-note" class="coinc-note muted" data-i18n="rateUnavailableReason"></p>
             <p id="coinc-timestamp-warning" class="coinc-warning" hidden></p>
             <div id="coinc-chart-stats" class="coinc-chart-stats"></div>
             <div id="coinc-chart-legend" class="coinc-chart-legend"></div>
@@ -232,9 +244,8 @@
               <p id="coinc-chart-empty" class="coinc-chart-empty" hidden></p>
             </div>
             <div id="coinc-chart-paging" class="coinc-chart-controls" hidden><button id="coinc-chart-prev" type="button" class="coinc-btn" data-i18n="previousChartWindow"></button><span id="coinc-chart-window"></span><button id="coinc-chart-next" type="button" class="coinc-btn" data-i18n="nextChartWindow"></button></div>
-            <div id="coinc-availability-legend" class="availability-legend"></div><details class="scientific-details"><summary data-i18n="availabilityGuide"></summary><p class="coinc-note muted" data-i18n="chartAvailabilityKey"></p><p class="coinc-note muted" data-i18n="chartScopeNote"></p></details>
+            <div id="coinc-availability-legend" class="availability-legend"></div>
             <p id="coinc-point-detail" class="coinc-point-detail" role="status"></p>
-
           </div>
 
           <div class="coinc-section">
@@ -251,9 +262,9 @@
                 <details id="coinc-export-menu" class="export-menu">
                   <summary data-i18n="exportData"></summary>
                   <div class="export-menu-content">
-                    <button id="coinc-export-csv" type="button" class="coinc-btn" data-i18n="legacyInclusiveCsv"></button>
                     <button id="coinc-export-records" type="button" class="coinc-btn" data-i18n="exportChunkRecords"></button>
                     <button id="coinc-export-chart" type="button" class="coinc-btn" data-i18n="exportChartData"></button>
+                    <button id="coinc-export-csv" type="button" class="coinc-btn" data-i18n="legacyInclusiveCsv"></button>
                     <p data-i18n="exportAvailability"></p>
                   </div>
                 </details>
@@ -276,9 +287,37 @@
               <p id="coinc-table-empty" class="coinc-table-empty" hidden></p>
             </div>
           </div>
+
+          <details id="coinc-advanced-stats" class="coinc-section coinc-disclosure">
+            <summary data-i18n="advancedStatistics"></summary>
+            <div class="coinc-disclosure-body">
+              <section aria-labelledby="coinc-exclusive-heading">
+                <h4 id="coinc-exclusive-heading" data-i18n="exclusiveEvents"></h4>
+                <p class="coinc-note muted" data-i18n="coincExclusiveShortNote"></p>
+                <div id="coinc-exclusive-totals" class="coinc-exclusive-grid"></div>
+              </section>
+              <div class="coinc-advanced-controls">
+                <label class="coinc-inline-select"><span data-i18n="statisticalSeries"></span><select id="coinc-series-type"><option value="inclusive" data-i18n="coincidenceCounts"></option><option value="exclusive" data-i18n="exclusiveEvents"></option></select></label>
+                <label id="coinc-exclusive-selector" class="coinc-inline-select" hidden><span data-i18n="exclusiveEvents"></span><select id="coinc-exclusive-series"><option value="2" data-i18n="exclusiveTwo"></option><option value="3" data-i18n="exclusiveThree"></option><option value="4" data-i18n="exclusiveFour"></option></select></label>
+                <label class="coinc-inline-select"><span data-i18n="statisticalMetric"></span><select id="coinc-metric" aria-describedby="coinc-rate-note"><option value="counts" data-i18n="coincidenceCounts"></option><option value="rate" disabled data-i18n="rateUnavailable"></option></select></label>
+              </div>
+              <p id="coinc-rate-note" class="coinc-note muted" data-i18n="rateUnavailableReason"></p>
+            </div>
+          </details>
+
+          <details id="coinc-scientific-details" class="coinc-section coinc-disclosure">
+            <summary data-i18n="scientificDetails"></summary>
+            <div class="coinc-disclosure-body">
+              <p id="coinc-scientific-detail-note" class="coinc-note muted"></p>
+              <p id="coinc-boundary-note" class="coinc-note muted"></p>
+              <p class="coinc-note muted" data-i18n="coincNonExclusiveNote"></p>
+              <p class="coinc-note muted" data-i18n="chartAvailabilityKey"></p>
+              <p class="coinc-note muted" data-i18n="chartScopeNote"></p>
+            </div>
+          </details>
         </section>
     </section>
-    <footer class="page-footer"><span data-i18n="footer"></span><span id="updated-at"></span></footer>
+    <footer class="page-footer"><span data-i18n="footer"></span><span class="desktop-notice" data-i18n="desktopNotice"></span><span id="updated-at"></span></footer>
   </main>
 </body>
 </html>

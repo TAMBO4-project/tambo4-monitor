@@ -32,6 +32,7 @@ data/*/cache/
 !/tests/test_statistics.py
 !/tests/test_design.py
 !/tests/test_motion.py
+!/tests/test_ui8.py
 /requirements.txt
 /.qa/
 

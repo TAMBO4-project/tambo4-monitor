@@ -1,7 +1,13 @@
 /* All dashboard UI copy lives here, including dynamic labels and accessibility text. */
 const i18n = {
 EN: {
-  exportData: "Export", exportAvailability: "Original eight-column CSV supports inclusive series only. Records follow table filters; chart data includes every selected bucket.",
+  desktopNotice: "Optimized for desktop viewing.",
+  detailsLabel: "Details", advancedStatistics: "Advanced statistics", exclusiveEvents: "Exclusive events", scientificDetails: "Scientific details",
+  coincExclusiveShortNote: "Non-overlapping events classified separately by total detector multiplicity (independent of the combination counts above).",
+  coincSelectHint: "Select a combination to inspect its chart and matching chunks.",
+  coincUnavailableSummary: "Coincidence totals are unavailable for this dataset.",
+  coincPublishedShort: "{count} published chunks", coincUsableShort: "{avail} usable", coincUsableZeroShort: "0 usable counts", coincIncompleteShort: "{incomplete} incomplete",
+  exportData: "Export", exportAvailability: "Legacy CSV supports inclusive series only. Chunk records follow table filters; chart data includes every selected bucket.",
   aggregationPolicy: "Aggregation policy", availabilityGuide: "Availability and chart scope", coincTableTitleLabel: "Matching chunk records",
   metricTotal: "Total", metricMaximum: "Maximum", metricMean: "Mean / valid bucket", metricCoverage: "Chunk coverage", validBucketCount: "{n} valid buckets · {unit}",
   metricCoverageDetail: "{available} usable · {unavailable} unavailable",
@@ -9,7 +15,7 @@ EN: {
   statisticalSeries: "Statistical series", statisticalMetric: "Metric", coincidenceCounts: "Coincidence counts", timeResolution: "Time resolution",
   exclusiveTwo: "Exclusive 2-fold", exclusiveThree: "Exclusive 3-fold", exclusiveFour: "Exclusive 4-fold",
   rateUnavailable: "Rate unavailable", rateUnavailableReason: "Authoritative combination-specific valid-exposure intervals are not indexed. Rate is unavailable; nominal acquisition duration is not valid exposure.",
-  exportChunkRecords: "Export chunk records (v2)", exportChartData: "Export chart data (v2)", legacyInclusiveCsv: "Original inclusive CSV (8 columns)",
+  exportChunkRecords: "Export chunk records", exportChartData: "Export chart data", legacyInclusiveCsv: "Legacy CSV format",
   showUnavailableRecords: "Show unavailable records", inspectDataset: "Inspect dataset",
   exclusivePlotNote: "No exclusive-specific plot is assumed. Inspection opens the selected dataset summary where published.",
   chartScopeNote: "Chart/statistics cover all eligible indexed chunks. Table filters do not change chart totals. Dense charts scroll; window controls expose every bucket.",
@@ -24,14 +30,14 @@ EN: {
   experimentOverview: "Experiment overview", acquisitionStatus: "Acquisition status", overviewDetectors: "Detector status",
   latestAnalyzed: "Latest analyzed dataset", todayCoincidences: "Today's coincidences",
   openLatestAnalysis: "Open latest analysis", viewTodaySummary: "View today's summary",
-  telemetryFresh: "Telemetry fresh", telemetryStale: "Telemetry stale · current acquisition unverified", telemetryUnavailable: "Telemetry unavailable",
-  telemetryTimestamp: "Last telemetry: {time} · America/Lima", lastConfirmed: "Last reported acquisition: {state}",
+  telemetryFresh: "Telemetry fresh", telemetryStale: "Telemetry outdated", telemetryUnavailable: "Telemetry unavailable",
+  telemetryTimestamp: "Last update: {time}", lastConfirmed: "Last reported acquisition: {state}",
   detectorTelemetryScope: "Reported channel states; coincidence counts and temperature do not determine detector health.",
   publicationTime: "Publication time", analysisCompleted: "Analysis completed", overviewVerified: "Verified", overviewUnverified: "Unverified", overviewInvalid: "Invalid",
   overviewInclusiveNote: "Inclusive combinations overlap; do not sum them as unique physical events. Exclusive multiplicities are recorded independently.",
   overviewTemperatureScope: "Published sensor series at recorded timestamps (America/Lima), independent of the selected analysis dataset. The latest reading is not proof of a live sensor.",
-  temperatureReadingTime: "Last published reading: {time}", overviewArchiveChecked: "Archive index fetched: {time} · automatic checks at most every 2 minutes, or after a published-history change.",
-  overviewArchiveUnknown: "Archive freshness unavailable", overviewTodayDate: "{date} · America/Lima · all indexed configurations",
+  temperatureReadingTime: "Last published reading: {time}", overviewArchiveChecked: "Archive index fetched: {time}",
+  overviewArchiveUnknown: "Archive freshness unavailable", overviewTodayDate: "{date} · America/Lima",
   overviewArchiveError: "Today's archive index is unavailable. Automatic checks retry within 2 minutes; open today's summary to refresh explicitly.",
   overviewNoObservedDataset: "Observed acquisition dataset is not specified in this telemetry.", overviewPartialTiming: "Partially invalid timing",
   dataset: "Dataset", datasetSource: "Dataset source", analysisControls: "Chunk analysis controls",
@@ -45,8 +51,8 @@ EN: {
   chunkId: "Chunk ID", measurementTime: "Measurement start (America/Lima)", nominalDuration: "Configured acquisition duration (s)", measuredDuration: "Actual measured duration (s)",
   algorithmRevision: "Scientific algorithm revision", analyzerVersion: "Analyzer version", coincidenceWindow: "Coincidence window (±ns)", timingQuality: "Timing quality", calibrationStatus: "Calibration status", availableChannels: "Available detector channels",
   revisionUnknown: "Scientific revision not recorded; corrected scientific status is unverified.", legacyResult: "Legacy analysis", recordedRevision: "Recorded scientific revision: {revision}",
-  resultCount: "Published count for this detector combination: {count}.", resultZero: "Published count: 0 (valid zero).", resultUnavailable: "Scientific result unavailable", resultReady: "Published plot available", publication: "Publication", baselineSettings: "Baseline settings",
-  coincDaily: "Daily Summary", coincPeriod: "Period Summary", coincSummaryMode: "Summary mode",
+  resultCount: "Published count: {count}", resultZero: "Published count: 0 (valid zero)", resultUnavailable: "Scientific result unavailable", resultReady: "Published plot available", publication: "Publication", baselineSettings: "Baseline settings",
+  coincDaily: "Daily", coincPeriod: "Period", coincSummaryMode: "Summary mode",
   coincDate: "Lima date", coincPrevDay: "Previous day", coincNextDay: "Next day",
   coincInclusive: "Inclusive coincidences", coincExclusive: "Exclusive multiplicity",
   coincExclusiveFold: "Exclusive {n}-fold events",
@@ -233,7 +239,13 @@ EN: {
   }
 },
 KO: {
-  exportData: "내보내기", exportAvailability: "기존 8열 CSV는 포함 계열만 지원합니다. 기록은 표 필터를 따르며 차트 데이터에는 선택한 모든 버킷이 포함됩니다.",
+  desktopNotice: "데스크톱 환경에 최적화되어 있습니다.",
+  detailsLabel: "상세 정보", advancedStatistics: "고급 통계", exclusiveEvents: "배타적 이벤트", scientificDetails: "과학적 세부 정보",
+  coincExclusiveShortNote: "전체 검출기 다중도별로 중복 없이 별도 분류된 이벤트 수입니다(위의 조합별 집계와는 독립적입니다).",
+  coincSelectHint: "조합을 선택하면 해당 시간 추이 차트와 청크 목록을 확인할 수 있습니다.",
+  coincUnavailableSummary: "이 데이터셋에서는 동시사건 합계를 표시할 수 없습니다.",
+  coincPublishedShort: "게시된 청크 {count}개", coincUsableShort: "{avail}개 집계 가능", coincUsableZeroShort: "집계 가능 0건", coincIncompleteShort: "{incomplete}개 불완전",
+  exportData: "내보내기", exportAvailability: "기존 CSV는 포함 계열만 지원합니다. 청크 기록은 표 필터를 따르며 차트 데이터에는 선택한 모든 버킷이 포함됩니다.",
   aggregationPolicy: "집계 기준", availabilityGuide: "가용 상태 및 차트 범위", coincTableTitleLabel: "집계 대상 청크 기록",
   metricTotal: "합계", metricMaximum: "최댓값", metricMean: "유효 버킷당 평균", metricCoverage: "청크 가용 범위", validBucketCount: "유효 버킷 {n}개 · {unit}",
   metricCoverageDetail: "사용 가능 {available} · 확인 불가 {unavailable}",
@@ -241,7 +253,7 @@ KO: {
   statisticalSeries: "통계 계열", statisticalMetric: "지표", coincidenceCounts: "동시사건 수", timeResolution: "시간 단위",
   exclusiveTwo: "배타적 2중", exclusiveThree: "배타적 3중", exclusiveFour: "배타적 4중",
   rateUnavailable: "Rate 계산 불가", rateUnavailableReason: "조합별 유효 노출 구간이 인덱스에 없어 Rate를 계산할 수 없습니다. 설정된 취득시간은 유효 노출시간이 아닙니다.",
-  exportChunkRecords: "청크 기록 CSV (v2)", exportChartData: "차트 데이터 CSV (v2)", legacyInclusiveCsv: "기존 포함 조합 CSV (8열)",
+  exportChunkRecords: "청크 기록 내보내기", exportChartData: "차트 데이터 내보내기", legacyInclusiveCsv: "기존 CSV 형식",
   showUnavailableRecords: "확인 불가 기록 표시", inspectDataset: "데이터셋 확인",
   exclusivePlotNote: "배타적 전용 플롯이 있다고 가정하지 않습니다. 해당 데이터셋의 요약이 게시된 경우 이를 엽니다.",
   chartScopeNote: "차트와 통계는 집계 대상 인덱스 청크 전체를 표시합니다. 표 필터는 차트 합계를 바꾸지 않습니다. 밀집한 차트는 스크롤과 구간 이동으로 모든 버킷을 확인할 수 있습니다.",
@@ -256,14 +268,14 @@ KO: {
   experimentOverview: "실험 현황", acquisitionStatus: "데이터 수집 상태", overviewDetectors: "검출기 상태",
   latestAnalyzed: "최신 분석 데이터", todayCoincidences: "오늘의 동시사건",
   openLatestAnalysis: "최신 분석 보기", viewTodaySummary: "오늘의 통계 보기",
-  telemetryFresh: "상태 정보 최신", telemetryStale: "오래된 상태 정보 · 현재 수집 상태 미확인", telemetryUnavailable: "상태 정보 확인 불가",
-  telemetryTimestamp: "최근 상태 관측: {time} · America/Lima", lastConfirmed: "마지막 기록된 수집 상태: {state}",
+  telemetryFresh: "상태 정보 최신", telemetryStale: "상태 정보 오래됨", telemetryUnavailable: "상태 정보 확인 불가",
+  telemetryTimestamp: "마지막 갱신: {time}", lastConfirmed: "마지막 기록된 수집 상태: {state}",
   detectorTelemetryScope: "게시된 채널 상태입니다. 동시사건 수나 온도만으로 검출기 하드웨어 상태를 판정하지 않습니다.",
   publicationTime: "게시 시각", analysisCompleted: "분석 완료 시각", overviewVerified: "검증됨", overviewUnverified: "미검증", overviewInvalid: "유효하지 않음",
   overviewInclusiveNote: "포함 조합은 서로 겹치므로 고유 물리 이벤트 수로 합산하지 않습니다. 배타적 다중도는 별도로 기록된 값입니다.",
   overviewTemperatureScope: "게시된 센서 시계열과 기록 시각(America/Lima)입니다. 선택한 분석 데이터셋과 별개이며 최근 값만으로 센서의 실시간 동작을 확인할 수 없습니다.",
-  temperatureReadingTime: "최근 게시된 측정값 시각: {time}", overviewArchiveChecked: "Archive 인덱스 조회: {time} · 자동 확인은 최대 2분마다 또는 게시 이력 변경 시 수행합니다.",
-  overviewArchiveUnknown: "Archive 갱신 시각 확인 불가", overviewTodayDate: "{date} · America/Lima · 인덱스의 모든 분석 설정",
+  temperatureReadingTime: "최근 게시된 측정값 시각: {time}", overviewArchiveChecked: "Archive 인덱스 조회: {time}",
+  overviewArchiveUnknown: "Archive 갱신 시각 확인 불가", overviewTodayDate: "{date} · America/Lima",
   overviewArchiveError: "오늘의 archive 인덱스를 읽을 수 없습니다. 2분 이내 자동 재시도하거나 오늘의 통계에서 새로고침하세요.",
   overviewNoObservedDataset: "이 상태 정보에는 현재 수집 데이터셋이 명시되지 않았습니다.", overviewPartialTiming: "일부 타이밍 유효하지 않음",
   dataset: "데이터셋", datasetSource: "데이터셋 출처", analysisControls: "청크 분석 조작",
@@ -277,8 +289,8 @@ KO: {
   chunkId: "청크 ID", measurementTime: "측정 시작 (America/Lima)", nominalDuration: "설정된 취득 시간 (초)", measuredDuration: "실제 측정 시간 (초)",
   algorithmRevision: "과학 알고리즘 리비전", analyzerVersion: "분석기 버전", coincidenceWindow: "동시사건 창 (±ns)", timingQuality: "타이밍 품질", calibrationStatus: "보정 상태", availableChannels: "사용 가능한 검출기 채널",
   revisionUnknown: "과학 리비전 기록이 없어 보정된 과학 결과인지 확인할 수 없습니다.", legacyResult: "기존 분석 결과", recordedRevision: "기록된 과학 리비전: {revision}",
-  resultCount: "이 검출기 조합의 게시된 횟수: {count}.", resultZero: "게시된 횟수: 0 (유효한 0건).", resultUnavailable: "과학적 결과 확인 불가", resultReady: "게시된 그래프 사용 가능", publication: "게시본", baselineSettings: "기저선 설정",
-  coincDaily: "일별 통계", coincPeriod: "기간별 통계", coincSummaryMode: "통계 모드",
+  resultCount: "게시된 동시사건 수: {count}", resultZero: "게시된 동시사건 수: 0 (유효한 0건)", resultUnavailable: "과학적 결과 확인 불가", resultReady: "게시된 그래프 사용 가능", publication: "게시본", baselineSettings: "기저선 설정",
+  coincDaily: "일별", coincPeriod: "기간별", coincSummaryMode: "통계 모드",
   coincDate: "리마 날짜", coincPrevDay: "이전 날짜", coincNextDay: "다음 날짜",
   coincInclusive: "포함 동시사건", coincExclusive: "배타적 다중도",
   coincExclusiveFold: "배타적 {n}중 이벤트",
@@ -464,7 +476,13 @@ KO: {
   }
 },
 ES: {
-  exportData: "Exportar", exportAvailability: "El CSV original de ocho columnas solo admite series inclusivas. Los registros siguen los filtros de tabla; el gráfico incluye todos los intervalos seleccionados.",
+  desktopNotice: "Optimizado para computadoras de escritorio.",
+  detailsLabel: "Detalles", advancedStatistics: "Estadísticas avanzadas", exclusiveEvents: "Eventos exclusivos", scientificDetails: "Detalles científicos",
+  coincExclusiveShortNote: "Eventos sin superposición clasificados por multiplicidad total de detectores (independientes de los conteos por combinación).",
+  coincSelectHint: "Seleccione una combinación para ver su gráfico y bloques coincidentes.",
+  coincUnavailableSummary: "Los totales de coincidencias no están disponibles para este conjunto de datos.",
+  coincPublishedShort: "{count} bloques publicados", coincUsableShort: "{avail} utilizables", coincUsableZeroShort: "0 conteos utilizables", coincIncompleteShort: "{incomplete} incompletos",
+  exportData: "Exportar", exportAvailability: "El formato CSV anterior solo admite series inclusivas. Los registros siguen los filtros de tabla; el gráfico incluye todos los intervalos seleccionados.",
   aggregationPolicy: "Criterio de agregación", availabilityGuide: "Disponibilidad y alcance del gráfico", coincTableTitleLabel: "Registros de bloques coincidentes",
   metricTotal: "Total", metricMaximum: "Máximo", metricMean: "Media / intervalo válido", metricCoverage: "Cobertura de bloques", validBucketCount: "{n} intervalos válidos · {unit}",
   metricCoverageDetail: "{available} utilizables · {unavailable} no disponibles",
@@ -472,7 +490,7 @@ ES: {
   statisticalSeries: "Serie estadística", statisticalMetric: "Métrica", coincidenceCounts: "Conteos de coincidencias", timeResolution: "Resolución temporal",
   exclusiveTwo: "Exclusiva de multiplicidad 2", exclusiveThree: "Exclusiva de multiplicidad 3", exclusiveFour: "Exclusiva de multiplicidad 4",
   rateUnavailable: "Tasa no disponible", rateUnavailableReason: "El índice no incluye intervalos válidos de exposición por combinación. La duración nominal de adquisición no es exposición válida; no se calcula una tasa.",
-  exportChunkRecords: "Exportar registros (v2)", exportChartData: "Exportar datos del gráfico (v2)", legacyInclusiveCsv: "CSV inclusivo original (8 columnas)",
+  exportChunkRecords: "Exportar registros de bloques", exportChartData: "Exportar datos del gráfico", legacyInclusiveCsv: "Formato CSV anterior",
   showUnavailableRecords: "Mostrar registros no disponibles", inspectDataset: "Inspeccionar conjunto",
   exclusivePlotNote: "No se supone que exista un gráfico exclusivo. La inspección abre el resumen del conjunto cuando está publicado.",
   chartScopeNote: "El gráfico y las estadísticas incluyen todos los bloques indexados elegibles. Los filtros de tabla no cambian los totales del gráfico. Use desplazamiento y ventanas para inspeccionar todos los intervalos.",
@@ -487,14 +505,14 @@ ES: {
   experimentOverview: "Estado del experimento", acquisitionStatus: "Estado de adquisición", overviewDetectors: "Estado de detectores",
   latestAnalyzed: "Último conjunto analizado", todayCoincidences: "Coincidencias de hoy",
   openLatestAnalysis: "Ver último análisis", viewTodaySummary: "Ver resumen de hoy",
-  telemetryFresh: "Telemetría reciente", telemetryStale: "Telemetría antigua · adquisición actual sin verificar", telemetryUnavailable: "Telemetría no disponible",
-  telemetryTimestamp: "Última telemetría: {time} · America/Lima", lastConfirmed: "Último estado registrado: {state}",
+  telemetryFresh: "Telemetría reciente", telemetryStale: "Telemetría desactualizada", telemetryUnavailable: "Telemetría no disponible",
+  telemetryTimestamp: "Última actualización: {time}", lastConfirmed: "Último estado registrado: {state}",
   detectorTelemetryScope: "Estados de canales publicados; los conteos de coincidencias y la temperatura no determinan la salud del hardware.",
   publicationTime: "Hora de publicación", analysisCompleted: "Análisis finalizado", overviewVerified: "Verificado", overviewUnverified: "Sin verificar", overviewInvalid: "No válido",
   overviewInclusiveNote: "Las combinaciones inclusivas se superponen; no las sume como eventos físicos únicos. Las multiplicidades exclusivas se registran por separado.",
   overviewTemperatureScope: "Serie del sensor publicada con sus marcas de tiempo (America/Lima), independiente del conjunto seleccionado. La última lectura no confirma que el sensor esté activo.",
-  temperatureReadingTime: "Última lectura publicada: {time}", overviewArchiveChecked: "Índice consultado: {time} · comprobación automática como máximo cada 2 minutos o tras cambios del historial publicado.",
-  overviewArchiveUnknown: "Actualización del archivo desconocida", overviewTodayDate: "{date} · America/Lima · todas las configuraciones indexadas",
+  temperatureReadingTime: "Última lectura publicada: {time}", overviewArchiveChecked: "Índice consultado: {time}",
+  overviewArchiveUnknown: "Actualización del archivo desconocida", overviewTodayDate: "{date} · America/Lima",
   overviewArchiveError: "El índice de hoy no está disponible. Se reintentará en 2 minutos; abra el resumen de hoy para actualizarlo manualmente.",
   overviewNoObservedDataset: "Esta telemetría no especifica el conjunto en adquisición.", overviewPartialTiming: "Temporización parcialmente no válida",
   dataset: "Conjunto de datos", datasetSource: "Origen del conjunto de datos", analysisControls: "Controles de análisis por bloque",
@@ -508,8 +526,8 @@ ES: {
   chunkId: "ID del bloque", measurementTime: "Inicio de medición (America/Lima)", nominalDuration: "Duración de adquisición configurada (s)", measuredDuration: "Duración medida real (s)",
   algorithmRevision: "Revisión del algoritmo científico", analyzerVersion: "Versión del analizador", coincidenceWindow: "Ventana de coincidencia (±ns)", timingQuality: "Calidad temporal", calibrationStatus: "Estado de calibración", availableChannels: "Canales detectores disponibles",
   revisionUnknown: "Sin revisión científica registrada; no se ha verificado que sean resultados corregidos.", legacyResult: "Análisis anterior", recordedRevision: "Revisión científica registrada: {revision}",
-  resultCount: "Conteo publicado de esta combinación: {count}.", resultZero: "Conteo publicado: 0 (cero válido).", resultUnavailable: "Resultado científico no disponible", resultReady: "Gráfico publicado disponible", publication: "Publicación", baselineSettings: "Configuración de línea base",
-  coincDaily: "Resumen diario", coincPeriod: "Resumen por período", coincSummaryMode: "Modo de resumen",
+  resultCount: "Conteo publicado: {count}", resultZero: "Conteo publicado: 0 (cero válido)", resultUnavailable: "Resultado científico no disponible", resultReady: "Gráfico publicado disponible", publication: "Publicación", baselineSettings: "Configuración de línea base",
+  coincDaily: "Diario", coincPeriod: "Período", coincSummaryMode: "Modo de resumen",
   coincDate: "Fecha de Lima", coincPrevDay: "Día anterior", coincNextDay: "Día siguiente",
   coincInclusive: "Coincidencias inclusivas", coincExclusive: "Multiplicidad exclusiva",
   coincExclusiveFold: "Eventos exclusivos de multiplicidad {n}",
@@ -1187,7 +1205,7 @@ function renderViewer() {
   $("history-tab").setAttribute("aria-pressed", String(state.mode === "history"));
   $("calendar-tab").setAttribute("aria-pressed", String(state.mode === "calendar"));
   showHistory(state.mode === "history");
-  $("dataset-source-note").textContent = state.mode === "latest" ? I18N.followingLatest : state.mode === "history" ? I18N.recentWindow : "";
+  $("dataset-source-note").textContent = "";
   const dataset = currentDataset();
   const hasSummary = Boolean(dataset?.summary?.plots?.length);
   const showingSummary = Boolean(state.summaryView);
@@ -1237,15 +1255,21 @@ function renderDatasetMetadata(dataset, set, summary) {
   const analysis = dataset?.analysis || {};
   const acquisition = dataset?.acquisition || {};
   $("view-daily-summary").disabled = !Number.isFinite(measurementMs(identity));
-  $("analysis-provenance").textContent = !identity ? "" : !dataset ? (archive.message === "archiveLoading" ? I18N.loadingTitle : "") : typeof analysis.algorithm_revision === "string"
-    ? t("recordedRevision", {revision:analysis.algorithm_revision})
-    : `${analysis.analyzer_version === "1.0.0rc3" ? `${I18N.legacyResult} · ` : ""}${I18N.revisionUnknown}`;
-  if (dataset && Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0) $("analysis-provenance").textContent += ` · ±${analysis.coincidence_window_ns} ns`;
-  if (dataset && typeof analysis.timing_quality === "string") $("analysis-provenance").textContent += ` · ${analysis.timing_quality}`;
-  $("analysis-result-status").textContent = !dataset ? "" : set?.state === "unavailable"
+  const provenanceParts = [];
+  if (dataset) {
+    if (typeof analysis.algorithm_revision === "string") provenanceParts.push(analysis.algorithm_revision);
+    else provenanceParts.push(analysis.analyzer_version === "1.0.0rc3" ? I18N.legacyResult : I18N.coincConfigUnknown);
+    if (Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0) provenanceParts.push(`±${analysis.coincidence_window_ns} ns`);
+    if (typeof analysis.timing_quality === "string" && analysis.timing_quality !== "valid") provenanceParts.push(overviewQuality(analysis.timing_quality));
+  }
+  $("analysis-provenance").textContent = !identity ? "" : !dataset ? (archive.message === "archiveLoading" ? I18N.loadingTitle : "") : provenanceParts.join(" · ");
+  $("analysis-qualification").textContent = dataset && typeof analysis.algorithm_revision !== "string" ? I18N.revisionUnknown : "";
+  const statusEl = $("analysis-result-status");
+  statusEl.textContent = !dataset ? "" : set?.state === "unavailable"
     ? `${I18N.resultUnavailable} · ${set.reason === "not_analyzed" ? I18N.coincStateNotAnalyzed : availabilityLabel(set.reason)}`
     : !summary && Number.isSafeInteger(set?.events) && set.events >= 0 ? t(set.events === 0 ? "resultZero" : "resultCount", {count:set.events})
     : set?.plots?.length ? I18N.resultReady : I18N.noPlots;
+  statusEl.dataset.hasCount = String(Boolean(dataset && set?.state !== "unavailable" && !summary && Number.isSafeInteger(set?.events) && set.events >= 0));
   const list = $("analysis-metadata"); list.replaceChildren();
   if (!identity) return;
   const add = (label, value) => {
@@ -1643,11 +1667,16 @@ function renderOverviewLatest() {
   const metadata = $("overview-latest-metadata"); metadata.replaceChildren();
   const link = document.querySelector(".latest-analysis-link");
   link.setAttribute("aria-disabled", String(!dataset));
-  $("overview-latest-identity").textContent = dataset ? `${I18N.measurementTime}: ${measurementLabel(dataset)} · ${dataset.id}` : I18N.noDataset;
+  $("overview-latest-identity").textContent = dataset ? `${measurementLabel(dataset)} · ${dataset.id}` : I18N.noDataset;
   const analysis = dataset?.analysis || {};
-  $("overview-latest-quality").textContent = !dataset ? "" : analysis.algorithm_revision
-    ? t("recordedRevision", {revision:analysis.algorithm_revision})
-    : `${analysis.analyzer_version === "1.0.0rc3" ? `${I18N.legacyResult} · ` : ""}${I18N.revisionUnknown}`;
+  const qualityParts = [];
+  if (dataset) {
+    if (analysis.algorithm_revision) qualityParts.push(analysis.algorithm_revision);
+    else qualityParts.push(analysis.analyzer_version === "1.0.0rc3" ? I18N.legacyResult : I18N.coincConfigUnknown);
+    if (Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0) qualityParts.push(`±${analysis.coincidence_window_ns} ns`);
+  }
+  $("overview-latest-quality").textContent = qualityParts.join(" · ");
+  $("overview-latest-qualification").textContent = dataset && !analysis.algorithm_revision ? I18N.revisionUnknown : "";
   if (!dataset) return;
   const add = (label, value) => {
     if (value === undefined || value === null || value === "") return;
@@ -1657,9 +1686,9 @@ function renderOverviewLatest() {
   add(I18N.coincidenceWindow, Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0 ? analysis.coincidence_window_ns : null);
   add(I18N.timingQuality, overviewQuality(analysis.timing_quality));
   add(I18N.calibrationStatus, overviewQuality(analysis.clock_calibration?.quality_state));
-  if (parseStatusTimestamp(dataset?.analyzed_at)) add(I18N.analysisCompleted, `${overviewTime(dataset.analyzed_at)} · America/Lima`);
+  if (parseStatusTimestamp(dataset?.analyzed_at)) add(I18N.analysisCompleted, overviewTime(dataset.analyzed_at));
   // Analysis completion is NOT a per-dataset publication timestamp.
-  if (parseStatusTimestamp(dataset?.published_at)) add(I18N.publicationTime, `${overviewTime(dataset.published_at)} · America/Lima`);
+  if (parseStatusTimestamp(dataset?.published_at)) add(I18N.publicationTime, overviewTime(dataset.published_at));
 }
 function renderOverviewDaily() {
   const date = overviewDaily.date || limaToday();
@@ -1668,7 +1697,7 @@ function renderOverviewDaily() {
   exclusive.replaceChildren(); inclusive.replaceChildren();
   exclusive.setAttribute("aria-busy", String(overviewDaily.loading));
   inclusive.setAttribute("aria-busy", String(overviewDaily.loading));
-  $("overview-daily-coverage").textContent = ""; $("overview-daily-config").textContent = "";
+  $("overview-daily-coverage").textContent = ""; $("overview-daily-config").textContent = ""; $("overview-daily-detail").textContent = "";
   const checked = (coinc.dayCache.has(date) ? archiveFetchedAt.get(`days/${date}.json`) : null) || archiveFetchedAt.get("calendar.json");
   $("overview-archive-freshness").textContent = checked ? t("overviewArchiveChecked", {time:overviewTime(checked)}) : I18N.overviewArchiveUnknown;
   const message = $("overview-daily-status");
@@ -1679,13 +1708,19 @@ function renderOverviewDaily() {
   const range = coinc.mod.computePeriodRange("custom", {customStart:date, customEnd:date});
   const agg = coinc.mod.aggregatePeriod(coinc.dayCache.get(date) || [], range);
   overviewDaily.agg = agg;
-  message.textContent = !agg.totalChunks ? I18N.coincEmptyNoChunks : !agg.chunksWithAnyAvailable ? I18N.coincNoIndexedCounts
+  message.textContent = !agg.totalChunks ? I18N.coincEmptyNoChunks : !agg.chunksWithAnyAvailable ? I18N.coincUnavailableSummary
     : agg.chunksIncomplete ? I18N.coincPartialCounts : "";
-  $("overview-daily-coverage").textContent = `${I18N.coincPublished}: ${agg.totalChunks} · ${t("coincCoverageCounts", {avail:agg.chunksWithAnyAvailable, total:agg.totalChunks, incomplete:agg.chunksIncomplete})}`;
+  $("overview-daily-detail").textContent = !agg.totalChunks ? "" : !agg.chunksWithAnyAvailable ? I18N.coincNoIndexedCounts : "";
+  const covParts = [
+    t("coincPublishedShort", {count:agg.totalChunks}),
+    agg.chunksWithAnyAvailable === 0 ? I18N.coincUsableZeroShort : t("coincUsableShort", {avail:agg.chunksWithAnyAvailable})
+  ];
+  if (agg.chunksWithAnyAvailable > 0 && agg.chunksIncomplete > 0) covParts.push(t("coincIncompleteShort", {incomplete:agg.chunksIncomplete}));
+  $("overview-daily-coverage").textContent = covParts.join(" · ");
   const notes = [];
   if (agg.filteredMixedConfig) notes.push(I18N.coincMixedTotal);
-  if (agg.filteredUnknownConfig || agg.filteredItems.some(item => item.prov.isIncomplete)) notes.push(I18N.coincUnknownTotal);
-  $("overview-daily-config").textContent = notes.length ? notes.join(" · ") : agg.configurations[0]?.label || I18N.coincConfigUnknown;
+  if (agg.chunksWithAnyAvailable > 0 && (agg.filteredUnknownConfig || agg.filteredItems.some(item => item.prov.isIncomplete))) notes.push(I18N.coincUnknownTotal);
+  $("overview-daily-config").textContent = notes.length ? notes.join(" · ") : (agg.configurations[0] && !agg.configurations[0].isUnknown ? agg.configurations[0].label : "");
   const decorate = (node, stat) => {
     if (stat.total !== null && stat.availableChunks < agg.totalChunks) node.append(element("small", "", I18N.coincPartialTotal));
     const states = Object.keys(stat.states || {});
@@ -1693,18 +1728,25 @@ function renderOverviewDaily() {
     if (states.some(s => ["unverified_calibration", "pending_calibration"].includes(s))) node.append(element("small", "", I18N.coincUnverified));
     if (states.includes("malformed")) node.append(element("small", "", I18N.coincStateMalformed));
   };
+  const allExclUnavailable = [2,3,4].every(n => agg.exclusiveStats[n].total === null);
+  const allExclComplete = agg.totalChunks > 0 && [2,3,4].every(n => agg.exclusiveStats[n].total !== null && agg.exclusiveStats[n].availableChunks === agg.totalChunks && !Object.keys(agg.exclusiveStats[n].states || {}).length);
   for (const n of [2,3,4]) {
     const stat = agg.exclusiveStats[n], card = element("div", "overview-exclusive-card");
     card.dataset.multiplicity = String(n);
-    card.append(element("span", "", t("coincExclusiveFold", {n})), element("strong", "", stat.total === null ? "\u2014" : String(stat.total)),
-      element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    card.append(element("span", "", t("coincExclusiveFold", {n})), element("strong", "", stat.total === null ? "\u2014" : String(stat.total)));
+    if (!allExclUnavailable && !allExclComplete) card.append(element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
     if(stat.total===null) { const value=card.querySelector("strong");value.classList.add("unavailable-value");value.setAttribute("aria-label",I18N.coincStateUnavailable); }
     decorate(card, stat); exclusive.append(card);
   }
+  const allInclUnavailable = !agg.chunksWithAnyAvailable;
+  const allInclComplete = agg.totalChunks > 0 && coinc.mod.ALL_COMBOS.every(c => {
+    const s = agg.comboStats[c];
+    return s.total !== null && s.availableChunks === agg.totalChunks && !Object.keys(s.states || {}).length;
+  });
   for (const combo of coinc.mod.ALL_COMBOS) {
     const stat = agg.comboStats[combo], pair = element("div"); pair.dataset.combo = combo;
-    pair.append(element("dt", "", combo), element("dd", "", stat.total === null ? "\u2014" : String(stat.total)),
-      element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    pair.append(element("dt", "", combo), element("dd", "", stat.total === null ? "\u2014" : String(stat.total)));
+    if (!allInclUnavailable && !allInclComplete) pair.append(element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
     if(stat.total===null) { const value=pair.querySelector("dd");value.classList.add("unavailable-value");value.setAttribute("aria-label",I18N.coincStateUnavailable); }
     decorate(pair, stat); inclusive.append(pair);
   }
@@ -2056,13 +2098,13 @@ function renderCoincidenceDates() {
   $("coinc-prev-day").disabled = !coinc.dailyDate;
   const range = coinc.lastRange;
   $("coinc-selected-heading").textContent = daily
-    ? `${I18N.coincDaily} · ${coinc.dailyDate || "—"} · America/Lima`
-    : `${I18N.coincPeriod} · ${range?.valid ? `${range.startDate} – ${range.endDate}` : "—"} · ${range?.kind === "rolling" ? I18N.coincPeriodRolling : I18N.coincPeriodCalendar}`;
+    ? `${I18N.coincDaily} · ${coinc.dailyDate || "—"}`
+    : `${I18N.coincPeriod} · ${range?.valid ? `${range.startDate} – ${range.endDate}` : "—"}${range?.kind === "rolling" ? ` · ${I18N.coincLast24h}` : ""}`;
   const dates = $("coinc-published-dates");
   dates.replaceChildren();
   for (const date of Object.keys(coinc.calendar?.days || {}).sort()) dates.append(new Option(date, date));
-  $("coinc-date-availability").hidden = !daily || !coinc.calendar;
   const count = coinc.calendar?.days?.[coinc.dailyDate];
+  $("coinc-date-availability").hidden = !daily || !coinc.calendar || count > 0;
   $("coinc-date-availability").textContent = count > 0 ? t("coincPublishedDate", {count}) : I18N.coincNoPublishedDate;
 }
 
@@ -2301,6 +2343,8 @@ function renderCoincidenceView() {
     $("coinc-chart-empty").hidden = true;
     $("coinc-table-empty").hidden = true;
     $("coinc-data-state").hidden = true;
+    $("coinc-config-bar").hidden = true;
+    $("coinc-scientific-detail-note").textContent = "";
     $("coinc-export-csv").disabled = true;
     $("coinc-export-records").disabled = true;
     $("coinc-export-chart").disabled = true;
@@ -2339,8 +2383,9 @@ function renderCoincidenceView() {
     cfgSelect.add(new Option(I18N.coincFilterAbsent, coinc.configFilter));
   }
   cfgSelect.value = coinc.configFilter;
+  $("coinc-config-bar").hidden = agg.configurations.length <= 1 && coinc.configFilter === "all";
 
-  // Mixed / unknown configuration warning banner.
+  // Mixed / unknown configuration warning banner (concise; avoid stacking on unavailable historical datasets).
   const warnParts = [];
   if (agg.filteredMixedConfig) {
     const cfgList = agg.configurations
@@ -2348,37 +2393,49 @@ function renderCoincidenceView() {
       .join(" | ");
     warnParts.push(t("coincMixedWarning", { configs: cfgList }));
   }
-  if (agg.filteredUnknownConfig) {
+  if (agg.filteredUnknownConfig && agg.chunksWithAnyAvailable > 0) {
     warnParts.push(I18N.coincUnknownWarning);
   }
   warning.hidden = !warnParts.length;
   warning.textContent = warnParts.join(" ");
 
-  // Overview stats strip.
+  const detailNotes = [];
+  if (agg.totalChunks > 0 && !agg.chunksWithAnyAvailable) detailNotes.push(I18N.coincNoIndexedCounts);
+  if (agg.filteredUnknownConfig) detailNotes.push(I18N.coincUnknownWarning);
+  $("coinc-scientific-detail-note").textContent = detailNotes.join(" ");
+
+  // Compact coverage strip with explicit spacing/separators.
   const ov = $("coinc-overview");
   ov.replaceChildren();
   const cfgSummary = agg.totalChunks === 0
-    ? "—"
+    ? ""
     : agg.filteredMixedConfig
       ? t("coincMixedBadge", { count: agg.configurations.length })
       : agg.filteredUnknownConfig
         ? I18N.coincConfigUnknown
-        : (agg.configurations.find(c => coinc.configFilter === "all" || c.key === coinc.configFilter)?.label || I18N.coincSingleConfig);
+        : (agg.configurations.find(c => coinc.configFilter === "all" || c.key === coinc.configFilter)?.label || "");
   ov.setAttribute("aria-label", I18N.coincCoverage);
-  const published = element("span", "coinc-coverage-published", `${I18N.coincPublished}: ${agg.periodChunkCount}${coinc.configFilter !== "all" ? ` · ${t("coincFiltered", {count:agg.totalChunks})}` : ""}${coinc.failedDates.length ? ` · ${I18N.coincPartialTotal}` : ""}`);
-  const usable = element("span", "", t("coincCoverageCounts", {avail:agg.chunksWithAnyAvailable, total:agg.totalChunks, incomplete:agg.chunksIncomplete}));
-  const config = element("span", "coinc-coverage-config", t("coincCoverageConfig", {config:cfgSummary}));
-  ov.append(published, usable, config);
+  const pubText = `${t("coincPublishedShort", {count:agg.periodChunkCount})}${coinc.configFilter !== "all" ? ` · ${t("coincFiltered", {count:agg.totalChunks})}` : ""}${coinc.failedDates.length ? ` · ${I18N.coincPartialTotal}` : ""}`;
+  const usableText = agg.chunksWithAnyAvailable === 0
+    ? I18N.coincUsableZeroShort
+    : `${t("coincUsableShort", {avail:agg.chunksWithAnyAvailable})}${agg.chunksIncomplete > 0 ? ` · ${t("coincIncompleteShort", {incomplete:agg.chunksIncomplete})}` : ""}`;
+  const sep = () => { const s = element("span", "coinc-cov-sep", " · "); s.setAttribute("aria-hidden", "true"); return s; };
+  ov.append(element("span", "coinc-coverage-published", pubText), sep(), element("span", "coinc-coverage-usable", usableText));
+  if (cfgSummary) ov.append(sep(), element("span", "coinc-coverage-config", cfgSummary));
   const dataState = $("coinc-data-state");
-  dataState.hidden = false;
   dataState.textContent = !agg.totalChunks ? (agg.periodChunkCount ? I18N.coincFilterAbsent : I18N.coincEmptyNoChunks)
-    : !agg.chunksWithAnyAvailable ? I18N.coincNoIndexedCounts
+    : !agg.chunksWithAnyAvailable ? I18N.coincUnavailableSummary
     : agg.chunksIncomplete || coinc.failedDates.length ? I18N.coincPartialCounts : "";
   dataState.hidden = !dataState.textContent;
 
   // Combination cards grouped into Double, Triple, Quadruple.
   const groupsWrap = $("coinc-combo-groups");
   groupsWrap.replaceChildren();
+  const allInclUnavailable = !agg.chunksWithAnyAvailable;
+  const allInclComplete = agg.totalChunks > 0 && !coinc.failedDates.length && mod.ALL_COMBOS.every(c => {
+    const s = agg.comboStats[c];
+    return s.total !== null && s.availableChunks === agg.totalChunks && !s.unavailableChunks && !s.notAnalyzedChunks && !Object.keys(s.states || {}).length;
+  });
   const groupDefs = [
     [I18N.coincGroupDouble, mod.DOUBLE_COMBOS],
     [I18N.coincGroupTriple, mod.TRIPLE_COMBOS],
@@ -2400,17 +2457,21 @@ function renderCoincidenceView() {
       const head = element("div", "coinc-combo-head");
       head.append(element("span", "coinc-combo-name", combo));
       const totalEl = element("span", `coinc-combo-total${st.total === null ? " unavail" : ""}`,
-        st.total === null ? "—" : String(st.total));
-      const metaEl = element("span", "coinc-combo-meta",
-        `${t("coincChunksHit", { count: st.matchingChunks })} · ${t("coincAvailCov", { avail: st.availableChunks, total: agg.totalChunks })}`);
-      btn.append(head, totalEl, metaEl);
-      if (st.total === null) btn.append(element("span", "coinc-combo-cov", I18N.coincStateUnavailable));
-      appendCoincidenceResultNotes(btn, st, agg);
-      if (st.unavailableChunks > 0 || st.notAnalyzedChunks > 0) {
-        const covParts = [];
-        if (st.unavailableChunks > 0) covParts.push(t("coincUnavailCov", { unavail: st.unavailableChunks }));
-        if (st.notAnalyzedChunks > 0) covParts.push(t("coincNotAnalyzedCov", { na: st.notAnalyzedChunks }));
-        btn.append(element("span", "coinc-combo-cov", covParts.join(" · ")));
+        st.total === null ? "\u2014" : String(st.total));
+      if (st.total === null) totalEl.setAttribute("aria-label", I18N.coincStateUnavailable);
+      btn.append(head, totalEl);
+      if (!allInclUnavailable && !allInclComplete) {
+        btn.append(element("span", "coinc-combo-meta", t("coincAvailCov", { avail: st.availableChunks, total: agg.totalChunks })));
+      }
+      if (!allInclUnavailable) {
+        if (st.total === null) btn.append(element("span", "coinc-combo-cov", I18N.coincStateUnavailable));
+        appendCoincidenceResultNotes(btn, st, agg);
+        if (st.unavailableChunks > 0 || st.notAnalyzedChunks > 0) {
+          const covParts = [];
+          if (st.unavailableChunks > 0) covParts.push(t("coincUnavailCov", { unavail: st.unavailableChunks }));
+          if (st.notAnalyzedChunks > 0) covParts.push(t("coincNotAnalyzedCov", { na: st.notAnalyzedChunks }));
+          btn.append(element("span", "coinc-combo-cov", covParts.join(" · ")));
+        }
       }
       grid.append(btn);
     }
@@ -2420,14 +2481,22 @@ function renderCoincidenceView() {
 
   const exclusive = $("coinc-exclusive-totals");
   exclusive.replaceChildren();
+  const allExclUnavailable = [2, 3, 4].every(n => agg.exclusiveStats[n].total === null);
+  const allExclComplete = agg.totalChunks > 0 && !coinc.failedDates.length && [2, 3, 4].every(n => {
+    const s = agg.exclusiveStats[n];
+    return s.total !== null && s.availableChunks === agg.totalChunks && !Object.keys(s.states || {}).length;
+  });
   for (const n of [2, 3, 4]) {
     const st = agg.exclusiveStats[n];
     const card = element("div", "coinc-exclusive-card");
     card.dataset.multiplicity = String(n);
-    card.append(element("span", "coinc-combo-name", t("coincExclusiveFold", {n})),
-      element("strong", "coinc-combo-total", st.total === null ? I18N.coincStateUnavailable : String(st.total)),
-      element("span", "coinc-combo-meta", t("coincAvailCov", {avail:st.availableChunks, total:agg.totalChunks})));
-    appendCoincidenceResultNotes(card, st, agg);
+    const totalNode = element("strong", `coinc-combo-total${st.total === null ? " unavail" : ""}`, st.total === null ? "\u2014" : String(st.total));
+    if (st.total === null) totalNode.setAttribute("aria-label", I18N.coincStateUnavailable);
+    card.append(element("span", "coinc-combo-name", t("coincExclusiveFold", {n})), totalNode);
+    if (!allExclUnavailable && !allExclComplete) {
+      card.append(element("span", "coinc-combo-meta", t("coincAvailCov", {avail:st.availableChunks, total:agg.totalChunks})));
+    }
+    if (!allExclUnavailable) appendCoincidenceResultNotes(card, st, agg);
     exclusive.append(card);
   }
 
@@ -2455,7 +2524,7 @@ function renderCoincidenceView() {
     emptyEl.hidden = false;
     emptyEl.textContent = agg.totalChunks === 0
       ? I18N.coincEmptyNoChunks
-      : !agg.chunksWithAnyAvailable ? I18N.coincNoIndexedCounts
+      : !agg.chunksWithAnyAvailable ? I18N.coincUnavailableSummary
       : t("coincEmptyZeroEvents", { count: agg.totalChunks });
     return;
   }
@@ -2541,8 +2610,8 @@ function renderCoincidenceChart(agg) {
   coinc.chartSeries=list;
   const resolution=list[0]?.granularity || "chunk";
   const unit=resolution==="chunk"?I18N.coincGranChunk:resolution==="hour"?I18N.coincGranHour:I18N.coincGranDay;
-  $("coinc-chart-title").textContent=`${I18N.coincidenceCounts} | ${ids.map(statisticalSeriesLabel).join(", ")}`;
-  $("coinc-chart-subtitle").textContent=`${unit} | ${I18N.chartTimePolicy}${coinc.seriesType==="exclusive" ? ` | ${I18N.exclusivePlotNote}` : ""}`;
+  $("coinc-chart-title").textContent=`${I18N.coincidenceCounts} · ${ids.map(statisticalSeriesLabel).join(", ")}`;
+  $("coinc-chart-subtitle").textContent=`${unit} · America/Lima${coinc.seriesType==="exclusive" ? ` · ${I18N.exclusivePlotNote}` : ""}`;
   const timestampWarning=$("coinc-timestamp-warning");
   timestampWarning.hidden=!agg.timestampConflicts&&!agg.invalidTimestampRecords;
   timestampWarning.textContent=t("timestampWarning",{conflicts:agg.timestampConflicts,invalid:agg.invalidTimestampRecords});

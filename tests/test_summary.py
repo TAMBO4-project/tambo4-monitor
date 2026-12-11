@@ -238,7 +238,8 @@ class DailyPeriodSummaryTests(unittest.TestCase):
             self.assertEqual(await ev('[coinc.lastAgg.totalChunks,coinc.lastAgg.chunksWithAnyAvailable]'),[66,0])
             self.assertEqual(await ev('Object.values(coinc.lastAgg.comboStats).map(s=>s.total)'),[None]*11)
             self.assertEqual(await ev('Object.values(coinc.lastAgg.exclusiveStats).map(s=>s.total)'),[None]*3)
-            self.assertIn('indexed coincidence counts are unavailable',await ev('document.getElementById("coinc-data-state").textContent'))
+            self.assertIn('unavailable',await ev('document.getElementById("coinc-data-state").textContent'))
+            self.assertIn('indexed coincidence counts are unavailable',await ev('document.getElementById("coinc-scientific-detail-note").textContent'))
             self.assertFalse(any(r.endswith('/manifest.json') for r in self.requests))
             # All-index failure has an error state, not an apparently confirmed empty date.
             self.failed_dates.add('2026-12-09')
