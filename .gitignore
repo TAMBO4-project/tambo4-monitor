@@ -22,6 +22,17 @@ data/*/cache/
 /modules/
 /tambo_monitor/
 /tests/
+# Keep the isolated frontend browser regression; acquisition tests remain local.
+!/tests/
+/tests/*
+!/tests/test_navigation.py
+!/tests/test_summary.py
+!/tests/test_analysis.py
+!/tests/test_overview.py
+!/tests/test_statistics.py
+!/tests/test_design.py
+!/tests/test_motion.py
+!/tests/test_ui8.py
 /requirements.txt
 /.qa/
 

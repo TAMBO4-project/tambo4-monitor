@@ -1,6 +1,73 @@
 /* All dashboard UI copy lives here, including dynamic labels and accessibility text. */
 const i18n = {
 EN: {
+  desktopNotice: "Optimized for desktop viewing.",
+  detailsLabel: "Details", advancedStatistics: "Advanced statistics", exclusiveEvents: "Exclusive events", scientificDetails: "Scientific details",
+  coincExclusiveShortNote: "Non-overlapping events classified separately by total detector multiplicity (independent of the combination counts above).",
+  coincSelectHint: "Select a combination to inspect its chart and matching chunks.",
+  coincUnavailableSummary: "Coincidence totals are unavailable for this dataset.",
+  coincPublishedShort: "{count} published chunks", coincUsableShort: "{avail} usable", coincUsableZeroShort: "0 usable counts", coincIncompleteShort: "{incomplete} incomplete",
+  exportData: "Export", exportAvailability: "Legacy CSV supports inclusive series only. Chunk records follow table filters; chart data includes every selected bucket.",
+  aggregationPolicy: "Aggregation policy", availabilityGuide: "Availability and chart scope", coincTableTitleLabel: "Matching chunk records",
+  metricTotal: "Total", metricMaximum: "Maximum", metricMean: "Mean / valid bucket", metricCoverage: "Chunk coverage", validBucketCount: "{n} valid buckets · {unit}",
+  metricCoverageDetail: "{available} usable · {unavailable} unavailable",
+  legendZero: "Confirmed zero", legendMissing: "No records", legendUnavailable: "Unavailable", legendTiming: "Invalid timing", legendCalibration: "Calibration unverified", legendPartial: "Partial",
+  statisticalSeries: "Statistical series", statisticalMetric: "Metric", coincidenceCounts: "Coincidence counts", timeResolution: "Time resolution",
+  exclusiveTwo: "Exclusive 2-fold", exclusiveThree: "Exclusive 3-fold", exclusiveFour: "Exclusive 4-fold",
+  rateUnavailable: "Rate unavailable", rateUnavailableReason: "Authoritative combination-specific valid-exposure intervals are not indexed. Rate is unavailable; nominal acquisition duration is not valid exposure.",
+  exportChunkRecords: "Export chunk records", exportChartData: "Export chart data", legacyInclusiveCsv: "Legacy CSV format",
+  showUnavailableRecords: "Show unavailable records", inspectDataset: "Inspect dataset",
+  exclusivePlotNote: "No exclusive-specific plot is assumed. Inspection opens the selected dataset summary where published.",
+  chartScopeNote: "Chart/statistics cover all eligible indexed chunks. Table filters do not change chart totals. Dense charts scroll; window controls expose every bucket.",
+  chartAvailabilityKey: "0: confirmed zero · ×: no indexed records · ?: unavailable · T: invalid timing · C: unverified calibration · dashed outline: partial. Missing records do not confirm detector downtime.",
+  noIndexedRecords: "No indexed records", archiveDataUnavailable: "Archive data unavailable",
+  chartStatistics: "{series}: total {total} · maximum {max} · mean {mean} per valid {unit} bucket · valid buckets {buckets} · usable chunks {avail}, unavailable {unavail}",
+  previousChartWindow: "Previous chart window", nextChartWindow: "Next chart window", chartWindow: "Buckets {first}–{last} of {total}",
+  timestampWarning: "{conflicts} measurement timestamps conflict with chunk IDs; indexed timestamps take priority. {invalid} invalid timestamp records excluded. Detailed CSV preserves source fields.",
+  timestampIdConflict: "ID/time discrepancy", sourceMeasurementTime: "Source measurement timestamp",
+  chartPointDetail: "{time} · {series} · count {count} · valid {avail}/{total} chunks · unavailable {unavail} · {quality}",
+  clearTimeFilter: "Clear time filter", chartTimePolicy: "America/Lima · full chunks assigned by measurement start",
+  experimentOverview: "Experiment overview", acquisitionStatus: "Acquisition status", overviewDetectors: "Detector status",
+  latestAnalyzed: "Latest analyzed dataset", todayCoincidences: "Today's coincidences",
+  openLatestAnalysis: "Open latest analysis", viewTodaySummary: "View today's summary",
+  telemetryFresh: "Telemetry fresh", telemetryStale: "Telemetry outdated", telemetryUnavailable: "Telemetry unavailable",
+  telemetryTimestamp: "Last update: {time}", lastConfirmed: "Last reported acquisition: {state}",
+  detectorTelemetryScope: "Reported channel states; coincidence counts and temperature do not determine detector health.",
+  publicationTime: "Publication time", analysisCompleted: "Analysis completed", overviewVerified: "Verified", overviewUnverified: "Unverified", overviewInvalid: "Invalid",
+  overviewInclusiveNote: "Inclusive combinations overlap; do not sum them as unique physical events. Exclusive multiplicities are recorded independently.",
+  overviewTemperatureScope: "Published sensor series at recorded timestamps (America/Lima), independent of the selected analysis dataset. The latest reading is not proof of a live sensor.",
+  temperatureReadingTime: "Last published reading: {time}", overviewArchiveChecked: "Archive index fetched: {time}",
+  overviewArchiveUnknown: "Archive freshness unavailable", overviewTodayDate: "{date} · America/Lima",
+  overviewArchiveError: "Today's archive index is unavailable. Automatic checks retry within 2 minutes; open today's summary to refresh explicitly.",
+  overviewNoObservedDataset: "Observed acquisition dataset is not specified in this telemetry.", overviewPartialTiming: "Partially invalid timing",
+  dataset: "Dataset", datasetSource: "Dataset source", analysisControls: "Chunk analysis controls",
+  latestChunk: "Latest chunk", recentChunks: "Recent chunks", selectDate: "Select date",
+  followingLatest: "Follows the most recently published analyzed dataset.", recentWindow: "Published analyzed chunks in the existing 24-hour history window. Your selection stays fixed.",
+  analysisMode: "Analysis mode", detectorAnalysis: "Detector analysis", detectorCombination: "Detector combination",
+  visualization: "Visualization", showLayout: "Show detector layout", scientificMetadata: "Scientific metadata",
+  viewDailySummary: "View daily coincidence summary", selectedCombination: "Selected combination: {panels} · {kind}",
+  datasetSummaryScope: "Summary of the selected published dataset and its documented analysis window. Some publications combine independently analyzed chunks. This is separate from the Daily/Period Coincidence Summary.",
+  plotSizeNote: "Embedded files may have fixed dimensions. Open the full plot for more space.",
+  chunkId: "Chunk ID", measurementTime: "Measurement start (America/Lima)", nominalDuration: "Configured acquisition duration (s)", measuredDuration: "Actual measured duration (s)",
+  algorithmRevision: "Scientific algorithm revision", analyzerVersion: "Analyzer version", coincidenceWindow: "Coincidence window (±ns)", timingQuality: "Timing quality", calibrationStatus: "Calibration status", availableChannels: "Available detector channels",
+  revisionUnknown: "Scientific revision not recorded; corrected scientific status is unverified.", legacyResult: "Legacy analysis", recordedRevision: "Recorded scientific revision: {revision}",
+  resultCount: "Published count: {count}", resultZero: "Published count: 0 (valid zero)", resultUnavailable: "Scientific result unavailable", resultReady: "Published plot available", publication: "Publication", baselineSettings: "Baseline settings",
+  coincDaily: "Daily", coincPeriod: "Period", coincSummaryMode: "Summary mode",
+  coincDate: "Lima date", coincPrevDay: "Previous day", coincNextDay: "Next day",
+  coincInclusive: "Inclusive coincidences", coincExclusive: "Exclusive multiplicity",
+  coincExclusiveFold: "Exclusive {n}-fold events",
+  coincExclusiveNote: "Separate indexed event multiplicities; never derived by subtracting inclusive counts. Missing values remain unavailable.",
+  coincCoverage: "Data coverage", coincPublished: "Published analyzed chunks",
+  coincPartialTotal: "Partial total", coincMixedTotal: "Mixed configurations · exploratory total",
+  coincUnknownTotal: "Unknown / incomplete provenance",
+  coincNoIndexedCounts: "Published chunks exist, but indexed coincidence counts are unavailable. Totals cannot be recovered from the archive index; missing values are not zero.",
+  coincPartialCounts: "Only available counts contribute. Coverage is partial; totals do not represent all published chunks.",
+  coincPublishedDate: "Published archive entries: {count}", coincNoPublishedDate: "No published archive entries for this date.",
+  coincUnverified: "Unverified calibration", coincInvalidTiming: "Invalid timing",
+  coincCoverageCounts: "{avail}/{total} chunks with usable counts · {incomplete} incomplete",
+  coincCoverageConfig: "Scientific configuration: {config}",
+  coincFilterAbsent: "Selected configuration (no matching chunks)", coincFiltered: "{count} in selected configuration",
+  overviewPage: "Overview", analysisPage: "Chunk Analysis", primaryNavigation: "Primary navigation", latestAnalysis: "Latest chunk analysis",
   archiveVersion: "Analysis version",
   archiveAnalyzer: "TAMBO-4 Analyzer",
   archiveLegacy: "Original Monitor",
@@ -52,7 +119,7 @@ EN: {
   language: "Language",
   running: "Running", waiting: "Waiting", stopping: "Stopping", stopped: "Stopped", error: "Error", unknown: "Unknown",
   availablePlots: "{count} available plots",
-  summaryView: "Summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
+  summaryView: "Dataset summary", chunkMerged: "Chunk-wide coincidence plots", unprocessedSet: "This combination was not analyzed for this dataset.",
   coincidenceSummary: "Coincidence Summary",
   coincTitle: "Coincidence summary & event search",
   coincPeriodLabel: "Period selection",
@@ -147,7 +214,9 @@ EN: {
   statusUnknownClockSkew: "Status unknown · invalid observation timestamp",
   lastObservedAt: "Observed {time}",
   plotNames: {
-    coincidence_totals: "Coincidence totals", coincidences_by_chunk: "Coincidences by chunk", adc_peak: "ADC peak", charge: "Charge", waveforms: "Waveforms", time_difference: "Time difference",
+    coincidence_totals: "Coincidence totals", coincidences_by_chunk: "Coincidences by chunk",
+    event_counts_time: "Event counts over time", coincidence_time: "Coincidence counts over time", baseline: "Baseline estimation",
+    adc_peak: "ADC peak", charge: "Charge distribution", waveforms: "Waveforms", time_difference: "Time difference",
     "04_baseline_estimation": "Baseline", "05_plot_coincidences": "Coincident pulses",
     "08_adc_peak_histogram": "ADC peak", "09_charge_calculation": "Charge calculation",
     "10_charge_histogram": "Charge histogram", "10_charge_histogram_individual": "Individual charge",
@@ -172,6 +241,73 @@ EN: {
   }
 },
 KO: {
+  desktopNotice: "데스크톱 환경에 최적화되어 있습니다.",
+  detailsLabel: "상세 정보", advancedStatistics: "고급 통계", exclusiveEvents: "배타적 이벤트", scientificDetails: "과학적 세부 정보",
+  coincExclusiveShortNote: "전체 검출기 다중도별로 중복 없이 별도 분류된 이벤트 수입니다(위의 조합별 집계와는 독립적입니다).",
+  coincSelectHint: "조합을 선택하면 해당 시간 추이 차트와 청크 목록을 확인할 수 있습니다.",
+  coincUnavailableSummary: "이 데이터셋에서는 동시사건 합계를 표시할 수 없습니다.",
+  coincPublishedShort: "게시된 청크 {count}개", coincUsableShort: "{avail}개 집계 가능", coincUsableZeroShort: "집계 가능 0건", coincIncompleteShort: "{incomplete}개 불완전",
+  exportData: "내보내기", exportAvailability: "기존 CSV는 포함 계열만 지원합니다. 청크 기록은 표 필터를 따르며 차트 데이터에는 선택한 모든 버킷이 포함됩니다.",
+  aggregationPolicy: "집계 기준", availabilityGuide: "가용 상태 및 차트 범위", coincTableTitleLabel: "집계 대상 청크 기록",
+  metricTotal: "합계", metricMaximum: "최댓값", metricMean: "유효 버킷당 평균", metricCoverage: "청크 가용 범위", validBucketCount: "유효 버킷 {n}개 · {unit}",
+  metricCoverageDetail: "사용 가능 {available} · 확인 불가 {unavailable}",
+  legendZero: "확인된 0건", legendMissing: "기록 없음", legendUnavailable: "확인 불가", legendTiming: "타이밍 무효", legendCalibration: "보정 미검증", legendPartial: "부분 집계",
+  statisticalSeries: "통계 계열", statisticalMetric: "지표", coincidenceCounts: "동시사건 수", timeResolution: "시간 단위",
+  exclusiveTwo: "배타적 2중", exclusiveThree: "배타적 3중", exclusiveFour: "배타적 4중",
+  rateUnavailable: "Rate 계산 불가", rateUnavailableReason: "조합별 유효 노출 구간이 인덱스에 없어 Rate를 계산할 수 없습니다. 설정된 취득시간은 유효 노출시간이 아닙니다.",
+  exportChunkRecords: "청크 기록 내보내기", exportChartData: "차트 데이터 내보내기", legacyInclusiveCsv: "기존 CSV 형식",
+  showUnavailableRecords: "확인 불가 기록 표시", inspectDataset: "데이터셋 확인",
+  exclusivePlotNote: "배타적 전용 플롯이 있다고 가정하지 않습니다. 해당 데이터셋의 요약이 게시된 경우 이를 엽니다.",
+  chartScopeNote: "차트와 통계는 집계 대상 인덱스 청크 전체를 표시합니다. 표 필터는 차트 합계를 바꾸지 않습니다. 밀집한 차트는 스크롤과 구간 이동으로 모든 버킷을 확인할 수 있습니다.",
+  chartAvailabilityKey: "0: 유효한 0건 · ×: 인덱스 기록 없음 · ?: 확인 불가 · T: 타이밍 무효 · C: 보정 미검증 · 점선 테두리: 부분 집계. 기록 누락만으로 검출기 중단을 판정하지 않습니다.",
+  noIndexedRecords: "인덱스 기록 없음", archiveDataUnavailable: "Archive 데이터 확인 불가",
+  chartStatistics: "{series}: 합계 {total} · 최댓값 {max} · 유효한 {unit} 버킷당 평균 {mean} · 유효 버킷 {buckets}개 · 사용 가능 청크 {avail}, 확인 불가 {unavail}",
+  previousChartWindow: "이전 차트 구간", nextChartWindow: "다음 차트 구간", chartWindow: "전체 {total}개 중 {first}–{last}번 버킷",
+  timestampWarning: "청크 ID와 측정 시각 불일치 {conflicts}건은 인덱스 시각을 우선합니다. 유효하지 않은 시각 {invalid}건은 제외했습니다. 상세 CSV에 원본 정보를 보존합니다.",
+  timestampIdConflict: "ID/시각 불일치", sourceMeasurementTime: "원본 측정 시각",
+  chartPointDetail: "{time} · {series} · 횟수 {count} · 유효 청크 {avail}/{total} · 확인 불가 {unavail} · {quality}",
+  clearTimeFilter: "시간 필터 해제", chartTimePolicy: "America/Lima · 측정 시작 시각에 청크 전체 배정",
+  experimentOverview: "실험 현황", acquisitionStatus: "데이터 수집 상태", overviewDetectors: "검출기 상태",
+  latestAnalyzed: "최신 분석 데이터", todayCoincidences: "오늘의 동시사건",
+  openLatestAnalysis: "최신 분석 보기", viewTodaySummary: "오늘의 통계 보기",
+  telemetryFresh: "상태 정보 최신", telemetryStale: "상태 정보 오래됨", telemetryUnavailable: "상태 정보 확인 불가",
+  telemetryTimestamp: "마지막 갱신: {time}", lastConfirmed: "마지막 기록된 수집 상태: {state}",
+  detectorTelemetryScope: "게시된 채널 상태입니다. 동시사건 수나 온도만으로 검출기 하드웨어 상태를 판정하지 않습니다.",
+  publicationTime: "게시 시각", analysisCompleted: "분석 완료 시각", overviewVerified: "검증됨", overviewUnverified: "미검증", overviewInvalid: "유효하지 않음",
+  overviewInclusiveNote: "포함 조합은 서로 겹치므로 고유 물리 이벤트 수로 합산하지 않습니다. 배타적 다중도는 별도로 기록된 값입니다.",
+  overviewTemperatureScope: "게시된 센서 시계열과 기록 시각(America/Lima)입니다. 선택한 분석 데이터셋과 별개이며 최근 값만으로 센서의 실시간 동작을 확인할 수 없습니다.",
+  temperatureReadingTime: "최근 게시된 측정값 시각: {time}", overviewArchiveChecked: "Archive 인덱스 조회: {time}",
+  overviewArchiveUnknown: "Archive 갱신 시각 확인 불가", overviewTodayDate: "{date} · America/Lima",
+  overviewArchiveError: "오늘의 archive 인덱스를 읽을 수 없습니다. 2분 이내 자동 재시도하거나 오늘의 통계에서 새로고침하세요.",
+  overviewNoObservedDataset: "이 상태 정보에는 현재 수집 데이터셋이 명시되지 않았습니다.", overviewPartialTiming: "일부 타이밍 유효하지 않음",
+  dataset: "데이터셋", datasetSource: "데이터셋 출처", analysisControls: "청크 분석 조작",
+  latestChunk: "최신 청크", recentChunks: "최근 청크", selectDate: "날짜 선택",
+  followingLatest: "가장 최근 게시된 분석 데이터셋을 자동으로 따라갑니다.", recentWindow: "기존 24시간 이력에 게시된 분석 청크입니다. 선택한 청크는 유지됩니다.",
+  analysisMode: "분석 모드", detectorAnalysis: "검출기 분석", detectorCombination: "검출기 조합",
+  visualization: "그래프 종류", showLayout: "검출기 배치도 보기", scientificMetadata: "과학적 메타데이터",
+  viewDailySummary: "해당 날짜 통계 보기", selectedCombination: "선택 조합: {panels} · {kind}",
+  datasetSummaryScope: "선택한 게시 데이터셋과 그 분석 구간의 요약입니다. 일부 게시본은 독립 분석된 여러 청크를 합산합니다. 일별·기간별 동시사건 통계와는 별개입니다.",
+  plotSizeNote: "내장 그래프의 크기가 고정되어 있을 수 있습니다. 전체 그래프 열기로 더 넓게 확인하세요.",
+  chunkId: "청크 ID", measurementTime: "측정 시작 (America/Lima)", nominalDuration: "설정된 취득 시간 (초)", measuredDuration: "실제 측정 시간 (초)",
+  algorithmRevision: "과학 알고리즘 리비전", analyzerVersion: "분석기 버전", coincidenceWindow: "동시사건 창 (±ns)", timingQuality: "타이밍 품질", calibrationStatus: "보정 상태", availableChannels: "사용 가능한 검출기 채널",
+  revisionUnknown: "과학 리비전 기록이 없어 보정된 과학 결과인지 확인할 수 없습니다.", legacyResult: "기존 분석 결과", recordedRevision: "기록된 과학 리비전: {revision}",
+  resultCount: "게시된 동시사건 수: {count}", resultZero: "게시된 동시사건 수: 0 (유효한 0건)", resultUnavailable: "과학적 결과 확인 불가", resultReady: "게시된 그래프 사용 가능", publication: "게시본", baselineSettings: "기저선 설정",
+  coincDaily: "일별", coincPeriod: "기간별", coincSummaryMode: "통계 모드",
+  coincDate: "리마 날짜", coincPrevDay: "이전 날짜", coincNextDay: "다음 날짜",
+  coincInclusive: "포함 동시사건", coincExclusive: "배타적 다중도",
+  coincExclusiveFold: "배타적 {n}중 이벤트",
+  coincExclusiveNote: "인덱스에 기록된 배타적 이벤트 수를 별도로 집계합니다. 포함 동시사건을 빼서 추정하지 않으며 누락값은 확인 불가로 표시합니다.",
+  coincCoverage: "데이터 가용 범위", coincPublished: "게시된 분석 완료 청크",
+  coincPartialTotal: "부분 합계", coincMixedTotal: "혼합 설정 · 탐색용 합계",
+  coincUnknownTotal: "출처 정보 미상 / 불완전",
+  coincNoIndexedCounts: "게시된 청크는 있지만 인덱스에 집계 가능한 동시사건 수가 없습니다. 누락값은 0이 아니며 인덱스만으로 합계를 복원할 수 없습니다.",
+  coincPartialCounts: "사용 가능한 값만 합산했습니다. 가용 범위가 불완전하므로 전체 게시 청크의 합계가 아닙니다.",
+  coincPublishedDate: "게시된 archive 항목: {count}개", coincNoPublishedDate: "이 날짜에 게시된 archive 항목이 없습니다.",
+  coincUnverified: "보정 미검증", coincInvalidTiming: "유효하지 않은 타이밍",
+  coincCoverageCounts: "집계 가능 {avail}/{total}청크 · 불완전 {incomplete}청크",
+  coincCoverageConfig: "과학적 분석 설정: {config}",
+  coincFilterAbsent: "선택한 설정 (해당 청크 없음)", coincFiltered: "선택한 설정 {count}청크",
+  overviewPage: "개요", analysisPage: "청크 분석", primaryNavigation: "주 탐색", latestAnalysis: "최신 청크 분석",
   archiveVersion: "분석 버전",
   archiveAnalyzer: "TAMBO-4 Analyzer",
   archiveLegacy: "기존 모니터",
@@ -222,7 +358,7 @@ KO: {
   useDarkMode: "다크 모드로 전환", useLightMode: "라이트 모드로 전환", language: "언어",
   running: "실행 중", waiting: "대기 중", stopping: "종료 중", stopped: "중지됨", error: "오류", unknown: "알 수 없음",
   availablePlots: "그래프 {count}개",
-  summaryView: "요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
+  summaryView: "데이터셋 요약", chunkMerged: "청크 전체에서 계산한 coincidence 그래프", unprocessedSet: "이 데이터셋에서는 이 패널 조합을 분석하지 않았습니다.",
   coincidenceSummary: "동시검출 요약",
   coincTitle: "동시검출 요약 및 청크 검색",
   coincPeriodLabel: "기간 선택",
@@ -317,7 +453,9 @@ KO: {
   statusUnknownClockSkew: "상태 알 수 없음 · 관측 시각 오류",
   lastObservedAt: "관측 시각: {time}",
   plotNames: {
-    coincidence_totals: "Coincidence 합계", coincidences_by_chunk: "청크별 coincidence", adc_peak: "ADC 피크", charge: "전하", waveforms: "파형", time_difference: "시간 차이",
+    coincidence_totals: "Coincidence 합계", coincidences_by_chunk: "청크별 coincidence",
+    event_counts_time: "시간별 이벤트 수", coincidence_time: "시간별 동시사건 수", baseline: "기저선 추정",
+    adc_peak: "ADC 피크", charge: "전하 분포", waveforms: "파형", time_difference: "시간 차이",
     "04_baseline_estimation": "기저선", "05_plot_coincidences": "동시 검출 펄스",
     "08_adc_peak_histogram": "ADC 피크", "09_charge_calculation": "전하 계산",
     "10_charge_histogram": "전하 히스토그램", "10_charge_histogram_individual": "개별 전하",
@@ -342,6 +480,73 @@ KO: {
   }
 },
 ES: {
+  desktopNotice: "Optimizado para computadoras de escritorio.",
+  detailsLabel: "Detalles", advancedStatistics: "Estadísticas avanzadas", exclusiveEvents: "Eventos exclusivos", scientificDetails: "Detalles científicos",
+  coincExclusiveShortNote: "Eventos sin superposición clasificados por multiplicidad total de detectores (independientes de los conteos por combinación).",
+  coincSelectHint: "Seleccione una combinación para ver su gráfico y bloques coincidentes.",
+  coincUnavailableSummary: "Los totales de coincidencias no están disponibles para este conjunto de datos.",
+  coincPublishedShort: "{count} bloques publicados", coincUsableShort: "{avail} utilizables", coincUsableZeroShort: "0 conteos utilizables", coincIncompleteShort: "{incomplete} incompletos",
+  exportData: "Exportar", exportAvailability: "El formato CSV anterior solo admite series inclusivas. Los registros siguen los filtros de tabla; el gráfico incluye todos los intervalos seleccionados.",
+  aggregationPolicy: "Criterio de agregación", availabilityGuide: "Disponibilidad y alcance del gráfico", coincTableTitleLabel: "Registros de bloques coincidentes",
+  metricTotal: "Total", metricMaximum: "Máximo", metricMean: "Media / intervalo válido", metricCoverage: "Cobertura de bloques", validBucketCount: "{n} intervalos válidos · {unit}",
+  metricCoverageDetail: "{available} utilizables · {unavailable} no disponibles",
+  legendZero: "Cero confirmado", legendMissing: "Sin registros", legendUnavailable: "No disponible", legendTiming: "Tiempo no válido", legendCalibration: "Calibración sin verificar", legendPartial: "Parcial",
+  statisticalSeries: "Serie estadística", statisticalMetric: "Métrica", coincidenceCounts: "Conteos de coincidencias", timeResolution: "Resolución temporal",
+  exclusiveTwo: "Exclusiva de multiplicidad 2", exclusiveThree: "Exclusiva de multiplicidad 3", exclusiveFour: "Exclusiva de multiplicidad 4",
+  rateUnavailable: "Tasa no disponible", rateUnavailableReason: "El índice no incluye intervalos válidos de exposición por combinación. La duración nominal de adquisición no es exposición válida; no se calcula una tasa.",
+  exportChunkRecords: "Exportar registros de bloques", exportChartData: "Exportar datos del gráfico", legacyInclusiveCsv: "Formato CSV anterior",
+  showUnavailableRecords: "Mostrar registros no disponibles", inspectDataset: "Inspeccionar conjunto",
+  exclusivePlotNote: "No se supone que exista un gráfico exclusivo. La inspección abre el resumen del conjunto cuando está publicado.",
+  chartScopeNote: "El gráfico y las estadísticas incluyen todos los bloques indexados elegibles. Los filtros de tabla no cambian los totales del gráfico. Use desplazamiento y ventanas para inspeccionar todos los intervalos.",
+  chartAvailabilityKey: "0: cero confirmado · ×: sin registros · ?: no disponible · T: temporización no válida · C: calibración sin verificar · borde discontinuo: parcial. La ausencia de registros no confirma una interrupción del detector.",
+  noIndexedRecords: "Sin registros indexados", archiveDataUnavailable: "Datos de archivo no disponibles",
+  chartStatistics: "{series}: total {total} · máximo {max} · media {mean} por intervalo válido ({unit}) · intervalos válidos {buckets} · bloques utilizables {avail}, no disponibles {unavail}",
+  previousChartWindow: "Ventana anterior", nextChartWindow: "Ventana siguiente", chartWindow: "Intervalos {first}–{last} de {total}",
+  timestampWarning: "{conflicts} marcas de medición difieren del ID; se prioriza la marca indexada. Se excluyeron {invalid} registros con hora no válida. El CSV detallado conserva los campos originales.",
+  timestampIdConflict: "Discrepancia ID/hora", sourceMeasurementTime: "Marca de medición original",
+  chartPointDetail: "{time} · {series} · conteo {count} · bloques válidos {avail}/{total} · no disponibles {unavail} · {quality}",
+  clearTimeFilter: "Quitar filtro temporal", chartTimePolicy: "America/Lima · bloques completos asignados por inicio de medición",
+  experimentOverview: "Estado del experimento", acquisitionStatus: "Estado de adquisición", overviewDetectors: "Estado de detectores",
+  latestAnalyzed: "Último conjunto analizado", todayCoincidences: "Coincidencias de hoy",
+  openLatestAnalysis: "Ver último análisis", viewTodaySummary: "Ver resumen de hoy",
+  telemetryFresh: "Telemetría reciente", telemetryStale: "Telemetría desactualizada", telemetryUnavailable: "Telemetría no disponible",
+  telemetryTimestamp: "Última actualización: {time}", lastConfirmed: "Último estado registrado: {state}",
+  detectorTelemetryScope: "Estados de canales publicados; los conteos de coincidencias y la temperatura no determinan la salud del hardware.",
+  publicationTime: "Hora de publicación", analysisCompleted: "Análisis finalizado", overviewVerified: "Verificado", overviewUnverified: "Sin verificar", overviewInvalid: "No válido",
+  overviewInclusiveNote: "Las combinaciones inclusivas se superponen; no las sume como eventos físicos únicos. Las multiplicidades exclusivas se registran por separado.",
+  overviewTemperatureScope: "Serie del sensor publicada con sus marcas de tiempo (America/Lima), independiente del conjunto seleccionado. La última lectura no confirma que el sensor esté activo.",
+  temperatureReadingTime: "Última lectura publicada: {time}", overviewArchiveChecked: "Índice consultado: {time}",
+  overviewArchiveUnknown: "Actualización del archivo desconocida", overviewTodayDate: "{date} · America/Lima",
+  overviewArchiveError: "El índice de hoy no está disponible. Se reintentará en 2 minutos; abra el resumen de hoy para actualizarlo manualmente.",
+  overviewNoObservedDataset: "Esta telemetría no especifica el conjunto en adquisición.", overviewPartialTiming: "Temporización parcialmente no válida",
+  dataset: "Conjunto de datos", datasetSource: "Origen del conjunto de datos", analysisControls: "Controles de análisis por bloque",
+  latestChunk: "Último bloque", recentChunks: "Bloques recientes", selectDate: "Seleccionar fecha",
+  followingLatest: "Sigue el conjunto analizado publicado más reciente.", recentWindow: "Bloques analizados publicados en el historial existente de 24 horas. La selección permanece fija.",
+  analysisMode: "Modo de análisis", detectorAnalysis: "Análisis de detectores", detectorCombination: "Combinación de detectores",
+  visualization: "Visualización", showLayout: "Ver disposición de detectores", scientificMetadata: "Metadatos científicos",
+  viewDailySummary: "Ver resumen diario de coincidencias", selectedCombination: "Combinación seleccionada: {panels} · {kind}",
+  datasetSummaryScope: "Resumen del conjunto publicado seleccionado y su intervalo de análisis documentado. Algunas publicaciones combinan bloques analizados de forma independiente. Es distinto del resumen diario o por período.",
+  plotSizeNote: "Los archivos incrustados pueden tener dimensiones fijas. Abra el gráfico completo para disponer de más espacio.",
+  chunkId: "ID del bloque", measurementTime: "Inicio de medición (America/Lima)", nominalDuration: "Duración de adquisición configurada (s)", measuredDuration: "Duración medida real (s)",
+  algorithmRevision: "Revisión del algoritmo científico", analyzerVersion: "Versión del analizador", coincidenceWindow: "Ventana de coincidencia (±ns)", timingQuality: "Calidad temporal", calibrationStatus: "Estado de calibración", availableChannels: "Canales detectores disponibles",
+  revisionUnknown: "Sin revisión científica registrada; no se ha verificado que sean resultados corregidos.", legacyResult: "Análisis anterior", recordedRevision: "Revisión científica registrada: {revision}",
+  resultCount: "Conteo publicado: {count}", resultZero: "Conteo publicado: 0 (cero válido)", resultUnavailable: "Resultado científico no disponible", resultReady: "Gráfico publicado disponible", publication: "Publicación", baselineSettings: "Configuración de línea base",
+  coincDaily: "Diario", coincPeriod: "Período", coincSummaryMode: "Modo de resumen",
+  coincDate: "Fecha de Lima", coincPrevDay: "Día anterior", coincNextDay: "Día siguiente",
+  coincInclusive: "Coincidencias inclusivas", coincExclusive: "Multiplicidad exclusiva",
+  coincExclusiveFold: "Eventos exclusivos de multiplicidad {n}",
+  coincExclusiveNote: "Multiplicidades registradas por separado; nunca se calculan restando conteos inclusivos. Los valores ausentes no están disponibles.",
+  coincCoverage: "Cobertura de datos", coincPublished: "Bloques analizados publicados",
+  coincPartialTotal: "Total parcial", coincMixedTotal: "Configuraciones mixtas · total exploratorio",
+  coincUnknownTotal: "Procedencia desconocida / incompleta",
+  coincNoIndexedCounts: "Hay bloques publicados, pero faltan conteos de coincidencias en el índice. No se pueden recuperar los totales del índice; los valores ausentes no son cero.",
+  coincPartialCounts: "Solo se suman los conteos disponibles. La cobertura es parcial; los totales no representan todos los bloques publicados.",
+  coincPublishedDate: "Entradas de archivo publicadas: {count}", coincNoPublishedDate: "No hay entradas publicadas para esta fecha.",
+  coincUnverified: "Calibración sin verificar", coincInvalidTiming: "Temporización no válida",
+  coincCoverageCounts: "{avail}/{total} bloques con conteos utilizables · {incomplete} incompletos",
+  coincCoverageConfig: "Configuración científica: {config}",
+  coincFilterAbsent: "Configuración seleccionada (sin bloques)", coincFiltered: "{count} en la configuración seleccionada",
+  overviewPage: "Resumen general", analysisPage: "Análisis por bloque", primaryNavigation: "Navegación principal", latestAnalysis: "Análisis del último bloque",
   archiveVersion: "Versión del análisis",
   archiveAnalyzer: "TAMBO-4 Analyzer",
   archiveLegacy: "Monitor original",
@@ -392,7 +597,7 @@ ES: {
   useDarkMode: "Cambiar al modo oscuro", useLightMode: "Cambiar al modo claro", language: "Idioma",
   running: "En ejecución", waiting: "En espera", stopping: "Deteniendo", stopped: "Detenido", error: "Error", unknown: "Desconocido",
   availablePlots: "{count} gráficos disponibles",
-  summaryView: "Resumen", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
+  summaryView: "Resumen del conjunto", chunkMerged: "Gráficos de coincidencias de todo el bloque", unprocessedSet: "Esta combinación no se analizó para este conjunto de datos.",
   coincidenceSummary: "Resumen de coincidencias",
   coincTitle: "Resumen de coincidencias y búsqueda de bloques",
   coincPeriodLabel: "Selección de período",
@@ -487,7 +692,9 @@ ES: {
   statusUnknownClockSkew: "Estado desconocido · marca de tiempo inválida",
   lastObservedAt: "Observado: {time}",
   plotNames: {
-    coincidence_totals: "Total de coincidencias", coincidences_by_chunk: "Coincidencias por bloque", adc_peak: "Pico ADC", charge: "Carga", waveforms: "Formas de onda", time_difference: "Diferencia temporal",
+    coincidence_totals: "Total de coincidencias", coincidences_by_chunk: "Coincidencias por bloque",
+    event_counts_time: "Conteo de eventos en el tiempo", coincidence_time: "Coincidencias en el tiempo", baseline: "Estimación de línea base",
+    adc_peak: "Pico ADC", charge: "Distribución de carga", waveforms: "Formas de onda", time_difference: "Diferencia temporal",
     "04_baseline_estimation": "Línea de base", "05_plot_coincidences": "Pulsos coincidentes",
     "08_adc_peak_histogram": "Pico ADC", "09_charge_calculation": "Cálculo de carga",
     "10_charge_histogram": "Histograma de carga", "10_charge_histogram_individual": "Carga individual",
@@ -530,23 +737,24 @@ const CONFIG = {
   chunkSizeSeconds: 600,
   timezone: "America/Lima",
   dataRoot: "data/",
-  panelColors: { A: "#398a6b", B: "#558cbb", C: "#bd9147", D: "#9475ad" },
+  panelColors: { A: "var(--series-1)", B: "var(--series-2)", C: "var(--series-3)", D: "var(--series-4)" },
   // Style settings for the "Detector array" label on the setup map.
-  arrayViewColor: "#ffffff",
-  arrayViewBackground: "rgba(0, 0, 0, 0.65)",
-  arrayViewFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  arrayViewColor: "var(--map-ink)",
+  arrayViewBackground: "var(--map-bg)",
+  arrayViewFont: "var(--font)",
   // Style settings for the "TAMBO-4 detector positions" caption on the setup map.
-  satelliteCaptionColor: "#ffffff",
-  satelliteCaptionBackground: "rgba(0, 0, 0, 0.65)",
-  satelliteCaptionFont: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+  satelliteCaptionColor: "var(--map-ink)",
+  satelliteCaptionBackground: "var(--map-bg)",
+  satelliteCaptionFont: "var(--font)"
 };
 let language = Object.hasOwn(i18n, document.documentElement.dataset.language) ? document.documentElement.dataset.language : "EN";
 let I18N = i18n[language];
 const locales = {EN:"en-GB", KO:"ko-KR", ES:"es-PE"};
 const $ = (id) => document.getElementById(id);
 const t = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), I18N[key]);
-const state = { selected: new Set(["A"]), mode: "latest", historyId: null, plotId: null,
+const state = { page: "overview", selected: new Set(["A"]), mode: "latest", historyId: null, plotId: null,
   history: { datasets: [] }, status: null, statusError: false, statusMalformed: false, statusAcceptedAtMs: null,
+  plotChoices: {detector:null, summary:null}, pendingFrameUrl:null, fullPlotUrl:null,
   temperature: null, frameUrl: null, frameRequest: 0, manifestSignature: null, connectionFailed:false };
 const SUPPORTED_STATUSES = new Set(["Running", "Waiting", "Stopping", "Stopped", "Error", "Unknown"]);
 const DEFAULT_STALE_AFTER_MS = 960 * 1000;
@@ -573,7 +781,8 @@ function applyLanguage(value, persist = true) {
   document.documentElement.dataset.language = language;
   $("language-select").value = language;
   translateUI();
-  renderSelection(); renderStatus(); renderHistory(); renderCalendar(); renderCoincidenceView(); renderViewer(); renderConnection();
+  renderSelection(); renderStatus(); renderHistory(); renderCalendar(); renderCoincidenceView(); renderViewer(); renderConnection(); renderOverview();
+  window.monitorMotion?.align();
   if (persist) {
     try { localStorage.setItem("language", language); } catch { /* Language still works without storage. */ }
   }
@@ -617,6 +826,7 @@ function syncCharts() {
   $("plot-frame").contentWindow?.postMessage({type:"dashboard-theme", theme}, "*");
 }
 function applyTheme(dark) {
+  window.monitorMotion?.theme(dark);
   document.body.classList.toggle("dark-mode", dark);
   imageWithFallback($("logo"), dark ? CONFIG.logoDarkPath : CONFIG.logoPath, CONFIG.logoFallback, I18N.logoAlt);
   renderThemeToggle();
@@ -626,7 +836,9 @@ function applyTheme(dark) {
 function renderThemeToggle() {
   const dark = document.body.classList.contains("dark-mode");
   const toggle = $("theme-toggle"), label = I18N[dark ? "useLightMode" : "useDarkMode"];
-  toggle.firstElementChild.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+  toggle.firstElementChild.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>';
   toggle.setAttribute("aria-pressed", String(dark));
   toggle.setAttribute("aria-label", label);
   toggle.title = label;
@@ -756,39 +968,41 @@ function initialize() {
     chip.addEventListener("click", () => togglePanel(panel));
     $("selection-chips").append(chip);
   });
-  $("select-all").addEventListener("click", () => { if (state.mode === "coincidence") leaveCoincidence("latest"); state.summaryView = false; state.selected = new Set(state.selected.size === panels.length ? [] : panels); renderSelection(); renderViewer(); });
-  $("latest-tab").addEventListener("click", () => { leaveCoincidence("latest"); leaveCalendar("latest"); state.historyId = null; showHistory(false); renderViewer(); });
-  $("summary-toggle").addEventListener("click", () => { if (state.mode === "coincidence") return; state.summaryView = !state.summaryView; renderViewer(); });
-  $("history-tab").addEventListener("click", () => {
-    leaveCoincidence("history");
-    leaveCalendar("history");
-    showHistory($("history-list").hidden);
+  $("select-all").addEventListener("click", () => {
+    const available = currentDataset()?.valid_channels?.filter(p => panels.includes(p)) || panels;
+    state.selected = new Set(available.every(p => state.selected.has(p)) ? [] : available);
+    renderSelection(); renderViewer();
+  });
+  $("latest-tab").addEventListener("click", () => { leaveCalendar("latest"); state.historyId = null; showHistory(false); renderViewer(); });
+  $("summary-toggle").addEventListener("click", () => { state.summaryView = true; renderViewer(); });
+  $("detector-mode").addEventListener("click", () => { state.summaryView = false; renderViewer(); });
+  $("history-select").addEventListener("change", event => { state.historyId = event.target.value; renderViewer(); });
+  $("visualization-select").addEventListener("change", event => {
+    state.plotId = event.target.value;
+    state.plotChoices[state.summaryView ? "summary" : "detector"] = state.plotId;
     renderViewer();
   });
-  $("calendar-tab").addEventListener("click", () => { leaveCoincidence("calendar"); openCalendar(); });
-  $("coincidence-tab").addEventListener("click", openCoincidenceSummary);
+  $("view-daily-summary").addEventListener("click", viewDatasetDailySummary);
+  $("history-tab").addEventListener("click", () => {
+    leaveCalendar("history");
+    if (!state.historyId) state.historyId = state.history.datasets[0]?.id || null;
+    showHistory(true);
+    renderViewer();
+  });
+  $("calendar-tab").addEventListener("click", () => { openCalendar(); });
+  document.querySelector(".latest-analysis-link").addEventListener("click", event => {
+    if (!state.history.datasets.length) { event.preventDefault(); return; }
+    leaveCalendar("latest"); state.historyId = null; state.summaryView = false;
+  });
+  $("overview-view-today").addEventListener("click", viewTodaySummary);
   initCoincidenceControls();
   $("archive-date").addEventListener("change", event => loadArchiveDay(event.target.value));
-  $("archive-days").addEventListener("change", event => loadArchiveDay(event.target.value));
   $("archive-version").addEventListener("change", event => chooseArchiveChunk(archive.entry.id, event.target.value));
   $("archive-chunk").addEventListener("change", event => chooseArchiveChunk(event.target.value));
-  $("scroll-left").addEventListener("click", () => $("plot-tabs").scrollBy({left:-240, behavior:"smooth"}));
-  $("scroll-right").addEventListener("click", () => $("plot-tabs").scrollBy({left:240, behavior:"smooth"}));
-  $("plot-tabs").addEventListener("scroll", updateScrollButtons);
-  $("plot-tabs").addEventListener("keydown", event => {
-    const tabs = [...$("plot-tabs").querySelectorAll("button")];
-    const current = tabs.indexOf(document.activeElement);
-    if (current < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-    tabs[next].click();
-    $("plot-tabs").querySelectorAll("button")[next].focus();
-  });
-  window.addEventListener("resize", updateScrollButtons);
-  document.addEventListener("click", event => { if (!event.target.closest(".time-controls")) showHistory(false); });
-  document.addEventListener("keydown", event => { if (event.key === "Escape") { showHistory(false); $("history-tab").focus(); } });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
   $("language-select").addEventListener("change", event => applyLanguage(event.target.value));
+  window.addEventListener("hashchange", applyRoute);
+  applyRoute();
   applyLanguage(language, false);
   document.documentElement.classList.remove("i18n-pending");
   refresh();
@@ -807,15 +1021,20 @@ function imageWithFallback(img, desired, fallback, alt, onFallback) {
   };
   probe.src = desired;
 }
-function togglePanel(panel) { if (state.mode === "coincidence") leaveCoincidence("latest"); state.summaryView = false; state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
+function togglePanel(panel) { state.selected.has(panel) ? state.selected.delete(panel) : state.selected.add(panel); renderSelection(); renderViewer(); }
 function renderSelection() {
+  const dataset = currentDataset();
   document.querySelectorAll("[data-panel]").forEach(node => {
-    node.setAttribute("aria-label", t("selectPanel", {panel:node.dataset.panel}));
+    const unavailable = Array.isArray(dataset?.valid_channels) && !dataset.valid_channels.includes(node.dataset.panel);
+    node.disabled = unavailable;
+    node.dataset.unavailable = String(unavailable);
+    node.setAttribute("aria-label", `${t("selectPanel", {panel:node.dataset.panel})}${unavailable ? ` · ${I18N.coincStateUnavailable}` : ""}`);
     const selected = state.selected.has(node.dataset.panel);
     node.setAttribute("aria-pressed", String(selected)); node.classList.toggle("selected", selected);
   });
-  $("select-all").textContent = state.selected.size === panels.length ? I18N.clearAll : I18N.selectAll;
-  $("selection-summary").textContent = state.selected.size === 1 ? I18N.single : state.selected.size ? t("coincidence", {count:state.selected.size}) : I18N.noSelection;
+  const available = dataset?.valid_channels?.filter(p => panels.includes(p)) || panels;
+  $("select-all").textContent = available.every(p => state.selected.has(p)) ? I18N.clearAll : I18N.selectAll;
+  $("selection-summary").textContent = state.selected.size ? t("selectedCombination", {panels:selection(), kind:state.selected.size === 1 ? I18N.single : t("coincidence", {count:state.selected.size})}) : I18N.noSelection;
 }
 function parseStatusTimestamp(raw) {
   if (typeof raw !== "string" || !raw.trim()) return null;
@@ -854,7 +1073,7 @@ function acceptStatusPayload(data) {
 function renderStatus() {
   $("panel-status").replaceChildren();
   const statusNote = $("status-note");
-  $("status-heading").textContent = state.mode === "calendar" ? I18N.liveDetector : I18N.channelStatus;
+  $("status-heading").textContent = I18N.overviewDetectors;
   const data = state.status;
   const nowMs = Date.now();
   const obsDate = data ? statusObservationDate(data) : null;
@@ -940,11 +1159,14 @@ function renderStatus() {
       statusNote.textContent = t("statusError", {time: obsTimeStr});
     } else if (data.observed_dataset) {
       statusNote.textContent = t("statusObserved", {id: data.observed_dataset});
+    } else if (lifecycleRaw) {
+      statusNote.textContent = I18N.overviewNoObservedDataset;
     } else {
       statusNote.textContent = I18N.statusWaiting;
     }
   }
 
+  renderAcquisitionStatus({data, telemetryProblem, isStale, obsDate});
   const displayDate = obsDate || pubDate;
   $("updated-at").textContent = displayDate
     ? t("lastUpdated", {time:formatTime(displayDate, {month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"})})
@@ -964,108 +1186,154 @@ function showHistory(open) {
   $("history-tab").setAttribute("aria-expanded", String(open));
   if (open) renderHistory();
 }
+function measurementMs(dataset) {
+  const raw = dataset?.timestamp;
+  const ms = typeof raw === "string" && /(?:Z|[+-]\d{2}:\d{2})$/.test(raw) ? Date.parse(raw) : NaN;
+  return Number.isFinite(ms) ? ms : datasetStartTime(dataset);
+}
+function measurementLabel(dataset) {
+  const ms = measurementMs(dataset);
+  if (!Number.isFinite(ms)) return I18N.noDataset;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {timeZone:"America/Lima", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"}).formatToParts(new Date(ms)).map(p=>[p.type,p.value]));
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
+}
 function renderHistory() {
-  const container = $("history-list"); container.replaceChildren();
-  if (!state.history.datasets.length) container.append(element("p", "", I18N.noHistory));
-  for (const dataset of state.history.datasets) {
-    const button = element("button"); button.type = "button";
-    button.append(element("span", "", stamp(dataset.id)), element("small", "", dataset.id));
-    button.setAttribute("aria-current", String(state.mode === "history" && state.historyId === dataset.id));
-    button.addEventListener("click", () => { state.mode = "history"; state.historyId = dataset.id; showHistory(false); renderViewer(); });
-    container.append(button);
-  }
+  const select = $("history-select");
+  select.replaceChildren(new Option(I18N.recentChunks, ""));
+  for (const dataset of state.history.datasets) select.add(new Option(measurementLabel(dataset), dataset.id));
+  select.value = state.historyId || "";
+  select.disabled = !state.history.datasets.length;
 }
 function renderViewer() {
-  const isCoinc = state.mode === "coincidence";
-  document.querySelector(".workspace")?.classList.toggle("coincidence-mode", isCoinc);
-  document.querySelector(".viewer")?.classList.toggle("coincidence-mode", isCoinc);
-  document.querySelector(".plot-controls").hidden = isCoinc;
-  $("plot-stage").hidden = isCoinc;
-  $("coincidence-panel").hidden = !isCoinc;
-  $("latest-tab").setAttribute("aria-selected", String(state.mode === "latest"));
-  $("history-tab").setAttribute("aria-selected", String(state.mode === "history"));
-  $("calendar-tab").setAttribute("aria-selected", String(state.mode === "calendar"));
-  $("coincidence-tab").setAttribute("aria-selected", String(isCoinc));
-  if (isCoinc) {
-    $("summary-toggle").hidden = true;
-    $("open-plot").hidden = true;
-    $("viewer-title").textContent = I18N.coincTitle;
-    $("dataset-label").textContent = coinc.lastRange?.valid
-      ? `${coinc.lastRange.startDate}${coinc.lastRange.endDate !== coinc.lastRange.startDate ? " – " + coinc.lastRange.endDate : ""}`
-      : "";
-    $("plot-caption").textContent = I18N.coincBoundaryNote;
-    renderTemperature();
-    renderCoincidenceView();
-    return;
-  }
+  // Hidden telemetry/translation updates must not load or clear the analysis iframe.
+  if (state.page !== "analysis") return;
+  $("latest-tab").setAttribute("aria-pressed", String(state.mode === "latest"));
+  $("history-tab").setAttribute("aria-pressed", String(state.mode === "history"));
+  $("calendar-tab").setAttribute("aria-pressed", String(state.mode === "calendar"));
+  showHistory(state.mode === "history");
+  $("dataset-source-note").textContent = "";
   const dataset = currentDataset();
   const hasSummary = Boolean(dataset?.summary?.plots?.length);
-  const showingSummary = hasSummary && state.summaryView;
+  const showingSummary = Boolean(state.summaryView);
   const key = showingSummary ? "summary" : selection();
-  const summaryToggle = $("summary-toggle");
-  summaryToggle.hidden = !hasSummary;
-  summaryToggle.setAttribute("aria-pressed", String(Boolean(showingSummary)));
+  $("summary-toggle").disabled = !hasSummary;
+  $("summary-toggle").setAttribute("aria-pressed", String(showingSummary));
+  $("detector-mode").setAttribute("aria-pressed", String(!showingSummary));
+  $("detector-controls").hidden = showingSummary;
+  document.querySelector(".analysis-options").classList.toggle("summary-mode", showingSummary);
+  $("analysis-scope-note").hidden = !showingSummary;
   $("plot-frame").title = t("plotFrame", {panels:showingSummary ? I18N.summaryView : key});
-  renderTemperature(); // Keep the acquisition band synchronized even when no plot is available.
-  const set = showingSummary ? dataset.summary : dataset?.panel_sets?.[key];
-  const plots = (set?.plots || []).filter(plot => /^[\w.-]+\.html$/.test(plot.filename) && plot.id);
-  // Preserve the exact plot across history changes. Fall back only on a panel change.
-  if (!state.plotId || state.lastPanelKey !== key || (state.mode === "calendar" && !plots.some(plot => plot.id === state.plotId))) {
-    if (!plots.some(plot => plot.id === state.plotId)) state.plotId = plots[0]?.id || null;
-  }
-  state.lastPanelKey = key;
+  renderSelection();
+  renderTemperature();
+  const unsupported = !showingSummary && Array.isArray(dataset?.valid_channels) && [...state.selected].some(p => !dataset.valid_channels.includes(p));
+  const set = unsupported ? null : showingSummary ? dataset?.summary : dataset?.panel_sets?.[key];
+  const plots = (set?.plots || [])
+    .filter(plot => /^[\w.-]+\.html$/.test(plot.filename) && plot.id)
+    .map(plot => ({...plot, panelKey: key, label: plotLabel(plot.id)}));
+  const mode = showingSummary ? "summary" : "detector";
+  const previous = state.plotChoices[mode];
+  state.plotId = plots.some(p => p.id === previous) ? previous : plots[0]?.id || null;
+  state.plotChoices[mode] = state.plotId;
   $("viewer-title").textContent = showingSummary ? I18N.summaryView : !key ? I18N.noSelection : t(state.selected.size === 1 ? "panel" : "panels", {panel:key, panels:key.replaceAll("-", " + ")});
-  $("dataset-label").textContent = dataset ? (state.mode === "calendar"
-    ? `${I18N.archiveMeasurement} · ${archive.entry.timestamp.slice(0, 16).replace("T", " ")} · ${dataset.id}`
-    : stamp(dataset.id)) : I18N.noDataset;
-  const caption = plots.length ? t("availablePlots", {count:plots.length}) : I18N.noPlots;
-  $("plot-caption").textContent = dataset?.analysis_source === "chunk-merged" ? `${caption} · ${I18N.chunkMerged}` : caption;
-  const tabs = $("plot-tabs"); const oldScroll = tabs.scrollLeft; tabs.replaceChildren();
-  for (const plot of plots) {
-    const button = element("button", "plot-tab", plotLabel(plot.id));
-    button.type = "button"; button.setAttribute("role", "tab");
-    button.setAttribute("aria-selected", String(plot.id === state.plotId));
-    button.addEventListener("click", () => { state.plotId = plot.id; state.frameUrl = null; renderViewer(); });
-    tabs.append(button);
-  }
-  if (!plots.length) tabs.append(element("span", "empty-tabs", I18N.noPlots));
-  tabs.scrollLeft = oldScroll;
-  const active = tabs.querySelector('[aria-selected="true"]');
-  if (active) {
-    const tabBounds = active.getBoundingClientRect(), barBounds = tabs.getBoundingClientRect();
-    if (tabBounds.left < barBounds.left) tabs.scrollLeft += tabBounds.left - barBounds.left;
-    else if (tabBounds.right > barBounds.right) tabs.scrollLeft += tabBounds.right - barBounds.right;
-  }
-  updateScrollButtons();
-  if (state.mode === "calendar" && !dataset) {
-    return emptyPlot(archive.message || "archiveChoose", archive.message || "archiveChoose");
-  }
+  const identity = dataset || (state.mode === "calendar" ? archive.entry : null);
+  $("dataset-label").textContent = identity ? `${measurementLabel(identity)} (America/Lima) | ${identity.id}` : I18N.noDataset;
+  $("plot-caption").textContent = plots.length ? t("availablePlots", {count:plots.length}) : I18N.noPlots;
+  const selector = $("visualization-select");
+  selector.replaceChildren();
+  for (const plot of plots) selector.add(new Option(plot.label, plot.id));
+  if (!plots.length) selector.add(new Option(I18N.noPlots, ""));
+  selector.value = state.plotId || "";
+  selector.disabled = !plots.length;
+  renderDatasetMetadata(dataset, set, showingSummary);
+  if (state.mode === "calendar" && !dataset) return emptyPlot(archive.message || "archiveChoose", archive.message || "archiveChoose");
   if (!key) return emptyPlot("noSelection", "noSelectionDescription");
   if (!dataset) return emptyPlot(state.mode === "history" ? "missingHistory" : "waitingTitle", state.mode === "history" ? "historyExpired" : "waitingDescription");
-  if (!set || set.state === "unavailable") return emptyPlot("noSetTitle", set?.reason === "not_analyzed" ? "unprocessedSet" : "noSetDescription");
+  if (!set || set.state === "unavailable") {
+    const reason = set?.reason === "unverified_calibration" ? "coincUnverified" : set?.reason === "invalid_timing" ? "coincInvalidTiming" : set?.reason === "not_analyzed" ? "unprocessedSet" : "noSetDescription";
+    return emptyPlot("resultUnavailable", reason);
+  }
   const plot = plots.find(item => item.id === state.plotId);
   if (!plot) return emptyPlot("missingPlotTitle", "missingPlotDescription");
   if (!/^\d{6}_\d{6}$/.test(dataset.id)) return emptyPlot("failedTitle", "failedDescription");
-  const url = `${CONFIG.dataRoot}plots/${dataset.id}/${key}/${encodeURIComponent(plot.filename)}`;
-  loadPlot(url, key, state.mode === "calendar" ? {entry:archive.entry, dataset, filename:plot.filename} : null);
+  const plotKey = plot.panelKey || key;
+  const url = `${CONFIG.dataRoot}plots/${dataset.id}/${plotKey}/${encodeURIComponent(plot.filename)}`;
+  loadPlot(url, plotKey, state.mode === "calendar" ? {entry:archive.entry, dataset, filename:plot.filename} : null);
 }
-function updateScrollButtons() {
-  const tabs = $("plot-tabs");
-  $("scroll-left").disabled = tabs.scrollLeft <= 1;
-  $("scroll-right").disabled = tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 1;
+function renderDatasetMetadata(dataset, set, summary) {
+  const identity = dataset || (state.mode === "calendar" ? archive.entry : null);
+  const analysis = dataset?.analysis || {};
+  const acquisition = dataset?.acquisition || {};
+  $("view-daily-summary").disabled = !Number.isFinite(measurementMs(identity));
+  const provenanceParts = [];
+  if (dataset) {
+    if (typeof analysis.algorithm_revision === "string") provenanceParts.push(analysis.algorithm_revision);
+    else provenanceParts.push(analysis.analyzer_version === "1.0.0rc3" ? I18N.legacyResult : I18N.coincConfigUnknown);
+    if (Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0) provenanceParts.push(`±${analysis.coincidence_window_ns} ns`);
+    if (typeof analysis.timing_quality === "string" && analysis.timing_quality !== "valid") provenanceParts.push(overviewQuality(analysis.timing_quality));
+  }
+  $("analysis-provenance").textContent = !identity ? "" : !dataset ? (archive.message === "archiveLoading" ? I18N.loadingTitle : "") : provenanceParts.join(" · ");
+  $("analysis-qualification").textContent = dataset && typeof analysis.algorithm_revision !== "string" ? I18N.revisionUnknown : "";
+  const statusEl = $("analysis-result-status");
+  statusEl.textContent = !dataset ? "" : set?.state === "unavailable"
+    ? `${I18N.resultUnavailable} · ${set.reason === "not_analyzed" ? I18N.coincStateNotAnalyzed : availabilityLabel(set.reason)}`
+    : !summary && Number.isSafeInteger(set?.events) && set.events >= 0 ? t(set.events === 0 ? "resultZero" : "resultCount", {count:set.events})
+    : set?.plots?.length ? I18N.resultReady : I18N.noPlots;
+  statusEl.dataset.hasCount = String(Boolean(dataset && set?.state !== "unavailable" && !summary && Number.isSafeInteger(set?.events) && set.events >= 0));
+  const list = $("analysis-metadata"); list.replaceChildren();
+  if (!identity) return;
+  const add = (label, value) => {
+    if (value === undefined || value === null || value === "") return;
+    list.append(element("dt", "", label), element("dd", "", String(value)));
+  };
+  const numeric = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
+  add(I18N.chunkId, identity.id);
+  add(I18N.measurementTime, measurementLabel(identity));
+  add(I18N.nominalDuration, numeric(acquisition.configured_chunk_size_seconds));
+  add(I18N.measuredDuration, numeric(acquisition.measured_duration_seconds));
+  add(I18N.algorithmRevision, analysis.algorithm_revision);
+  add(I18N.analyzerVersion, analysis.analyzer_version);
+  add(I18N.coincidenceWindow, numeric(analysis.coincidence_window_ns));
+  add(I18N.timingQuality, analysis.timing_quality);
+  add(I18N.calibrationStatus, analysis.clock_calibration?.quality_state);
+  add(I18N.availableChannels, Array.isArray(dataset?.valid_channels) ? dataset.valid_channels.join(" · ") : null);
+  add(I18N.baselineSettings, analysis.baseline_mode ? `${analysis.baseline_mode}${analysis.baseline_value_adc !== undefined ? ` · ${analysis.baseline_value_adc}` : ""}` : null);
+  add(I18N.publication, state.mode === "calendar" ? `${archive.entry?.storage || ""}${archive.entry?.commit ? ` · ${archive.entry.commit}` : ""}` : state.mode === "latest" ? I18N.latestChunk : I18N.recentChunks);
 }
+
+async function viewDatasetDailySummary() {
+  const dataset = currentDataset() || (state.mode === "calendar" ? archive.entry : null);
+  const ms = measurementMs(dataset);
+  if (!Number.isFinite(ms)) return;
+  const mod = await getCoincModule();
+  coinc.summaryMode = "daily";
+  coinc.dailyDate = mod.limaDateString(new Date(ms));
+  coinc.bucketFilter = null;
+  location.hash = "coincidence-summary";
+  loadCoincidencePeriod();
+}
+
 function emptyPlot(title, description) {
+  $("plot-stage").dataset.loading = String(title === "loadingTitle");
+  $("plot-frame").setAttribute("aria-busy", String(title === "loadingTitle"));
+  $("plot-stage").classList.add("is-empty");
+  if (state.fullPlotUrl) { URL.revokeObjectURL(state.fullPlotUrl); state.fullPlotUrl = null; }
   frameAbort?.abort(); state.frameRequest++;
-  state.frameUrl = null; $("plot-frame").hidden = true; $("plot-frame").removeAttribute("src");
+  state.frameUrl = null; state.pendingFrameUrl = null; $("plot-frame").hidden = true; $("plot-frame").removeAttribute("src");
   $("plot-frame").removeAttribute("srcdoc");
   $("open-plot").hidden = true; $("plot-empty").hidden = false;
   $("empty-title").textContent = I18N[title]; $("empty-description").textContent = I18N[description];
 }
 async function loadPlot(url, key, historical = null) {
   const identity = historical ? `archive:${historical.entry.commit}:${url}` : url;
-  if (identity === state.frameUrl) return;
+  if (identity === state.frameUrl || identity === state.pendingFrameUrl) {
+    if (identity === state.pendingFrameUrl) {
+      $("empty-title").textContent = I18N.loadingTitle; $("empty-description").textContent = I18N.loadingDescription;
+    }
+    return;
+  }
   emptyPlot("loadingTitle", "loadingDescription");
   const request = ++state.frameRequest;
+  state.pendingFrameUrl = identity;
   frameAbort = new AbortController();
   try {
     let html, source = url;
@@ -1086,12 +1354,13 @@ async function loadPlot(url, key, historical = null) {
     const frame = $("plot-frame");
     frame.title = t("plotFrame", {panels:key === "summary" ? I18N.summaryView : key});
     frame.hidden = false;
-    if (historical) {
+    {
       // A sandboxed iframe reports readiness without exposing its DOM to the dashboard.
       const token = crypto.getRandomValues(new Uint32Array(4)).join("-");
+      const needsPlotly = html.includes("Plotly.newPlot(");
       const script = `<script>window.addEventListener("load", async () => {
         for (let i = 0; i < 40; i++) {
-          if (window.Plotly && document.querySelector(".plotly-graph-div")?._fullLayout) {
+          if (!${needsPlotly} || (window.Plotly && document.querySelector(".plotly-graph-div")?._fullLayout)) {
             parent.postMessage({archiveReady:${JSON.stringify(token)}}, "*");
             return;
           }
@@ -1116,11 +1385,26 @@ async function loadPlot(url, key, historical = null) {
         else frame.srcdoc = html.replace("</head>", script + "</head>");
       });
       if (request !== state.frameRequest) return;
-    } else frame.srcdoc = html;
+    }
+    state.pendingFrameUrl = null;
+    $("plot-stage").dataset.loading = "false";
+    $("plot-frame").setAttribute("aria-busy", "false");
+    $("plot-stage").classList.remove("is-empty");
     $("plot-empty").hidden = true;
     $("open-plot").href = source;
     // Raw GitHub HTML is text/plain and is displayed through srcdoc.
-    $("open-plot").hidden = historical?.entry.storage === "git-history";
+    if (historical?.entry.storage === "git-history") {
+      if (state.fullPlotUrl) URL.revokeObjectURL(state.fullPlotUrl);
+      const full = document.implementation.createHTMLDocument(frame.title);
+      const meta = full.createElement("meta"); meta.name = "viewport"; meta.content = "width=device-width, initial-scale=1"; full.head.append(meta);
+      const isolated = full.createElement("iframe");
+      isolated.title = frame.title; isolated.setAttribute("sandbox", "allow-scripts allow-downloads");
+      isolated.srcdoc = frame.srcdoc; isolated.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+      full.body.append(isolated);
+      state.fullPlotUrl = URL.createObjectURL(new Blob([full.documentElement.outerHTML], {type:"text/html"}));
+      $("open-plot").href = state.fullPlotUrl;
+    }
+    $("open-plot").hidden = false;
   } catch (error) {
     if (error.name !== "AbortError" && request === state.frameRequest) emptyPlot("failedTitle", "failedDescription");
   }
@@ -1160,16 +1444,19 @@ function getTemperatureChart() {
 }
 function renderTemperature() {
   const chart = getTemperatureChart(), data = state.temperature;
-  const interval = selectedDatasetInterval();
+  const interval = null; // This chart is the published sensor series, not an analysis selection.
   const signature = JSON.stringify([data, state.history.timezone || CONFIG.timezone, interval, language]);
   if (signature === chart.signature) return; // No redraw or animation for identical data.
   chart.signature = signature;
   cancelAnimationFrame(chart.animation);
   const samples = (data?.samples || []).map(row => ({...row, time:+new Date(row.timestamp)}))
     .filter(row => Number.isFinite(row.time) && Number.isFinite(row.celsius)).sort((a,b) => a.time-b.time);
+  $("temperature-graph").hidden = samples.length === 0;
+  $("temperature-reading-time").textContent = samples.length ? t("temperatureReadingTime", {time:overviewTime(samples.at(-1).timestamp)}) : I18N.temperatureEmpty;
   const mock = data?.source_state === "mock";
   const seriesName = mock ? I18N.mockSensor : I18N.pt100;
   $("temperature-badge").textContent = mock ? I18N.mock : data?.source_state === "error" ? I18N.temperatureError : I18N.sensorData;
+  $("temperature-badge").dataset.state = mock || data?.source_state === "error" ? "warning" : "neutral";
   const intervalHasReadings = interval && samples.some(row => row.time >= interval.start && row.time <= interval.end);
   $("temperature-caption").textContent = interval && !intervalHasReadings ? I18N.selectedPeriodEmpty : mock ? I18N.mockCaption : I18N.temperaturePeriod;
   $("chart-empty").textContent = samples.length ? "" : I18N.temperatureEmpty;
@@ -1245,6 +1532,7 @@ let refreshing = false;
 async function refresh() {
   if (refreshing || document.hidden) return;
   refreshing = true;
+  let historyChanged = false;
   const requests = ["history_index.json", "status.json", "temperature.json"];
   try {
     const results = await Promise.allSettled(requests.map(async file => {
@@ -1265,13 +1553,14 @@ async function refresh() {
     if (Array.isArray(history?.datasets)) {
       const signature = JSON.stringify(history);
       if (signature !== state.manifestSignature) {
+        historyChanged = true;
         state.manifestSignature = signature; state.history = history;
-        if (resetHistory && state.mode !== "calendar" && state.mode !== "coincidence") {
+        if (resetHistory && state.mode !== "calendar") {
           state.mode = "latest"; state.historyId = null; state.plotId = null;
           showHistory(false);
         }
-        renderHistory(); if (state.mode !== "calendar" && state.mode !== "coincidence") renderViewer();
-      } else if (!state.frameUrl && state.mode !== "calendar" && state.mode !== "coincidence") renderViewer();
+        renderHistory(); if (state.mode !== "calendar") renderViewer();
+      } else if (!state.frameUrl && state.mode !== "calendar") renderViewer();
     }
     if (results[1].status === "fulfilled") {
       acceptStatusPayload(results[1].value);
@@ -1283,6 +1572,8 @@ async function refresh() {
     const failed = results.some(result => result.status === "rejected");
     state.connectionFailed = failed;
     renderConnection();
+    overviewDaily.pollReady = true;
+    refreshOverview({historyChanged});
   } finally { refreshing = false; }
 }
 const archive = {calendar:null, date:"", chunks:[], entry:null, manifest:null, message:"archiveChoose", count:null};
@@ -1312,9 +1603,217 @@ async function archiveJson(path, signal) {
   return response.json();
 }
 
+// Shared records stay in the existing calendar/day caches. Only in-flight work
+// and successful fetch timestamps are tracked here; consumers cancel independently.
+const archiveFlights = new Map(), archiveFetchedAt = new Map();
+function archiveResource(path, signal, {force = false} = {}) {
+  if (signal?.aborted) return Promise.reject(signal.reason);
+  const date = /^days\/(\d{4}-\d{2}-\d{2})\.json$/.exec(path)?.[1];
+  const cached = date ? (coinc.dayCache.has(date) ? {version:1, date, chunks:coinc.dayCache.get(date)} : null) : archive.calendar;
+  let flight = archiveFlights.get(path);
+  if (!flight && !force && cached) return Promise.resolve(cached);
+  if (!flight) {
+    const controller = new AbortController();
+    flight = {controller, users:0};
+    const owner = flight;
+    flight.promise = archiveJson(path, AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]))
+      .then(data => {
+        if (controller.signal.aborted) throw controller.signal.reason;
+        if (data.version !== 1 || (date ? data.date !== date || !Array.isArray(data.chunks) : data.timezone !== "America/Lima" || !data.days || typeof data.days !== "object" || Array.isArray(data.days))) throw new Error("Invalid archive index");
+        if (date) coinc.dayCache.set(date, data.chunks);
+        else { archive.calendar = data; coinc.calendar = data; }
+        archiveFetchedAt.set(path, Date.now());
+        return data;
+      }).finally(() => { if (archiveFlights.get(path) === owner) archiveFlights.delete(path); });
+    archiveFlights.set(path, flight);
+  }
+  flight.users++;
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    function finish(error, data) {
+      if (settled) return;
+      settled = true;
+      signal?.removeEventListener("abort", abort);
+      flight.users--;
+      if (!flight.users && archiveFlights.get(path) === flight) {
+        archiveFlights.delete(path); flight.controller.abort();
+      }
+      if (error) reject(error); else resolve(data);
+    }
+    const abort = () => finish(signal.reason);
+    signal?.addEventListener("abort", abort, {once:true});
+    flight.promise.then(data => finish(null, data), error => finish(error));
+  });
+}
+
+const overviewDaily = {date:"", agg:null, loading:false, error:null, lastAttempt:0, historySignature:null, requestId:0, abort:null, pollReady:false};
+const OVERVIEW_ARCHIVE_REFRESH_MS = 120000;
+
+function overviewTime(value) {
+  const date = typeof value === "number" ? new Date(value) : parseStatusTimestamp(value);
+  return date && Number.isFinite(+date) ? measurementLabel({timestamp:date.toISOString()}) : I18N.coincStateUnavailable;
+}
+function overviewQuality(value) {
+  if (value === "verified") return I18N.overviewVerified;
+  if (value === "partial_invalid") return I18N.overviewPartialTiming;
+  if (["unverified", "unverified_calibration", "pending_calibration"].includes(value)) return I18N.overviewUnverified;
+  if (["invalid", "invalid_timing", "partial_invalid"].includes(value)) return I18N.overviewInvalid;
+  return typeof value === "string" && value ? value : I18N.coincStateUnavailable;
+}
+function renderAcquisitionStatus({data, telemetryProblem, isStale, obsDate}) {
+  const raw = data?.lifecycle?.state;
+  const known = SUPPORTED_STATUSES.has(raw);
+  const unavailable = Boolean(telemetryProblem || state.statusError);
+  const current = !unavailable && !isStale && known ? raw.toLowerCase() : "unknown";
+  const label = $("acquisition-state"); label.textContent = I18N[current]; label.dataset.status = current;
+  $("telemetry-freshness").textContent = unavailable ? I18N.telemetryUnavailable : isStale ? I18N.telemetryStale : I18N.telemetryFresh;
+  $("telemetry-observed").textContent = obsDate ? t("telemetryTimestamp", {time:overviewTime(+obsDate)}) : "";
+  $("acquisition-confirmed").textContent = current === "unknown" && known && obsDate
+    ? t("lastConfirmed", {state:I18N[raw.toLowerCase()]}) : "";
+}
+function renderOverviewLatest() {
+  const dataset = state.history.datasets[0]; // Existing latest-loader contract, independent of analysis selection.
+  const metadata = $("overview-latest-metadata"); metadata.replaceChildren();
+  const link = document.querySelector(".latest-analysis-link");
+  link.setAttribute("aria-disabled", String(!dataset));
+  $("overview-latest-identity").textContent = dataset ? `${measurementLabel(dataset)} · ${dataset.id}` : I18N.noDataset;
+  const analysis = dataset?.analysis || {};
+  const qualityParts = [];
+  if (dataset) {
+    if (analysis.algorithm_revision) qualityParts.push(analysis.algorithm_revision);
+    else qualityParts.push(analysis.analyzer_version === "1.0.0rc3" ? I18N.legacyResult : I18N.coincConfigUnknown);
+    if (Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0) qualityParts.push(`±${analysis.coincidence_window_ns} ns`);
+  }
+  $("overview-latest-quality").textContent = qualityParts.join(" · ");
+  $("overview-latest-qualification").textContent = dataset && !analysis.algorithm_revision ? I18N.revisionUnknown : "";
+  if (!dataset) return;
+  const add = (label, value) => {
+    if (value === undefined || value === null || value === "") return;
+    const group = element("div"); group.append(element("dt", "", label), element("dd", "", String(value))); metadata.append(group);
+  };
+  add(I18N.analyzerVersion, analysis.analyzer_version);
+  add(I18N.coincidenceWindow, Number.isFinite(analysis.coincidence_window_ns) && analysis.coincidence_window_ns > 0 ? analysis.coincidence_window_ns : null);
+  add(I18N.timingQuality, overviewQuality(analysis.timing_quality));
+  add(I18N.calibrationStatus, overviewQuality(analysis.clock_calibration?.quality_state));
+  if (parseStatusTimestamp(dataset?.analyzed_at)) add(I18N.analysisCompleted, overviewTime(dataset.analyzed_at));
+  // Analysis completion is NOT a per-dataset publication timestamp.
+  if (parseStatusTimestamp(dataset?.published_at)) add(I18N.publicationTime, overviewTime(dataset.published_at));
+}
+function renderOverviewDaily() {
+  const date = overviewDaily.date || limaToday();
+  $("overview-daily-period").textContent = t("overviewTodayDate", {date});
+  const exclusive = $("overview-exclusive"), inclusive = $("overview-inclusive");
+  exclusive.replaceChildren(); inclusive.replaceChildren();
+  exclusive.setAttribute("aria-busy", String(overviewDaily.loading));
+  inclusive.setAttribute("aria-busy", String(overviewDaily.loading));
+  $("overview-daily-coverage").textContent = ""; $("overview-daily-config").textContent = ""; $("overview-daily-detail").textContent = "";
+  const checked = (coinc.dayCache.has(date) ? archiveFetchedAt.get(`days/${date}.json`) : null) || archiveFetchedAt.get("calendar.json");
+  $("overview-archive-freshness").textContent = checked ? t("overviewArchiveChecked", {time:overviewTime(checked)}) : I18N.overviewArchiveUnknown;
+  const message = $("overview-daily-status");
+  if (overviewDaily.loading) { message.textContent = I18N.coincLoading; return; }
+  if (overviewDaily.error) { message.textContent = I18N.overviewArchiveError; return; }
+  if (!overviewDaily.agg) { message.textContent = I18N.coincLoading; return; }
+  // Re-render from the shared index cache if Summary has refreshed it meanwhile.
+  const range = coinc.mod.computePeriodRange("custom", {customStart:date, customEnd:date});
+  const agg = coinc.mod.aggregatePeriod(coinc.dayCache.get(date) || [], range);
+  overviewDaily.agg = agg;
+  message.textContent = !agg.totalChunks ? I18N.coincEmptyNoChunks : !agg.chunksWithAnyAvailable ? I18N.coincUnavailableSummary
+    : agg.chunksIncomplete ? I18N.coincPartialCounts : "";
+  $("overview-daily-detail").textContent = !agg.totalChunks ? "" : !agg.chunksWithAnyAvailable ? I18N.coincNoIndexedCounts : "";
+  const covParts = [
+    t("coincPublishedShort", {count:agg.totalChunks}),
+    agg.chunksWithAnyAvailable === 0 ? I18N.coincUsableZeroShort : t("coincUsableShort", {avail:agg.chunksWithAnyAvailable})
+  ];
+  if (agg.chunksWithAnyAvailable > 0 && agg.chunksIncomplete > 0) covParts.push(t("coincIncompleteShort", {incomplete:agg.chunksIncomplete}));
+  $("overview-daily-coverage").textContent = covParts.join(" · ");
+  const notes = [];
+  if (agg.filteredMixedConfig) notes.push(I18N.coincMixedTotal);
+  if (agg.chunksWithAnyAvailable > 0 && (agg.filteredUnknownConfig || agg.filteredItems.some(item => item.prov.isIncomplete))) notes.push(I18N.coincUnknownTotal);
+  $("overview-daily-config").textContent = notes.length ? notes.join(" · ") : (agg.configurations[0] && !agg.configurations[0].isUnknown ? agg.configurations[0].label : "");
+  const decorate = (node, stat) => {
+    if (stat.total !== null && stat.availableChunks < agg.totalChunks) node.append(element("small", "", I18N.coincPartialTotal));
+    const states = Object.keys(stat.states || {});
+    if (states.includes("invalid_timing")) node.append(element("small", "", I18N.coincInvalidTiming));
+    if (states.some(s => ["unverified_calibration", "pending_calibration"].includes(s))) node.append(element("small", "", I18N.coincUnverified));
+    if (states.includes("malformed")) node.append(element("small", "", I18N.coincStateMalformed));
+  };
+  const allExclUnavailable = [2,3,4].every(n => agg.exclusiveStats[n].total === null);
+  const allExclComplete = agg.totalChunks > 0 && [2,3,4].every(n => agg.exclusiveStats[n].total !== null && agg.exclusiveStats[n].availableChunks === agg.totalChunks && !Object.keys(agg.exclusiveStats[n].states || {}).length);
+  for (const n of [2,3,4]) {
+    const stat = agg.exclusiveStats[n], card = element("div", "overview-exclusive-card");
+    card.dataset.multiplicity = String(n);
+    card.append(element("span", "", t("coincExclusiveFold", {n})), element("strong", "", stat.total === null ? "\u2014" : String(stat.total)));
+    if (!allExclUnavailable && !allExclComplete) card.append(element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    if(stat.total===null) { const value=card.querySelector("strong");value.classList.add("unavailable-value");value.setAttribute("aria-label",I18N.coincStateUnavailable); }
+    decorate(card, stat); exclusive.append(card);
+  }
+  const allInclUnavailable = !agg.chunksWithAnyAvailable;
+  const allInclComplete = agg.totalChunks > 0 && coinc.mod.ALL_COMBOS.every(c => {
+    const s = agg.comboStats[c];
+    return s.total !== null && s.availableChunks === agg.totalChunks && !Object.keys(s.states || {}).length;
+  });
+  for (const combo of coinc.mod.ALL_COMBOS) {
+    const stat = agg.comboStats[combo], pair = element("div"); pair.dataset.combo = combo;
+    pair.append(element("dt", "", combo), element("dd", "", stat.total === null ? "\u2014" : String(stat.total)));
+    if (!allInclUnavailable && !allInclComplete) pair.append(element("small", "", t("coincAvailCov", {avail:stat.availableChunks, total:agg.totalChunks})));
+    if(stat.total===null) { const value=pair.querySelector("dd");value.classList.add("unavailable-value");value.setAttribute("aria-label",I18N.coincStateUnavailable); }
+    decorate(pair, stat); inclusive.append(pair);
+  }
+}
+function renderOverview() {
+  renderOverviewLatest(); renderOverviewDaily(); renderTemperature();
+}
+async function refreshOverview({historyChanged = false} = {}) {
+  if (state.page !== "overview" || !overviewDaily.pollReady) return;
+  renderOverviewLatest();
+  const date = limaToday(), now = Date.now();
+  const changed = Boolean(overviewDaily.lastAttempt && (historyChanged || overviewDaily.historySignature !== state.manifestSignature));
+  const rollover = Boolean(overviewDaily.date && overviewDaily.date !== date);
+  const due = !overviewDaily.lastAttempt || now - overviewDaily.lastAttempt >= OVERVIEW_ARCHIVE_REFRESH_MS;
+  if (overviewDaily.loading && !rollover && !changed) return;
+  if (!changed && !rollover && !due) {
+    // A successful explicit Summary refresh can also recover the Overview view,
+    // without issuing another request or changing the Summary query selection.
+    if (overviewDaily.error && coinc.mod && coinc.dayCache.has(date) && archiveFetchedAt.get(`days/${date}.json`) > overviewDaily.lastAttempt) {
+      overviewDaily.error = null;
+      overviewDaily.agg = coinc.mod.aggregatePeriod(coinc.dayCache.get(date), coinc.mod.computePeriodRange("custom", {customStart:date, customEnd:date}));
+    }
+    renderOverviewDaily(); return;
+  }
+  overviewDaily.abort?.abort();
+  const controller = new AbortController(), request = ++overviewDaily.requestId;
+  Object.assign(overviewDaily, {abort:controller, date, loading:true, error:null, agg:null, lastAttempt:now, historySignature:state.manifestSignature});
+  renderOverviewDaily();
+  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]);
+  const active = () => request === overviewDaily.requestId && !signal.aborted;
+  try {
+    const mod = await getCoincModule();
+    if (!active()) return;
+    const force = changed || rollover || now - (archiveFetchedAt.get("calendar.json") || 0) >= OVERVIEW_ARCHIVE_REFRESH_MS;
+    const calendar = await archiveResource("calendar.json", signal, {force});
+    if (!active()) return;
+    if (Number(calendar.days[date]) > 0) await archiveResource(`days/${date}.json`, signal, {force:force || now - (archiveFetchedAt.get(`days/${date}.json`) || 0) >= OVERVIEW_ARCHIVE_REFRESH_MS});
+    if (!active()) return;
+    if (!(Number(calendar.days[date]) > 0)) coinc.dayCache.delete(date);
+    const range = mod.computePeriodRange("custom", {customStart:date, customEnd:date});
+    overviewDaily.agg = mod.aggregatePeriod(coinc.dayCache.get(date) || [], range);
+    overviewDaily.loading = false;
+  } catch (error) {
+    if (request !== overviewDaily.requestId || controller.signal.aborted) return;
+    overviewDaily.loading = false; overviewDaily.error = "coincFailed";
+  }
+  if (request === overviewDaily.requestId) renderOverviewDaily();
+}
+async function viewTodaySummary() {
+  const mod = await getCoincModule();
+  coinc.summaryMode = "daily"; coinc.dailyDate = mod.limaDateString(); coinc.bucketFilter = null;
+  location.hash = "coincidence-summary";
+  loadCoincidencePeriod();
+}
+
 function limaToday() {
   const parts = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Lima", year:"numeric",
-    month:"2-digit", day:"2-digit"}).formatToParts();
+    month:"2-digit", day:"2-digit"}).formatToParts(new Date());
   const date = Object.fromEntries(parts.map(part => [part.type, part.value]));
   return `${date.year}-${date.month}-${date.day}`;
 }
@@ -1328,12 +1827,11 @@ function renderCalendar() {
   $("archive-date").value = archive.date;
   const days = $("archive-days");
   days.replaceChildren(new Option(I18N.archiveChoose, ""));
-  for (const [date, count] of available) days.add(new Option(`${date} · ${t("archiveCount", {count})}`, date));
-  days.value = Object.hasOwn(archive.calendar?.days || {}, archive.date) ? archive.date : "";
+  for (const [date, count] of available) days.append(new Option(`${date} · ${t("archiveCount", {count})}`, date));
   const selector = $("archive-chunk");
   selector.replaceChildren(new Option(I18N.archiveChunk, ""));
-  for (const entry of archive.chunks) {
-    const time = entry.timestamp.slice(11, 19);
+  for (const entry of [...archive.chunks].sort((a,b) => Date.parse(a.timestamp)-Date.parse(b.timestamp))) {
+    const time = measurementLabel(entry);
     selector.add(new Option(time, entry.id));
   }
   selector.value = archive.entry?.id || "";
@@ -1342,7 +1840,7 @@ function renderCalendar() {
   const selected = archive.chunks.find(entry => entry.id === archive.entry?.id);
   version.parentElement.hidden = !selected?.legacy;
   version.replaceChildren(new Option(I18N.archiveAnalyzer, "current"), new Option(I18N.archiveLegacy, "legacy"));
-  version.value = archive.entry?.storage === "git-history" ? "legacy" : "current";
+  version.value = archive.version || "current";
   $("archive-status").textContent = archive.message ? I18N[archive.message]
     : archive.count === null ? "" : t("archiveCount", {count:archive.count});
 }
@@ -1365,7 +1863,7 @@ async function openCalendar() {
   archive.message = "archiveLoading";
   archiveUpdate();
   try {
-    const calendar = await archiveJson("calendar.json", request.signal);
+    const calendar = await archiveResource("calendar.json", request.signal);
     if (!request.active()) return;
     if (calendar.version !== 1 || calendar.timezone !== "America/Lima" || !calendar.days) {
       throw new Error("Invalid archive calendar");
@@ -1386,7 +1884,7 @@ async function openCalendar() {
 
 async function loadArchiveDay(date) {
   const request = archiveRequest();
-  Object.assign(archive, {date, chunks:[], entry:null, manifest:null, count:null});
+  Object.assign(archive, {date, chunks:[], entry:null, manifest:null, count:null, version:"current"});
   const time = Date.parse(date + "T00:00:00Z");
   if (!date) archive.message = "archiveChoose";
   else if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(time)
@@ -1399,7 +1897,7 @@ async function loadArchiveDay(date) {
   archiveUpdate();
   if (archive.message !== "archiveLoading") return;
   try {
-    const day = await archiveJson(`days/${date}.json`, request.signal);
+    const day = await archiveResource(`days/${date}.json`, request.signal);
     if (!request.active()) return;
     if (day.version !== 1 || day.date !== date || !Array.isArray(day.chunks)) throw new Error("Invalid archive day");
     archive.chunks = [...day.chunks].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
@@ -1415,6 +1913,7 @@ async function chooseArchiveChunk(id, version = "current") {
   const request = archiveRequest();
   const selected = archive.chunks.find(entry => entry.id === id);
   archive.entry = (version === "legacy" ? selected?.legacy : selected) || null;
+  archive.version = version;
   archive.manifest = null;
   archive.message = archive.entry ? "archiveLoading" : "archiveChunk";
   archiveUpdate();
@@ -1434,7 +1933,11 @@ async function chooseArchiveChunk(id, version = "current") {
 /* Cross-chunk Coincidence Summary & Event Search */
 const coinc = {
   mod: null,
+  summaryMode: "daily",
+  dailyDate: "",
   preset: "last24h",
+  presetStart: "",
+  presetEnd: "",
   customStart: "",
   customEnd: "",
   configFilter: "all",
@@ -1446,6 +1949,7 @@ const coinc = {
   minCount: 1,
   sortBy: "count_desc",
   granularity: "auto",
+  seriesType:"inclusive", exclusiveMultiplicity:2, showUnavailable:false, chartPage:0, chartSeries:[],
   bucketFilter: null,
   calendar: null,
   dayCache: new Map(),
@@ -1466,30 +1970,58 @@ async function getCoincModule() {
 
 function initCoincidenceControls() {
   const today = limaToday();
+  coinc.dailyDate = today;
   coinc.customStart = today;
   coinc.customEnd = today;
   $("coinc-start-date").value = today;
   $("coinc-end-date").value = today;
   $("coinc-start-date").max = today;
   $("coinc-end-date").max = today;
+  $("coinc-daily-date").value = today;
+  $("coinc-modes").addEventListener("click", event => {
+    const mode = event.target.closest("[data-summary-mode]")?.dataset.summaryMode;
+    if (!mode || mode === coinc.summaryMode) return;
+    coinc.summaryMode = mode;
+    coinc.bucketFilter = null;
+    loadCoincidencePeriod();
+  });
+  $("coinc-daily-date").addEventListener("change", event => selectCoincidenceDate(event.target.value));
+  $("coinc-prev-day").addEventListener("click", () => shiftCoincidenceDate(-1));
+  $("coinc-next-day").addEventListener("click", () => shiftCoincidenceDate(1));
+  $("coinc-daily-today").addEventListener("click", () => selectCoincidenceDate(limaToday()));
+  $("coinc-daily-yesterday").addEventListener("click", () => selectCoincidenceDate(adjacentLimaDate(limaToday(), -1)));
 
   $("coinc-presets").addEventListener("click", event => {
     const btn = event.target.closest("button[data-preset]");
     if (!btn) return;
     coinc.preset = btn.dataset.preset;
     coinc.bucketFilter = null;
-    $("coinc-custom-dates").hidden = coinc.preset !== "custom";
     updateCoincPresetButtons();
     if (coinc.preset !== "custom") loadCoincidencePeriod({ forceRefresh: false });
     else renderCoincidenceView();
   });
   $("coinc-apply-custom").addEventListener("click", () => {
-    coinc.preset = "custom";
-    coinc.customStart = $("coinc-start-date").value;
-    coinc.customEnd = $("coinc-end-date").value;
+    const startVal = $("coinc-start-date").value;
+    const endVal = $("coinc-end-date").value;
+    const edited = startVal !== coinc.presetStart || endVal !== coinc.presetEnd;
+    if (coinc.preset === "custom" || edited) {
+      coinc.preset = "custom";
+      coinc.customStart = startVal;
+      coinc.customEnd = endVal;
+    }
     coinc.bucketFilter = null;
     loadCoincidencePeriod({ forceRefresh: false });
   });
+  const onManualPeriodDateEdit = () => {
+    coinc.preset = "custom";
+    coinc.customStart = $("coinc-start-date").value;
+    coinc.customEnd = $("coinc-end-date").value;
+    updateCoincPresetButtons();
+  };
+  $("coinc-start-date").addEventListener("input", onManualPeriodDateEdit);
+  $("coinc-start-date").addEventListener("change", onManualPeriodDateEdit);
+  $("coinc-end-date").addEventListener("input", onManualPeriodDateEdit);
+  $("coinc-end-date").addEventListener("change", onManualPeriodDateEdit);
   $("coinc-refresh").addEventListener("click", () => loadCoincidencePeriod({ forceRefresh: true }));
   $("coinc-config-filter").addEventListener("change", event => {
     coinc.configFilter = event.target.value || "all";
@@ -1510,6 +2042,7 @@ function initCoincidenceControls() {
   });
   $("coinc-granularity").addEventListener("change", event => {
     coinc.granularity = event.target.value || "auto";
+    coinc.chartPage = 0;
     coinc.bucketFilter = null;
     renderCoincidenceView();
   });
@@ -1542,6 +2075,63 @@ function initCoincidenceControls() {
     renderCoincidenceView();
   });
   $("coinc-export-csv").addEventListener("click", exportCoincidenceCsv);
+  $("coinc-export-records").addEventListener("click", () => exportScientificCsv("records"));
+  $("coinc-export-chart").addEventListener("click", () => exportScientificCsv("chart"));
+  const exportMenu = $("coinc-export-menu");
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && exportMenu.open) { exportMenu.open = false; exportMenu.querySelector("summary").focus(); }
+  });
+  document.addEventListener("click", event => { if (exportMenu.open && !exportMenu.contains(event.target)) exportMenu.open = false; });
+  $("coinc-series-type").addEventListener("change", event => {
+    coinc.seriesType = event.target.value === "exclusive" ? "exclusive" : "inclusive";
+    coinc.bucketFilter = null; coinc.chartPage = 0; renderCoincidenceView();
+  });
+  $("coinc-exclusive-series").addEventListener("change", event => {
+    coinc.exclusiveMultiplicity = [2,3,4].includes(Number(event.target.value)) ? Number(event.target.value) : 2;
+    coinc.bucketFilter = null; coinc.chartPage = 0; renderCoincidenceView();
+  });
+  $("coinc-show-unavailable").addEventListener("change", event => { coinc.showUnavailable = event.target.checked; renderCoincidenceView(); });
+  $("coinc-metric").addEventListener("change", () => { $("coinc-metric").value = "counts"; renderCoincidenceView(); });
+  $("coinc-chart-prev").addEventListener("click", () => { coinc.chartPage = Math.max(0,coinc.chartPage-1); renderCoincidenceChart(coinc.lastAgg); });
+  $("coinc-chart-next").addEventListener("click", () => { coinc.chartPage++; renderCoincidenceChart(coinc.lastAgg); });
+  window.addEventListener("resize", () => { if (state.page === "coincidence-summary" && coinc.lastAgg) renderCoincidenceChart(coinc.lastAgg); });
+}
+
+function adjacentLimaDate(date, delta) {
+  const ms = Date.parse(`${date}T00:00:00Z`);
+  return Number.isFinite(ms) ? new Date(ms + delta * 86400000).toISOString().slice(0, 10) : "";
+}
+function shiftCoincidenceDate(delta) {
+  const date = adjacentLimaDate(coinc.dailyDate, delta);
+  if (date && date <= limaToday()) selectCoincidenceDate(date);
+}
+function selectCoincidenceDate(date) {
+  coinc.dailyDate = date;
+  coinc.bucketFilter = null;
+  loadCoincidencePeriod();
+}
+
+function renderCoincidenceDates() {
+  const daily = coinc.summaryMode === "daily";
+  $("coinc-daily-controls").hidden = !daily;
+  $("coinc-period-controls").hidden = daily;
+  $("coinc-custom-dates").hidden = false;
+  document.querySelectorAll("[data-summary-mode]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.summaryMode === coinc.summaryMode)));
+  const today = limaToday();
+  $("coinc-daily-date").max = today;
+  $("coinc-daily-date").value = coinc.dailyDate;
+  $("coinc-next-day").disabled = !coinc.dailyDate || coinc.dailyDate >= today;
+  $("coinc-prev-day").disabled = !coinc.dailyDate;
+  const range = coinc.lastRange;
+  $("coinc-selected-heading").textContent = daily
+    ? `${I18N.coincDaily} · ${coinc.dailyDate || "—"}`
+    : `${I18N.coincPeriod} · ${range?.valid ? `${range.startDate} – ${range.endDate}` : "—"}${range?.kind === "rolling" ? ` · ${I18N.coincLast24h}` : ""}`;
+  const dates = $("coinc-published-dates");
+  dates.replaceChildren();
+  for (const date of Object.keys(coinc.calendar?.days || {}).sort()) dates.append(new Option(date, date));
+  const count = coinc.calendar?.days?.[coinc.dailyDate];
+  $("coinc-date-availability").hidden = !daily || !coinc.calendar || count > 0;
+  $("coinc-date-availability").textContent = count > 0 ? t("coincPublishedDate", {count}) : I18N.coincNoPublishedDate;
 }
 
 function updateCoincPresetButtons() {
@@ -1550,28 +2140,53 @@ function updateCoincPresetButtons() {
   });
 }
 
-function leaveCoincidence(nextMode) {
-  if (state.mode === "coincidence") {
-    coinc.abort?.abort();
-    coinc.loading = false;
+// Dataset mode belongs only to Chunk Analysis; routing never changes it.
+function applyRoute() {
+  const route = location.hash.slice(1);
+  const page = ["overview", "analysis", "coincidence-summary"].includes(route) ? route : "overview";
+  if (route !== page) history.replaceState(null, "", `${location.pathname}${location.search}#${page}`);
+  const previous = state.page;
+  state.page = page;
+  document.querySelectorAll("[data-primary-view]").forEach(view => { view.hidden = view.dataset.primaryView !== page; });
+  document.querySelectorAll(".primary-nav [data-page]").forEach(link => {
+    if (link.dataset.page === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  showHistory(false);
+  if (page === "analysis") { renderCalendar(); renderViewer(); }
+  if (page === "overview") { renderOverview(); refreshOverview(); }
+  if (page === "coincidence-summary") openCoincidenceSummary();
+  // Move focus out of the view that has just become hidden.
+  if (previous !== page && document.activeElement?.closest("[data-primary-view][hidden]")) {
+    document.querySelector(`.primary-nav [data-page="${page}"]`).focus();
   }
-  state.mode = nextMode;
+  window.monitorMotion?.route(page, previous !== page);
 }
 
 async function openCoincidenceSummary() {
-  if (state.mode === "calendar") leaveCalendar("coincidence");
-  else state.mode = "coincidence";
-  showHistory(false);
-  frameAbort?.abort();
-  state.frameUrl = null;
-  renderStatus();
-  renderViewer();
-  await loadCoincidencePeriod({ forceRefresh: false });
+  renderCoincidenceView();
+  if (!coinc.loading && !coinc.lastRange) await loadCoincidencePeriod();
 }
 
 async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
-  const mod = await getCoincModule();
   const reqId = ++coinc.requestId;
+  coinc.abort?.abort();
+  coinc.loading = true;
+  coinc.errorKey = null;
+  coinc.loadedChunks = [];
+  coinc.lastRange = null;
+  coinc.lastAgg = null;
+  renderCoincidenceView();
+  let mod;
+  try { mod = await getCoincModule(); }
+  catch {
+    if (reqId !== coinc.requestId) return;
+    coinc.loading = false;
+    coinc.errorKey = "coincFailed";
+    renderCoincidenceView();
+    return;
+  }
+  if (reqId !== coinc.requestId) return;
   coinc.abort?.abort();
   const controller = new AbortController();
   coinc.abort = controller;
@@ -1582,11 +2197,18 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
   $("coinc-start-date").max = today;
   $("coinc-end-date").max = today;
 
-  const range = mod.computePeriodRange(coinc.preset, {
+  const daily = coinc.summaryMode === "daily";
+  const range = mod.computePeriodRange(daily ? "custom" : coinc.preset, {
     nowMs: Date.now(),
-    customStart: coinc.customStart,
-    customEnd: coinc.customEnd,
+    customStart: daily ? coinc.dailyDate : coinc.customStart,
+    customEnd: daily ? coinc.dailyDate : coinc.customEnd,
   });
+  if (!daily && coinc.preset !== "custom" && range.valid) {
+    coinc.presetStart = range.startDate;
+    coinc.presetEnd = range.endDate;
+    $("coinc-start-date").value = range.startDate;
+    $("coinc-end-date").value = range.endDate;
+  }
   coinc.lastRange = range;
   coinc.errorKey = null;
   coinc.failedDates = [];
@@ -1595,16 +2217,17 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
     coinc.loading = false;
     coinc.loadedChunks = [];
     coinc.errorKey = range.errorKey;
-    if (state.mode === "coincidence") renderViewer();
+    if (state.page === "coincidence-summary") renderCoincidenceView();
     return;
   }
 
   coinc.loading = true;
-  if (state.mode === "coincidence") renderViewer();
+  if (state.page === "coincidence-summary") renderCoincidenceView();
 
   try {
+    if (!coinc.calendar && archive.calendar) coinc.calendar = archive.calendar;
     if (forceRefresh || !coinc.calendar) {
-      const cal = await archiveJson("calendar.json", signal);
+      const cal = await archiveResource("calendar.json", signal, {force:forceRefresh});
       if (!isActive()) return;
       if (cal.version !== 1 || cal.timezone !== "America/Lima" || !cal.days) {
         throw new Error("Invalid archive calendar");
@@ -1621,7 +2244,7 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
 
     if (missingDates.length) {
       const outcomes = await mod.mapWithConcurrency(missingDates, 4, async date => {
-        const day = await archiveJson(`days/${date}.json`, signal);
+        const day = await archiveResource(`days/${date}.json`, signal, {force:forceRefresh});
         if (day.version !== 1 || day.date !== date || !Array.isArray(day.chunks)) {
           throw new Error(`Invalid archive day: ${date}`);
         }
@@ -1661,18 +2284,19 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
     if (coinc.failedDates.length && coinc.failedDates.length === datesToLoad.length && !combined.length) {
       coinc.errorKey = "coincFailed";
     }
-    if (state.mode === "coincidence") renderViewer();
+    if (state.page === "coincidence-summary") renderCoincidenceView();
   } catch (error) {
     if (!isActive()) return;
     if (error?.name === "AbortError") return;
     coinc.loading = false;
     coinc.errorKey = "coincFailed";
-    if (state.mode === "coincidence") renderViewer();
+    if (state.page === "coincidence-summary") renderCoincidenceView();
   }
 }
 
 function toggleCoincCombo(combo) {
   coinc.userSelectedCombo = true;
+  coinc.seriesType = "inclusive"; coinc.chartPage = 0;
   if (!coinc.multiSelect) {
     coinc.selectedCombos = [combo];
   } else {
@@ -1688,28 +2312,40 @@ function toggleCoincCombo(combo) {
 }
 
 function availabilityLabel(stateName) {
+  if (stateName === "no_data") return I18N.noIndexedRecords;
+  if (stateName === "archive_unavailable") return I18N.archiveDataUnavailable;
+  if (stateName === "partial") return I18N.coincPartialTotal;
+  if (stateName === "unverified_calibration" || stateName === "pending_calibration") return I18N.coincUnverified;
+  if (stateName === "invalid_timing") return I18N.coincInvalidTiming;
   if (stateName === "not_analyzed") return I18N.coincStateNotAnalyzed;
   if (stateName === "malformed") return I18N.coincStateMalformed;
   return I18N.coincStateUnavailable;
 }
 
 function renderCoincidenceView() {
-  if (state.mode !== "coincidence") return;
+  if (state.page !== "coincidence-summary") return;
   updateCoincPresetButtons();
-  $("coinc-custom-dates").hidden = coinc.preset !== "custom";
+  renderCoincidenceDates();
   $("coinc-multi-toggle").checked = coinc.multiSelect;
   $("coinc-match-mode-wrap").hidden = !coinc.multiSelect;
   $("coinc-match-mode").value = coinc.matchMode;
   $("coinc-show-zero").checked = coinc.showZero;
+  $("coinc-series-type").value = coinc.seriesType;
+  $("coinc-exclusive-selector").hidden = coinc.seriesType !== "exclusive";
+  $("coinc-exclusive-series").value = String(coinc.exclusiveMultiplicity);
+  $("coinc-show-unavailable").checked = coinc.showUnavailable;
+  $("coinc-metric").value = "counts";
   $("coinc-min-count").value = String(coinc.minCount);
   $("coinc-sort").value = coinc.sortBy;
   $("coinc-granularity").value = coinc.granularity;
   $("coinc-boundary-note").textContent = I18N.coincBoundaryNote;
 
   const banner = $("coinc-banner");
+  $("coinc-combo-groups").setAttribute("aria-busy", String(coinc.loading));
   const warning = $("coinc-mixed-warning");
   banner.className = "coinc-banner";
   if (coinc.loading) {
+    banner.classList.add("loading");
     banner.hidden = false;
     banner.textContent = I18N.coincLoading;
   } else if (coinc.errorKey) {
@@ -1724,12 +2360,27 @@ function renderCoincidenceView() {
     banner.hidden = true;
   }
 
-  if (!coinc.mod || !coinc.lastRange?.valid) {
+  if (!coinc.mod || !coinc.lastRange?.valid || coinc.loading || coinc.errorKey) {
     warning.hidden = true;
     $("coinc-overview").replaceChildren();
     $("coinc-combo-groups").replaceChildren();
     $("coinc-table-body").replaceChildren();
+    $("coinc-exclusive-totals").replaceChildren();
+    $("coinc-time-chart").replaceChildren();
+    for (const id of ["coinc-chart-title", "coinc-chart-subtitle", "coinc-table-title", "coinc-table-subtitle"]) $(id).textContent = "";
+    $("coinc-chart-empty").hidden = true;
+    $("coinc-table-empty").hidden = true;
+    $("coinc-data-state").hidden = true;
+    $("coinc-config-bar").hidden = true;
+    $("coinc-scientific-detail-note").textContent = "";
     $("coinc-export-csv").disabled = true;
+    $("coinc-export-records").disabled = true;
+    $("coinc-export-chart").disabled = true;
+    for (const id of ["coinc-chart-stats","coinc-chart-legend","coinc-point-detail"]) $(id).replaceChildren();
+    $("coinc-chart-paging").hidden = true;
+    $("coinc-timestamp-warning").hidden = true;
+    coinc.chartSeries = [];
+    coinc.lastAgg = null;
     return;
   }
 
@@ -1742,23 +2393,27 @@ function renderCoincidenceView() {
     minCount: coinc.minCount,
     sortBy: coinc.sortBy,
     bucketRange: coinc.bucketFilter,
+    seriesType:coinc.seriesType,
+    selectedMultiplicities:[coinc.exclusiveMultiplicity],
+    showUnavailable:coinc.showUnavailable,
   });
   coinc.lastAgg = agg;
 
   // Populate configuration filter while keeping user selection valid.
   const cfgSelect = $("coinc-config-filter");
   const availableKeys = new Set(agg.configurations.map(c => c.key));
-  if (coinc.configFilter !== "all" && !availableKeys.has(coinc.configFilter)) {
-    coinc.configFilter = "all";
-  }
   cfgSelect.replaceChildren(new Option(t("coincConfigAll", { count: agg.periodChunkCount }), "all"));
   for (const cfg of agg.configurations) {
     const label = cfg.isUnknown ? I18N.coincConfigUnknown : cfg.label;
     cfgSelect.add(new Option(`${label} (${cfg.count})`, cfg.key));
   }
+  if (coinc.configFilter !== "all" && !availableKeys.has(coinc.configFilter)) {
+    cfgSelect.add(new Option(I18N.coincFilterAbsent, coinc.configFilter));
+  }
   cfgSelect.value = coinc.configFilter;
+  $("coinc-config-bar").hidden = agg.configurations.length <= 1 && coinc.configFilter === "all";
 
-  // Mixed / unknown configuration warning banner.
+  // Mixed / unknown configuration warning banner (concise; avoid stacking on unavailable historical datasets).
   const warnParts = [];
   if (agg.filteredMixedConfig) {
     const cfgList = agg.configurations
@@ -1766,48 +2421,49 @@ function renderCoincidenceView() {
       .join(" | ");
     warnParts.push(t("coincMixedWarning", { configs: cfgList }));
   }
-  if (agg.filteredUnknownConfig) {
+  if (agg.filteredUnknownConfig && agg.chunksWithAnyAvailable > 0) {
     warnParts.push(I18N.coincUnknownWarning);
   }
   warning.hidden = !warnParts.length;
   warning.textContent = warnParts.join(" ");
 
-  // Overview stats strip.
+  const detailNotes = [];
+  if (agg.totalChunks > 0 && !agg.chunksWithAnyAvailable) detailNotes.push(I18N.coincNoIndexedCounts);
+  if (agg.filteredUnknownConfig) detailNotes.push(I18N.coincUnknownWarning);
+  $("coinc-scientific-detail-note").textContent = detailNotes.join(" ");
+
+  // Compact coverage strip with explicit spacing/separators.
   const ov = $("coinc-overview");
   ov.replaceChildren();
-  const rangeText = coinc.lastRange.startDate === coinc.lastRange.endDate
-    ? coinc.lastRange.startDate
-    : `${coinc.lastRange.startDate} – ${coinc.lastRange.endDate}`;
-  const rangeKindText = coinc.lastRange.kind === "rolling" ? I18N.coincPeriodRolling : I18N.coincPeriodCalendar;
   const cfgSummary = agg.totalChunks === 0
-    ? "—"
+    ? ""
     : agg.filteredMixedConfig
       ? t("coincMixedBadge", { count: agg.configurations.length })
       : agg.filteredUnknownConfig
         ? I18N.coincConfigUnknown
-        : (agg.configurations.find(c => coinc.configFilter === "all" || c.key === coinc.configFilter)?.label || I18N.coincSingleConfig);
-  const latestText = agg.latestTimestampMs !== null
-    ? mod.limaIsoFromMs(agg.latestTimestampMs).slice(0, 19).replace("T", " ")
-    : "—";
-
-  const stats = [
-    [I18N.coincStatPeriod, rangeText, rangeKindText],
-    [I18N.coincStatAnalyzed, String(agg.totalChunks), coinc.configFilter !== "all" ? `${agg.periodChunkCount} total` : ""],
-    [I18N.coincStatAvailable, String(agg.chunksWithAnyAvailable), `${agg.chunksFullyAvailable}/${agg.totalChunks}`],
-    [I18N.coincStatIncomplete, String(agg.chunksWithUnavailable), agg.chunksWithMalformed ? `${agg.chunksWithMalformed} ${I18N.coincStateMalformed}` : ""],
-    [I18N.coincStatConfig, cfgSummary, ""],
-    [I18N.coincStatLatest, latestText, agg.latestChunkId || ""],
-  ];
-  for (const [label, value, sub] of stats) {
-    const card = element("div", "coinc-stat");
-    card.append(element("span", "coinc-stat-label", label), element("span", "coinc-stat-value", value));
-    if (sub) card.append(element("span", "coinc-stat-sub", sub));
-    ov.append(card);
-  }
+        : (agg.configurations.find(c => coinc.configFilter === "all" || c.key === coinc.configFilter)?.label || "");
+  ov.setAttribute("aria-label", I18N.coincCoverage);
+  const pubText = `${t("coincPublishedShort", {count:agg.periodChunkCount})}${coinc.configFilter !== "all" ? ` · ${t("coincFiltered", {count:agg.totalChunks})}` : ""}${coinc.failedDates.length ? ` · ${I18N.coincPartialTotal}` : ""}`;
+  const usableText = agg.chunksWithAnyAvailable === 0
+    ? I18N.coincUsableZeroShort
+    : `${t("coincUsableShort", {avail:agg.chunksWithAnyAvailable})}${agg.chunksIncomplete > 0 ? ` · ${t("coincIncompleteShort", {incomplete:agg.chunksIncomplete})}` : ""}`;
+  const sep = () => { const s = element("span", "coinc-cov-sep", " · "); s.setAttribute("aria-hidden", "true"); return s; };
+  ov.append(element("span", "coinc-coverage-published", pubText), sep(), element("span", "coinc-coverage-usable", usableText));
+  if (cfgSummary) ov.append(sep(), element("span", "coinc-coverage-config", cfgSummary));
+  const dataState = $("coinc-data-state");
+  dataState.textContent = !agg.totalChunks ? (agg.periodChunkCount ? I18N.coincFilterAbsent : I18N.coincEmptyNoChunks)
+    : !agg.chunksWithAnyAvailable ? I18N.coincUnavailableSummary
+    : agg.chunksIncomplete || coinc.failedDates.length ? I18N.coincPartialCounts : "";
+  dataState.hidden = !dataState.textContent;
 
   // Combination cards grouped into Double, Triple, Quadruple.
   const groupsWrap = $("coinc-combo-groups");
   groupsWrap.replaceChildren();
+  const allInclUnavailable = !agg.chunksWithAnyAvailable;
+  const allInclComplete = agg.totalChunks > 0 && !coinc.failedDates.length && mod.ALL_COMBOS.every(c => {
+    const s = agg.comboStats[c];
+    return s.total !== null && s.availableChunks === agg.totalChunks && !s.unavailableChunks && !s.notAnalyzedChunks && !Object.keys(s.states || {}).length;
+  });
   const groupDefs = [
     [I18N.coincGroupDouble, mod.DOUBLE_COMBOS],
     [I18N.coincGroupTriple, mod.TRIPLE_COMBOS],
@@ -1819,7 +2475,7 @@ function renderCoincidenceView() {
     const grid = element("div", "coinc-combo-grid");
     for (const combo of combos) {
       const st = agg.comboStats[combo];
-      const selected = coinc.selectedCombos.includes(combo);
+      const selected = coinc.seriesType === "inclusive" && coinc.selectedCombos.includes(combo);
       const btn = element("button", `coinc-combo-card${(st.total ?? 0) > 0 ? " has-events" : ""}`);
       btn.type = "button";
       btn.dataset.combo = combo;
@@ -1829,15 +2485,21 @@ function renderCoincidenceView() {
       const head = element("div", "coinc-combo-head");
       head.append(element("span", "coinc-combo-name", combo));
       const totalEl = element("span", `coinc-combo-total${st.total === null ? " unavail" : ""}`,
-        st.total === null ? "—" : String(st.total));
-      const metaEl = element("span", "coinc-combo-meta",
-        `${t("coincChunksHit", { count: st.matchingChunks })} · ${t("coincAvailCov", { avail: st.availableChunks, total: agg.totalChunks })}`);
-      btn.append(head, totalEl, metaEl);
-      if (st.unavailableChunks > 0 || st.notAnalyzedChunks > 0) {
-        const covParts = [];
-        if (st.unavailableChunks > 0) covParts.push(t("coincUnavailCov", { unavail: st.unavailableChunks }));
-        if (st.notAnalyzedChunks > 0) covParts.push(t("coincNotAnalyzedCov", { na: st.notAnalyzedChunks }));
-        btn.append(element("span", "coinc-combo-cov", covParts.join(" · ")));
+        st.total === null ? "\u2014" : String(st.total));
+      if (st.total === null) totalEl.setAttribute("aria-label", I18N.coincStateUnavailable);
+      btn.append(head, totalEl);
+      if (!allInclUnavailable && !allInclComplete) {
+        btn.append(element("span", "coinc-combo-meta", t("coincAvailCov", { avail: st.availableChunks, total: agg.totalChunks })));
+      }
+      if (!allInclUnavailable) {
+        if (st.total === null) btn.append(element("span", "coinc-combo-cov", I18N.coincStateUnavailable));
+        appendCoincidenceResultNotes(btn, st, agg);
+        if (st.unavailableChunks > 0 || st.notAnalyzedChunks > 0) {
+          const covParts = [];
+          if (st.unavailableChunks > 0) covParts.push(t("coincUnavailCov", { unavail: st.unavailableChunks }));
+          if (st.notAnalyzedChunks > 0) covParts.push(t("coincNotAnalyzedCov", { na: st.notAnalyzedChunks }));
+          btn.append(element("span", "coinc-combo-cov", covParts.join(" · ")));
+        }
       }
       grid.append(btn);
     }
@@ -1845,28 +2507,52 @@ function renderCoincidenceView() {
     groupsWrap.append(groupBox);
   }
 
-  // Time-distribution chart for primary selected combination.
-  const primaryCombo = coinc.selectedCombos[0] || "A-D";
-  renderCoincidenceChart(agg, primaryCombo);
+  const exclusive = $("coinc-exclusive-totals");
+  exclusive.replaceChildren();
+  const allExclUnavailable = [2, 3, 4].every(n => agg.exclusiveStats[n].total === null);
+  const allExclComplete = agg.totalChunks > 0 && !coinc.failedDates.length && [2, 3, 4].every(n => {
+    const s = agg.exclusiveStats[n];
+    return s.total !== null && s.availableChunks === agg.totalChunks && !Object.keys(s.states || {}).length;
+  });
+  for (const n of [2, 3, 4]) {
+    const st = agg.exclusiveStats[n];
+    const card = element("div", "coinc-exclusive-card");
+    card.dataset.multiplicity = String(n);
+    const totalNode = element("strong", `coinc-combo-total${st.total === null ? " unavail" : ""}`, st.total === null ? "\u2014" : String(st.total));
+    if (st.total === null) totalNode.setAttribute("aria-label", I18N.coincStateUnavailable);
+    card.append(element("span", "coinc-combo-name", t("coincExclusiveFold", {n})), totalNode);
+    if (!allExclUnavailable && !allExclComplete) {
+      card.append(element("span", "coinc-combo-meta", t("coincAvailCov", {avail:st.availableChunks, total:agg.totalChunks})));
+    }
+    if (!allExclUnavailable) appendCoincidenceResultNotes(card, st, agg);
+    exclusive.append(card);
+  }
+
+  // Every selected series uses the same configuration-scoped publication inventory.
+  const primaryCombo = coinc.seriesType === "exclusive" ? `exclusive:${coinc.exclusiveMultiplicity}` : coinc.selectedCombos[0] || "A-D";
+  renderCoincidenceChart(agg);
 
   // Matching chunks table.
   $("coinc-table-title").textContent = t("coincTableTitle", { chunks: agg.matchingChunkCount, rows: agg.rows.length });
   const ruleText = coinc.matchMode === "all" ? I18N.coincMatchAll : I18N.coincMatchAny;
-  let tableSub = coinc.selectedCombos.length > 1
+  let tableSub = coinc.seriesType === "inclusive" && coinc.selectedCombos.length > 1
     ? t("coincTableSubMulti", { combos: coinc.selectedCombos.join(", "), rule: ruleText })
-    : t("coincTableSubSingle", { combo: primaryCombo });
+    : t("coincTableSubSingle", { combo: statisticalSeriesLabel(primaryCombo) });
   if (coinc.bucketFilter) tableSub += ` · ${t("coincBucketFiltered", { label: coinc.bucketFilter.label })}`;
   $("coinc-table-subtitle").textContent = tableSub;
 
   const tbody = $("coinc-table-body");
   tbody.replaceChildren();
   const emptyEl = $("coinc-table-empty");
-  $("coinc-export-csv").disabled = agg.rows.length === 0;
+  $("coinc-export-csv").disabled = agg.rows.length === 0 || coinc.seriesType !== "inclusive";
+  $("coinc-export-records").disabled = agg.rows.length === 0;
+  $("coinc-export-chart").disabled = !coinc.chartSeries.some(s=>s.points.length);
 
   if (!agg.rows.length) {
     emptyEl.hidden = false;
     emptyEl.textContent = agg.totalChunks === 0
       ? I18N.coincEmptyNoChunks
+      : !agg.chunksWithAnyAvailable ? I18N.coincUnavailableSummary
       : t("coincEmptyZeroEvents", { count: agg.totalChunks });
     return;
   }
@@ -1875,7 +2561,10 @@ function renderCoincidenceView() {
   for (const row of agg.rows) {
     const tr = document.createElement("tr");
     const timeStr = row.timestamp.slice(0, 19).replace("T", " ");
-    tr.append(element("td", "", timeStr));
+    const timeCell = element("td", "", timeStr);
+    timeCell.dataset.measurement = row.timestamp;
+    if (row.timestampConflict) timeCell.append(element("small", "coinc-result-notes", I18N.timestampIdConflict));
+    tr.append(timeCell);
 
     const tdChunk = document.createElement("td");
     tdChunk.textContent = row.chunkId;
@@ -1884,7 +2573,7 @@ function renderCoincidenceView() {
     }
     tr.append(tdChunk);
 
-    tr.append(element("td", "", row.combination));
+    tr.append(element("td", "", statisticalSeriesLabel(row.combination)));
 
     const tdCount = document.createElement("td");
     if (row.availability === "available") {
@@ -1895,14 +2584,19 @@ function renderCoincidenceView() {
     tr.append(tdCount);
 
     const cfgText = row.provenance.isUnknown ? I18N.coincConfigUnknown : row.provenance.label;
-    tr.append(element("td", "", cfgText));
+    const cfgCell = element("td");
+    const details = element("details");
+    const brief = element("summary", "", row.provenance.isUnknown ? I18N.coincConfigUnknown : `${row.provenance.analyzer_version || "?"} | ${row.provenance.coincidence_window_ns ?? "?"} ns`);
+    brief.title = cfgText;
+    details.append(brief,element("p", "", cfgText),element("p", "", row.publicationIdentity),element("p", "", `${I18N.sourceMeasurementTime}: ${row.sourceTimestamp || row.timestampSource}`));
+    cfgCell.append(details); tr.append(cfgCell);
 
     const tdAct = document.createElement("td");
-    const openBtn = element("button", "coinc-open-btn", I18N.coincOpenPlot);
+    const openBtn = element("button", "coinc-open-btn", row.seriesType === "exclusive" ? I18N.inspectDataset : I18N.coincOpenPlot);
     openBtn.type = "button";
     openBtn.dataset.chunkId = row.chunkId;
     openBtn.dataset.combo = row.combination;
-    openBtn.addEventListener("click", () => openCoincidenceChunkPlot(row.entry, row.combination));
+    openBtn.addEventListener("click", () => openStatisticalPublication(row.entry, row.combination));
     tdAct.append(openBtn);
     tr.append(tdAct);
 
@@ -1910,138 +2604,181 @@ function renderCoincidenceView() {
   }
 }
 
-function renderCoincidenceChart(agg, combo) {
-  const mod = coinc.mod;
-  const svg = $("coinc-time-chart");
-  const emptyEl = $("coinc-chart-empty");
-  svg.replaceChildren();
-  $("coinc-clear-bucket").hidden = !coinc.bucketFilter;
-  $("coinc-chart-title").textContent = t("coincChartTitle", { combo });
-
-  const series = mod.buildTimeSeries(agg.filteredItems, combo, coinc.lastRange, coinc.granularity);
-  const unitLabel = series.granularity === "day" ? I18N.coincUnitDay : I18N.coincUnitHour;
-  $("coinc-chart-subtitle").textContent = series.granularity === "chunk"
-    ? I18N.coincChartSubChunk
-    : t("coincChartSubBucket", { unit: unitLabel });
-
-  if (!series.points.length || agg.totalChunks === 0) {
-    svg.hidden = true;
-    emptyEl.hidden = false;
-    emptyEl.textContent = I18N.coincChartEmpty;
-    return;
+function appendCoincidenceResultNotes(node, stat, agg) {
+  const labels = [];
+  if (stat.total !== null && (stat.availableChunks < agg.totalChunks || coinc.failedDates.length)) labels.push(I18N.coincPartialTotal);
+  if (agg.filteredMixedConfig) labels.push(I18N.coincMixedTotal);
+  else if (stat.total !== null && (agg.filteredUnknownConfig || agg.filteredItems.some(item => item.prov.isIncomplete))) labels.push(I18N.coincUnknownTotal);
+  for (const [state, count] of Object.entries(stat.states)) {
+    if (!["unavailable", "not_analyzed"].includes(state)) labels.push(`${availabilityLabel(state)}: ${count}`);
   }
-  svg.hidden = false;
-  emptyEl.hidden = true;
-
-  const left = 36, right = 746, top = 16, bottom = 142;
-  const plotW = right - left, plotH = bottom - top;
-  const maxVal = Math.max(1, series.maxVal);
-  const n = series.points.length;
-
-  // Horizontal grid lines & Y axis labels.
-  const yTicks = [0, Math.ceil(maxVal / 2), maxVal];
-  const uniqueTicks = [...new Set(yTicks)];
-  for (const tick of uniqueTicks) {
-    const y = bottom - (tick / maxVal) * plotH;
-    svg.append(svgNode("line", { class: "coinc-grid", x1: left, y1: y, x2: right, y2: y, "stroke-dasharray": "3 4" }));
-    svg.append(svgNode("text", { x: left - 6, y: y + 3, "text-anchor": "end" }, String(tick)));
-  }
-
-  const slot = plotW / Math.max(1, n);
-  const barW = Math.max(2, Math.min(28, slot * 0.78));
-
-  series.points.forEach((pt, idx) => {
-    if (pt.status === "no_data") return; // Leave empty gap for missing observations (never zero!).
-    const cx = left + slot * idx + slot / 2;
-    const x = cx - barW / 2;
-    const isUnavail = pt.value === null;
-    const h = isUnavail ? 8 : pt.value === 0 ? 3 : Math.max(4, (pt.value / maxVal) * plotH);
-    const y = bottom - h;
-    const classes = ["coinc-bar"];
-    if (isUnavail) classes.push("unavailable");
-    else if (pt.value === 0) classes.push("zero");
-    if (coinc.bucketFilter && coinc.bucketFilter.key === pt.key) classes.push("active-bucket");
-
-    const rect = svgNode("rect", {
-      class: classes.join(" "),
-      x: x.toFixed(1),
-      y: y.toFixed(1),
-      width: barW.toFixed(1),
-      height: h.toFixed(1),
-      rx: "1.5",
-      tabindex: "0",
-      role: "button",
-      "data-key": pt.key,
-    });
-    const tipText = isUnavail
-      ? `${pt.label} · ${combo}: ${availabilityLabel(pt.status)}`
-      : `${pt.label} · ${combo}: ${pt.value} (${t("coincChunksHit", { count: pt.chunkCount })})`;
-    rect.setAttribute("aria-label", tipText);
-    rect.append(svgNode("title", {}, tipText));
-    const activate = () => {
-      if (pt.kind === "chunk" && pt.entry) {
-        openCoincidenceChunkPlot(pt.entry, combo);
-      } else {
-        coinc.bucketFilter = coinc.bucketFilter?.key === pt.key
-          ? null
-          : { key: pt.key, label: pt.label, startMs: pt.startMs, endMs: pt.endMs };
-        renderCoincidenceView();
-      }
-    };
-    rect.addEventListener("click", activate);
-    rect.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
-    });
-    svg.append(rect);
-  });
-
-  // X axis labels (up to 5 evenly spaced labels).
-  const labelIndices = n <= 5
-    ? Array.from({ length: n }, (_, i) => i)
-    : [0, Math.floor((n - 1) * 0.25), Math.floor((n - 1) * 0.5), Math.floor((n - 1) * 0.75), n - 1];
-  for (const idx of [...new Set(labelIndices)]) {
-    const pt = series.points[idx];
-    const x = left + slot * idx + slot / 2;
-    const anchor = idx === 0 ? "start" : idx === n - 1 ? "end" : "middle";
-    svg.append(svgNode("text", { x: x.toFixed(1), y: bottom + 18, "text-anchor": anchor }, pt.label));
-  }
+  if (labels.length) node.append(element("span", "coinc-result-notes", labels.join(" · ")));
 }
 
-async function openCoincidenceChunkPlot(entry, combo) {
+function statisticalSeriesLabel(series) {
+  return /^exclusive:[234]$/.test(series) ? t("coincExclusiveFold", {n:series.split(":")[1]}) : series;
+}
+function openStatisticalPublication(entry, series) {
+  return openCoincidenceChunkPlot(entry, series, {datasetSummary:/^exclusive:[234]$/.test(series)});
+}
+function describeChartPoint(point, series) {
+  if (!point) return I18N.coincChartEmpty;
+  const times = `${coinc.mod.limaIsoFromMs(point.startMs)}${point.startMs!==point.endMs ? ` / ${coinc.mod.limaIsoFromMs(point.endMs)}` : ""}`;
+  const config = point.configurations.length>1 ? I18N.coincMixedTotal : point.configurations[0]?.isUnknown || point.configurations[0]?.isIncomplete ? I18N.coincUnknownTotal : point.configurations[0]?.label || I18N.coincConfigUnknown;
+  const quality = [point.status!=="available" ? availabilityLabel(point.status) : "", ...Object.keys(point.states).map(state=>`${availabilityLabel(state)}: ${point.states[state]}`),config].filter(Boolean).join(" | ");
+  return t("chartPointDetail", {time:times, series:statisticalSeriesLabel(series), count:point.value===null?I18N.coincStateUnavailable:point.value, avail:point.availableCount,total:point.chunkCount,unavail:point.unavailableCount,quality});
+}
+function renderCoincidenceChart(agg) {
+  if (!agg || !coinc.mod) return;
+  const mod=coinc.mod, svg=$("coinc-time-chart"), empty=$("coinc-chart-empty");
+  svg.replaceChildren(); svg.setAttribute("role","group");
+  $("coinc-clear-bucket").hidden=!coinc.bucketFilter;
+  const ids=coinc.seriesType==="exclusive" ? [`exclusive:${coinc.exclusiveMultiplicity}`] : coinc.selectedCombos;
+  const list=ids.map(id=>mod.buildTimeSeries(agg.filteredItems,id,coinc.lastRange,coinc.granularity,{failedDates:coinc.failedDates}));
+  coinc.chartSeries=list;
+  const resolution=list[0]?.granularity || "chunk";
+  const unit=resolution==="chunk"?I18N.coincGranChunk:resolution==="hour"?I18N.coincGranHour:I18N.coincGranDay;
+  $("coinc-chart-title").textContent=`${I18N.coincidenceCounts} · ${ids.map(statisticalSeriesLabel).join(", ")}`;
+  $("coinc-chart-subtitle").textContent=`${unit} · America/Lima${coinc.seriesType==="exclusive" ? ` · ${I18N.exclusivePlotNote}` : ""}`;
+  const timestampWarning=$("coinc-timestamp-warning");
+  timestampWarning.hidden=!agg.timestampConflicts&&!agg.invalidTimestampRecords;
+  timestampWarning.textContent=t("timestampWarning",{conflicts:agg.timestampConflicts,invalid:agg.invalidTimestampRecords});
+  const stats=$("coinc-chart-stats"),legend=$("coinc-chart-legend");stats.replaceChildren();legend.replaceChildren();
+  const colors=Array.from({length:11},(_,i)=>`var(--series-${i+1})`);
+  const number = value=>value===null?I18N.coincStateUnavailable:new Intl.NumberFormat(locales[language],{maximumFractionDigits:2}).format(value);
+  list.forEach((series,i)=>{
+    const card=element("div","series-statistics");
+    card.append(element("h4","",statisticalSeriesLabel(series.combo)));
+    const metrics=element("dl","series-metrics");
+    const addMetric=(label,value,detail="")=>{
+      const group=element("div");group.append(element("dt","",label),element("dd","",value));
+      if(detail) group.append(element("small","",detail));metrics.append(group);
+    };
+    addMetric(I18N.metricTotal,number(series.total));
+    addMetric(I18N.metricMaximum,series.validBuckets?number(series.maxVal):I18N.coincStateUnavailable);
+    addMetric(I18N.metricMean,number(series.mean),t("validBucketCount",{n:series.validBuckets,unit}));
+    addMetric(I18N.metricCoverage,`${series.availableChunks}/${series.availableChunks+series.unavailableChunks}`,t("metricCoverageDetail",{available:series.availableChunks,unavailable:series.unavailableChunks}));
+    card.append(metrics);
+    const qualifications=[];
+    if (series.partial || coinc.failedDates.length) qualifications.push(I18N.coincPartialTotal);
+    if (agg.filteredMixedConfig) qualifications.push(I18N.coincMixedTotal);
+    else if (agg.filteredUnknownConfig || agg.filteredItems.some(item=>item.prov.isIncomplete)) qualifications.push(I18N.coincUnknownTotal);
+    if(qualifications.length) card.append(element("p","",qualifications.join(" | ")));
+    stats.append(card);
+    const label=element("span","coinc-series-label",statisticalSeriesLabel(series.combo));
+    label.style.setProperty("--series-color",colors[i%colors.length]);legend.append(label);
+  });
+  const availabilityLegend=$("coinc-availability-legend");availabilityLegend.replaceChildren();
+  for(const [symbol,key] of [["0","legendZero"],["\u00d7","legendMissing"],["?","legendUnavailable"],["T","legendTiming"],["C","legendCalibration"],["--","legendPartial"]]) {
+    const item=element("span");item.append(element("b","",symbol),element("span","",I18N[key]));availabilityLegend.append(item);
+  }
+  const all=list[0]?.points || [], pageSize=120, pages=Math.max(1,Math.ceil(all.length/pageSize));
+  coinc.chartPage=Math.min(Math.max(0,coinc.chartPage),pages-1);
+  const start=coinc.chartPage*pageSize, points=all.slice(start,start+pageSize);
+  $("coinc-chart-paging").hidden=pages<=1;
+  $("coinc-chart-prev").disabled=coinc.chartPage===0;
+  $("coinc-chart-next").disabled=coinc.chartPage===pages-1;
+  $("coinc-chart-window").textContent=t("chartWindow",{first:start+1,last:start+points.length,total:all.length});
+  $("coinc-point-detail").textContent=coinc.bucketFilter
+    ? describeChartPoint(all.find(p=>p.key===coinc.bucketFilter.key) || points[0],ids[0]) : "";
+  if (!points.length) {svg.hidden=true;empty.hidden=false;empty.textContent=I18N.coincChartEmpty;return;}
+  svg.hidden=false;
+  empty.hidden=list.some(series=>series.validBuckets>0);
+  empty.textContent=agg.totalChunks ? I18N.coincStateUnavailable : I18N.coincEmptyNoChunks;
+  const left=Math.max(48,String(Math.max(1,...list.map(series=>series.maxVal))).length*8+16),top=30,bottom=212,rightPad=18,height=274;
+  const viewWidth=Math.max(300,svg.parentElement.clientWidth || 760);
+  const width=Math.max(viewWidth,left+rightPad+points.length*Math.max(14,ids.length*10));
+  svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.style.width=`${width}px`;svg.style.height=`${height}px`;
+  const right=width-rightPad,plotW=right-left,plotH=bottom-top;
+  const max=Math.max(1,...list.map(series=>series.maxVal));
+  for (const tick of [...new Set([0,Math.ceil(max/2),max])]) {
+    const y=bottom-tick/max*plotH;
+    svg.append(svgNode("line",{class:"coinc-grid",x1:left,y1:y,x2:right,y2:y,"stroke-dasharray":"3 4"}));
+    svg.append(svgNode("text",{x:left-7,y:y+4,"text-anchor":"end","data-count-tick":tick},new Intl.NumberFormat(locales[language],{maximumFractionDigits:0}).format(tick)));
+  }
+  svg.append(svgNode("text",{x:left,y:16},I18N.coincidenceCounts));
+  const slot=plotW/points.length,barW=Math.max(2,Math.min(26,slot*.78/ids.length));
+  list.forEach((series,seriesIndex)=>series.points.slice(start,start+pageSize).forEach((point,index)=>{
+    const cx=left+slot*(index+.5)+(seriesIndex-(ids.length-1)/2)*(barW+1);
+    const unavailable=point.value===null, marker=unavailable?(point.status==="no_data"?"×":point.states.invalid_timing?"T":point.states.unverified_calibration||point.states.pending_calibration?"C":"?"):point.value===0?"0":"";
+    const h=unavailable||point.value===0?4:Math.max(2,point.value/max*plotH), y=bottom-h;
+    const rect=svgNode("rect",{class:`coinc-bar ${unavailable?"unavailable":point.value===0?"zero":""}${point.status==="partial"?" partial":""}${coinc.bucketFilter?.key===point.key?" active-bucket":""}`,x:cx-barW/2,y,width:barW,height:h,tabindex:0,role:"button","data-key":point.key,"data-series":series.combo});
+    rect.style.setProperty("--series-color",colors[seriesIndex%colors.length]);
+    const detail=describeChartPoint(point,series.combo);
+    rect.setAttribute("aria-label",detail);rect.append(svgNode("title",{},detail));
+    const inspect=()=>{$("coinc-point-detail").textContent=detail;};
+    rect.addEventListener("focus",inspect);rect.addEventListener("mouseenter",inspect);
+    const activate=()=>{
+      if (point.kind==="chunk"&&point.entry) openStatisticalPublication(point.entry,series.combo);
+      else {
+        coinc.bucketFilter=coinc.bucketFilter?.key===point.key?null:{key:point.key,label:`${mod.limaIsoFromMs(point.startMs)} / ${mod.limaIsoFromMs(point.endMs)}`,startMs:point.startMs,endMs:point.endMs};
+        renderCoincidenceView();
+        [...svg.querySelectorAll(".coinc-bar")].find(node=>node.dataset.key===point.key&&node.dataset.series===series.combo)?.focus();
+      }
+    };
+    if(point.kind!=="chunk") rect.setAttribute("aria-pressed",String(coinc.bucketFilter?.key===point.key));
+    rect.addEventListener("click",activate);rect.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
+    svg.append(rect);
+    if (marker) svg.append(svgNode("text",{x:cx,y:bottom-8,"text-anchor":"middle","pointer-events":"none"},marker));
+  }));
+  const every=Math.max(1,Math.ceil(105/slot));
+  points.forEach((point,i)=>{
+    if (i%every && i!==points.length-1) return;
+    const x=left+slot*(i+.5),anchor=i===0?"start":i===points.length-1?"end":"middle";
+    const label=svgNode("text",{x,y:bottom+24,"text-anchor":anchor});
+    label.append(svgNode("tspan",{x,dy:0},mod.limaIsoFromMs(point.startMs).slice(5,10)));
+    if (resolution!=="day") label.append(svgNode("tspan",{x,dy:16},mod.limaIsoFromMs(point.startMs).slice(11,19)));
+    svg.append(label);
+  });
+}
+
+async function openCoincidenceChunkPlot(entry, combo, {datasetSummary=false} = {}) {
   if (!entry || !entry.id) return;
   const mod = await getCoincModule();
   const tsMs = mod.parseChunkTimestampMs(entry);
   const date = Number.isFinite(tsMs) ? mod.limaDateString(new Date(tsMs)) : (entry.timestamp || "").slice(0, 10);
 
   // Select exact detector combination and switch cleanly to archive viewer.
-  state.selected = new Set(combo.split("-").filter(ch => panels.includes(ch)));
-  state.summaryView = false;
+  if (!datasetSummary) state.selected = new Set(combo.split("-").filter(ch => panels.includes(ch)));
+  state.summaryView = datasetSummary;
   state.plotId = null;
-  leaveCoincidence("calendar");
+  archiveAbort?.abort();
+  state.mode = "calendar";
   renderSelection();
 
   if (coinc.calendar) archive.calendar = coinc.calendar;
   archive.date = date;
   const cachedDay = coinc.dayCache.get(date);
   if (Array.isArray(cachedDay) && cachedDay.length) {
-    archive.chunks = [...cachedDay].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+    // Use the exact publication chosen by aggregation, even if another storage
+    // reference for this chunk appears earlier in the cached index.
+    archive.chunks = [entry, ...cachedDay.filter(c => c.id !== entry.id)]
+      .sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
     archive.count = archive.chunks.length;
     archive.message = null;
-    if (!archive.chunks.some(c => c.id === entry.id)) {
-      archive.chunks.unshift(entry);
-      archive.count = archive.chunks.length;
-    }
   } else {
     archive.chunks = [entry];
     archive.count = 1;
     archive.message = null;
   }
-  await chooseArchiveChunk(entry.id, "current");
+  const loading = chooseArchiveChunk(entry.id, "current");
+  location.hash = "analysis";
+  applyRoute();
+  await loading;
 }
 
 function exportCoincidenceCsv() {
-  if (!coinc.mod || !coinc.lastAgg || !coinc.lastAgg.rows.length) return;
+  if (!coinc.mod || !coinc.lastAgg || !coinc.lastAgg.rows.length || coinc.seriesType !== "inclusive") return;
   const csv = coinc.mod.buildCoincidenceCsv(coinc.lastAgg.rows);
+  downloadStatisticalCsv(csv,"coincidences");
+}
+function exportScientificCsv(format) {
+  if (!coinc.mod || !coinc.lastAgg) return;
+  const options={range:coinc.lastRange,failedDates:coinc.failedDates};
+  const csv=format==="chart"?coinc.mod.buildTimeSeriesCsv(coinc.chartSeries,options):coinc.mod.buildChunkRecordsCsv(coinc.lastAgg.rows,options);
+  downloadStatisticalCsv(csv,`${format}-v2-${coinc.seriesType}`);
+}
+function downloadStatisticalCsv(csv,kind) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -2049,7 +2786,7 @@ function exportCoincidenceCsv() {
     ? `${coinc.lastRange.startDate}_to_${coinc.lastRange.endDate}`
     : coinc.preset;
   link.href = url;
-  link.download = `tambo4-coincidences-${rangeTag}.csv`;
+  link.download = `tambo4-${kind}-${rangeTag}.csv`;
   document.body.append(link);
   link.click();
   link.remove();
