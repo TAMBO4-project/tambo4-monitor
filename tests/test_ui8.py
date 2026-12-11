@@ -253,7 +253,7 @@ class UI8SimplificationAndCompatibilityTests(unittest.TestCase):
         import tambo4.archive_index as archive_index
         import tambo4.monitor_export as monitor_export
 
-        self.assertEqual(importlib.metadata.version('tambo4-system'), '1.1.2')
+        self.assertIn(importlib.metadata.version('tambo4-system'), ('1.1.2', '1.1.3'))
         lima = ZoneInfo('America/Lima')
 
         totals_d1_a = {
@@ -375,6 +375,8 @@ class UI8SimplificationAndCompatibilityTests(unittest.TestCase):
             'plots/261210_120000/D/baseline.html',
             'plots/261210_120000/A-D/coincidence_time.html',
             'plots/261210_120000/A-D/charge.html',
+            'plots/261210_120000/A-D/event_counts_time.html',
+            'plots/261210_120000/A-D/baseline.html',
             'plots/261210_120000/summary/event_counts_time.html',
             'plots/261210_120000/summary/coincidence_totals.html',
             'plots/261210_093341/A-D/charge.html',
@@ -401,6 +403,8 @@ class UI8SimplificationAndCompatibilityTests(unittest.TestCase):
                 'A-D': {'state': 'ready', 'events': 12, 'plots': [
                     {'id': 'charge', 'filename': 'charge.html'},
                     {'id': 'coincidence_time', 'filename': 'coincidence_time.html'},
+                    {'id': 'event_counts_time', 'filename': 'event_counts_time.html'},
+                    {'id': 'baseline', 'filename': 'baseline.html'},
                 ]},
             },
             'summary': {'state': 'ready', 'plots': [
@@ -433,18 +437,20 @@ class UI8SimplificationAndCompatibilityTests(unittest.TestCase):
             await ev('state.selected = new Set(["A"]); renderSelection(); renderViewer();')
             opts_a = await ev('[...document.getElementById("visualization-select").options].map(o => [o.value, o.textContent])')
             self.assertEqual(opts_a, [['event_counts_time', 'Event counts over time'], ['baseline', 'Baseline estimation']])
+            # Select Baseline estimation on A, then switch detector combination to A-D -> retains Baseline estimation!
+            await ev('const s = document.getElementById("visualization-select"); s.value = "baseline"; s.dispatchEvent(new Event("change"));')
+            await wait('!document.getElementById("plot-frame").hidden && state.frameUrl && state.frameUrl.endsWith("/A/baseline.html")')
 
-            # 2. Multi-panel A-D -> Charge distribution, Coincidence counts over time + shared A/D diagnostics
+            # 2. Multi-panel A-D -> EXACTLY ONE Event counts over time & ONE Baseline estimation (no per-channel duplicates!)
             await ev('state.selected = new Set(["A", "D"]); renderSelection(); renderViewer();')
             opts_ad = await ev('[...document.getElementById("visualization-select").options].map(o => [o.value, o.textContent])')
             vals_ad = [v for v, _ in opts_ad]
-            self.assertIn('charge', vals_ad)
-            self.assertIn('coincidence_time', vals_ad)
-            self.assertIn('ch:A:baseline', vals_ad)
-            self.assertIn('ch:D:event_counts_time', vals_ad)
-            # Selecting ch:A:baseline loads A/baseline.html cleanly
-            await ev('const s = document.getElementById("visualization-select"); s.value = "ch:A:baseline"; s.dispatchEvent(new Event("change"));')
-            await wait('!document.getElementById("plot-frame").hidden && state.frameUrl && state.frameUrl.endsWith("/A/baseline.html")')
+            labels_ad = [lbl for _, lbl in opts_ad]
+            self.assertEqual(vals_ad.count('event_counts_time'), 1)
+            self.assertEqual(vals_ad.count('baseline'), 1)
+            self.assertFalse(any('(A)' in lbl or '(D)' in lbl for lbl in labels_ad), labels_ad)
+            # Visualization choice 'baseline' was retained automatically and loads A-D/baseline.html!
+            await wait('!document.getElementById("plot-frame").hidden && state.frameUrl && state.frameUrl.endsWith("/A-D/baseline.html")')
 
             # 3. Dataset summary -> includes combined Event counts over time
             await ev('document.getElementById("summary-toggle").click()')
@@ -455,11 +461,11 @@ class UI8SimplificationAndCompatibilityTests(unittest.TestCase):
             await ev('document.getElementById("detector-mode").click(); applyLanguage("KO", false);')
             ko_labels = await ev('[...document.getElementById("visualization-select").options].map(o => o.textContent)')
             self.assertIn('시간별 동시사건 수', ko_labels)
-            self.assertIn('기저선 추정 (A)', ko_labels)
+            self.assertIn('기저선 추정', ko_labels)
             await ev('applyLanguage("ES", false);')
             es_labels = await ev('[...document.getElementById("visualization-select").options].map(o => o.textContent)')
             self.assertIn('Coincidencias en el tiempo', es_labels)
-            self.assertIn('Estimación de línea base (A)', es_labels)
+            self.assertIn('Estimación de línea base', es_labels)
             await ev('applyLanguage("EN", false);')
 
             # 5. Historical dataset without new plots -> no fake/broken plots

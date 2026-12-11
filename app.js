@@ -1230,21 +1230,6 @@ function renderViewer() {
   const plots = (set?.plots || [])
     .filter(plot => /^[\w.-]+\.html$/.test(plot.filename) && plot.id)
     .map(plot => ({...plot, panelKey: key, label: plotLabel(plot.id)}));
-  if (!showingSummary && state.selected.size > 1 && dataset?.panel_sets) {
-    for (const ch of key.split("-")) {
-      const chPlots = (dataset.panel_sets[ch]?.plots || []).filter(
-        p => /^[\w.-]+\.html$/.test(p.filename) && (p.id === "event_counts_time" || p.id === "baseline")
-      );
-      for (const chPlot of chPlots) {
-        plots.push({
-          id: `ch:${ch}:${chPlot.id}`,
-          filename: chPlot.filename,
-          panelKey: ch,
-          label: `${plotLabel(chPlot.id)} (${ch})`,
-        });
-      }
-    }
-  }
   const mode = showingSummary ? "summary" : "detector";
   const previous = state.plotChoices[mode];
   state.plotId = plots.some(p => p.id === previous) ? previous : plots[0]?.id || null;
