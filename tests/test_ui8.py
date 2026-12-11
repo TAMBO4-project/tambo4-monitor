@@ -353,8 +353,42 @@ class UI8SimplificationAndCompatibilityTests(unittest.TestCase):
                 # Period 2026-12-09 to 2026-12-10 (combined expected totals across both dates)
                 await ev('document.querySelector(\'[data-summary-mode="period"]\').click()')
                 await wait('!coinc.loading')
-                await ev('document.getElementById("coinc-start-date").value = "2026-12-09"; document.getElementById("coinc-end-date").value = "2026-12-10"; document.getElementById("coinc-apply-custom").click();')
+
+                # Bug B regression: Last 24h -> Apply keeps Last 24h; Last 7 days -> Apply keeps Last 7 days; repeated Apply keeps preset
+                await ev('document.querySelector(\'#coinc-presets [data-preset="last24h"]\').click()')
+                await wait('!coinc.loading')
+                await ev('document.getElementById("coinc-apply-custom").click()')
+                await wait('!coinc.loading')
+                self.assertEqual(await ev('coinc.preset'), 'last24h')
+                self.assertEqual(await ev('document.querySelector(\'#coinc-presets [data-preset="last24h"]\').getAttribute("aria-pressed")'), 'true')
+
+                await ev('document.querySelector(\'#coinc-presets [data-preset="last7d"]\').click()')
+                await wait('!coinc.loading')
+                await ev('document.getElementById("coinc-apply-custom").click()')
+                await wait('!coinc.loading')
+                self.assertEqual(await ev('coinc.preset'), 'last7d')
+                self.assertEqual(await ev('document.querySelector(\'#coinc-presets [data-preset="last7d"]\').getAttribute("aria-pressed")'), 'true')
+                await ev('document.getElementById("coinc-apply-custom").click()')
+                await wait('!coinc.loading')
+                self.assertEqual(await ev('coinc.preset'), 'last7d')
+
+                # Refresh & navigate away/back preserve preset
+                await ev('document.getElementById("coinc-refresh").click()')
+                await wait('!coinc.loading')
+                self.assertEqual(await ev('coinc.preset'), 'last7d')
+                await ev('location.hash = "#overview"')
+                await wait('state.page === "overview"')
+                await ev('location.hash = "#coincidence-summary"')
+                await wait('state.page === "coincidence-summary" && !coinc.loading')
+                self.assertEqual(await ev('coinc.preset'), 'last7d')
+
+                # Manual date edit switches pending preset to custom; Apply loads custom range and stays custom
+                await ev('const s = document.getElementById("coinc-start-date"); s.value = "2026-12-09"; s.dispatchEvent(new Event("input", {bubbles:true}));')
+                self.assertEqual(await ev('coinc.preset'), 'custom')
+                self.assertEqual(await ev('document.querySelector(\'#coinc-presets [data-preset="custom"]\').getAttribute("aria-pressed")'), 'true')
+                await ev('document.getElementById("coinc-end-date").value = "2026-12-10"; document.getElementById("coinc-apply-custom").click();')
                 await wait('!coinc.loading && coinc.lastAgg !== null && coinc.lastRange.startDate === "2026-12-09"')
+                self.assertEqual(await ev('coinc.preset'), 'custom')
                 p_totals = await ev('Object.fromEntries(Object.entries(coinc.lastAgg.comboStats).map(([k, v]) => [k, v.total]))')
                 for k in COMBOS_UNDERSCORE:
                     self.assertEqual(p_totals[k.replace('_', '-')], totals_d1_a[k] + totals_d2_a[k])

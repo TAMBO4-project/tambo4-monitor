@@ -1936,6 +1936,8 @@ const coinc = {
   summaryMode: "daily",
   dailyDate: "",
   preset: "last24h",
+  presetStart: "",
+  presetEnd: "",
   customStart: "",
   customEnd: "",
   configFilter: "all",
@@ -1999,12 +2001,27 @@ function initCoincidenceControls() {
     else renderCoincidenceView();
   });
   $("coinc-apply-custom").addEventListener("click", () => {
-    coinc.preset = "custom";
-    coinc.customStart = $("coinc-start-date").value;
-    coinc.customEnd = $("coinc-end-date").value;
+    const startVal = $("coinc-start-date").value;
+    const endVal = $("coinc-end-date").value;
+    const edited = startVal !== coinc.presetStart || endVal !== coinc.presetEnd;
+    if (coinc.preset === "custom" || edited) {
+      coinc.preset = "custom";
+      coinc.customStart = startVal;
+      coinc.customEnd = endVal;
+    }
     coinc.bucketFilter = null;
     loadCoincidencePeriod({ forceRefresh: false });
   });
+  const onManualPeriodDateEdit = () => {
+    coinc.preset = "custom";
+    coinc.customStart = $("coinc-start-date").value;
+    coinc.customEnd = $("coinc-end-date").value;
+    updateCoincPresetButtons();
+  };
+  $("coinc-start-date").addEventListener("input", onManualPeriodDateEdit);
+  $("coinc-start-date").addEventListener("change", onManualPeriodDateEdit);
+  $("coinc-end-date").addEventListener("input", onManualPeriodDateEdit);
+  $("coinc-end-date").addEventListener("change", onManualPeriodDateEdit);
   $("coinc-refresh").addEventListener("click", () => loadCoincidencePeriod({ forceRefresh: true }));
   $("coinc-config-filter").addEventListener("change", event => {
     coinc.configFilter = event.target.value || "all";
@@ -2187,6 +2204,8 @@ async function loadCoincidencePeriod({ forceRefresh = false } = {}) {
     customEnd: daily ? coinc.dailyDate : coinc.customEnd,
   });
   if (!daily && coinc.preset !== "custom" && range.valid) {
+    coinc.presetStart = range.startDate;
+    coinc.presetEnd = range.endDate;
     $("coinc-start-date").value = range.startDate;
     $("coinc-end-date").value = range.endDate;
   }
