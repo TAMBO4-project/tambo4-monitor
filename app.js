@@ -758,6 +758,7 @@ function applyLanguage(value, persist = true) {
   $("language-select").value = language;
   translateUI();
   renderSelection(); renderStatus(); renderHistory(); renderCalendar(); renderCoincidenceView(); renderViewer(); renderConnection(); renderOverview();
+  window.monitorMotion?.align();
   if (persist) {
     try { localStorage.setItem("language", language); } catch { /* Language still works without storage. */ }
   }
@@ -801,6 +802,7 @@ function syncCharts() {
   $("plot-frame").contentWindow?.postMessage({type:"dashboard-theme", theme}, "*");
 }
 function applyTheme(dark) {
+  window.monitorMotion?.theme(dark);
   document.body.classList.toggle("dark-mode", dark);
   imageWithFallback($("logo"), dark ? CONFIG.logoDarkPath : CONFIG.logoPath, CONFIG.logoFallback, I18N.logoAlt);
   renderThemeToggle();
@@ -1278,6 +1280,8 @@ async function viewDatasetDailySummary() {
 }
 
 function emptyPlot(title, description) {
+  $("plot-stage").dataset.loading = String(title === "loadingTitle");
+  $("plot-frame").setAttribute("aria-busy", String(title === "loadingTitle"));
   $("plot-stage").classList.add("is-empty");
   if (state.fullPlotUrl) { URL.revokeObjectURL(state.fullPlotUrl); state.fullPlotUrl = null; }
   frameAbort?.abort(); state.frameRequest++;
@@ -1350,6 +1354,8 @@ async function loadPlot(url, key, historical = null) {
       if (request !== state.frameRequest) return;
     }
     state.pendingFrameUrl = null;
+    $("plot-stage").dataset.loading = "false";
+    $("plot-frame").setAttribute("aria-busy", "false");
     $("plot-stage").classList.remove("is-empty");
     $("plot-empty").hidden = true;
     $("open-plot").href = source;
@@ -1660,6 +1666,8 @@ function renderOverviewDaily() {
   $("overview-daily-period").textContent = t("overviewTodayDate", {date});
   const exclusive = $("overview-exclusive"), inclusive = $("overview-inclusive");
   exclusive.replaceChildren(); inclusive.replaceChildren();
+  exclusive.setAttribute("aria-busy", String(overviewDaily.loading));
+  inclusive.setAttribute("aria-busy", String(overviewDaily.loading));
   $("overview-daily-coverage").textContent = ""; $("overview-daily-config").textContent = "";
   const checked = (coinc.dayCache.has(date) ? archiveFetchedAt.get(`days/${date}.json`) : null) || archiveFetchedAt.get("calendar.json");
   $("overview-archive-freshness").textContent = checked ? t("overviewArchiveChecked", {time:overviewTime(checked)}) : I18N.overviewArchiveUnknown;
@@ -2084,6 +2092,7 @@ function applyRoute() {
   if (previous !== page && document.activeElement?.closest("[data-primary-view][hidden]")) {
     document.querySelector(`.primary-nav [data-page="${page}"]`).focus();
   }
+  window.monitorMotion?.route(page, previous !== page);
 }
 
 async function openCoincidenceSummary() {
@@ -2262,9 +2271,11 @@ function renderCoincidenceView() {
   $("coinc-boundary-note").textContent = I18N.coincBoundaryNote;
 
   const banner = $("coinc-banner");
+  $("coinc-combo-groups").setAttribute("aria-busy", String(coinc.loading));
   const warning = $("coinc-mixed-warning");
   banner.className = "coinc-banner";
   if (coinc.loading) {
+    banner.classList.add("loading");
     banner.hidden = false;
     banner.textContent = I18N.coincLoading;
   } else if (coinc.errorKey) {

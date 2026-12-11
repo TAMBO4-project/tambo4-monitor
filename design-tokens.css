@@ -19,7 +19,7 @@
   --text-xs: 12px; --text-sm: 13px; --text-body: 14px; --text-section: 17px; --text-title: 28px; --text-kpi: 32px;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
   --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --control-height: 40px; --content-max: 1680px;
-  --motion-page: 200ms; --motion-navigation: 190ms; --motion-hover: 130ms; --motion-press: 90ms;
+  --motion-page: 200ms; --motion-navigation: 190ms; --motion-hover: 140ms; --motion-press: 90ms; --motion-popover: 120ms;
   --motion-detector: 120ms; --motion-expand: 200ms; --motion-theme: 180ms; --motion-tooltip: 100ms;
   --ease: cubic-bezier(.2, .8, .2, 1);
   /* Existing rendering bridges consume these aliases. Green remains status-only. */
@@ -41,5 +41,5 @@ body.dark-mode {
   --shadow: 0 4px 16px #00000040;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-page: 0ms; --motion-navigation: 0ms; --motion-hover: 0ms; --motion-press: 0ms; --motion-detector: 0ms; --motion-expand: 0ms; --motion-theme: 0ms; --motion-tooltip: 0ms; }
+  :root { --motion-page: 0ms; --motion-navigation: 0ms; --motion-hover: 0ms; --motion-press: 0ms; --motion-popover: 0ms; --motion-detector: 0ms; --motion-expand: 0ms; --motion-theme: 0ms; --motion-tooltip: 0ms; }
 }

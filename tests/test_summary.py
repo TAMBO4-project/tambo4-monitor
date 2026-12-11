@@ -36,7 +36,7 @@ class DailyPeriodSummaryTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         source = Path(__file__).resolve().parents[1]
-        for name in ('index.html', 'styles.css', 'design-tokens.css', 'app.js', 'coincidence_summary.mjs', 'archive_loader.mjs'):
+        for name in ('index.html', 'styles.css', 'design-tokens.css', 'app.js', 'motion.js', 'coincidence_summary.mjs', 'archive_loader.mjs'):
             shutil.copy2(source/name, self.root/name)
         shutil.copytree(source/'assets', self.root/'assets')
         a = entry('261210_000000', '2026-12-10T05:00:00Z', 2)
@@ -107,7 +107,10 @@ class DailyPeriodSummaryTests(unittest.TestCase):
                 except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
                     pass
 
-        self.server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+        class FixtureServer(ThreadingHTTPServer):
+            # Concurrent browser asset bursts can exhaust Windows' default backlog of 5.
+            request_queue_size = 32
+        self.server=FixtureServer(('127.0.0.1',0),Handler)
         threading.Thread(target=self.server.serve_forever,daemon=True).start()
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
@@ -118,9 +121,18 @@ class DailyPeriodSummaryTests(unittest.TestCase):
             async with choreo.Browser(headless=True) as browser:
                 tab=browser.get_tab()
                 errors=[]
+                network_diagnostic=[]
                 async def error(e): errors.append(e)
+                async def response(e):
+                    r=e['params']['response']
+                    if '.js' in r['url']: network_diagnostic.append({'url':r['url'],'status':r['status'],'mime':r['mimeType']})
+                async def log_entry(e): network_diagnostic.append(e['params']['entry'])
                 tab.subscribe('Runtime.exceptionThrown',error)
+                tab.subscribe('Network.responseReceived',response)
+                tab.subscribe('Log.entryAdded',log_entry)
                 await tab.send_command('Runtime.enable')
+                await tab.send_command('Network.enable')
+                await tab.send_command('Log.enable')
                 await tab.send_command('Page.enable')
                 await tab.send_command('Page.addScriptToEvaluateOnNewDocument',params={'source':getattr(self, 'clock_script', CLOCK)})
                 await tab.send_command('Emulation.setDeviceMetricsOverride',params={'width':1280,'height':900,'deviceScaleFactor':1,'mobile':False})
@@ -133,7 +145,8 @@ class DailyPeriodSummaryTests(unittest.TestCase):
                     for _ in range(100):
                         if await ev(js): return
                         await asyncio.sleep(.03)
-                    self.fail('Timed out waiting for '+js)
+                    diagnostic=await ev('JSON.stringify({ready:document.readyState,visibility:document.visibilityState,overview:typeof overviewDaily==="undefined"?null:{loading:overviewDaily.loading,error:overviewDaily.error,pollReady:overviewDaily.pollReady,agg:overviewDaily.agg!==null},state:typeof state==="undefined"?null:{page:state.page,statusError:state.statusError,history:state.history.datasets.length},resources:performance.getEntriesByType("resource").slice(-8).map(r=>({url:r.name,duration:r.duration}))})')
+                    self.fail('Timed out waiting for '+js+'; '+str(diagnostic)+'; browser exceptions: '+str(errors)+'; network/log: '+str(network_diagnostic))
                 await wait('typeof overviewDaily !== "undefined" && overviewDaily.agg !== null && !overviewDaily.loading' if getattr(self, 'start_route', '') == 'overview' else 'typeof coinc !== "undefined" && coinc.lastAgg !== null && !coinc.loading')
                 await callback(tab,ev,wait)
                 self.assertEqual(errors,[])

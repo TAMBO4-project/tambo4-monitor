@@ -335,3 +335,33 @@ footer { margin-top: var(--s6); padding-top: var(--s4); }
 @media (prefers-reduced-motion: reduce) {
  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* UI-7: bounded presentation effects; scientific values and bar geometry never animate. */
+.primary-nav { position: relative; }
+.navigation-track { position: absolute; inset: 0; overflow: hidden; overflow: clip; pointer-events: none; }
+.navigation-indicator { position: absolute; left: 0; bottom: 0; width: 1px; height: 2px; transform-origin: left center; background: var(--accent); pointer-events: none; visibility: hidden; }
+.indicator-ready .navigation-indicator { visibility: visible; }
+.primary-nav.indicator-ready a[aria-current=page]::after { display: none; }
+.primary-nav a { transition: color var(--motion-hover) var(--ease); }
+button:not(.panel-marker) { transition: background-color var(--motion-hover) var(--ease), border-color var(--motion-hover) var(--ease), color var(--motion-hover) var(--ease), transform var(--motion-press) var(--ease); }
+button:not(.panel-marker):active:not(:disabled) { transform: scale(.98); }
+.chip, .panel-marker { transition: background-color var(--motion-detector) var(--ease), border-color var(--motion-detector) var(--ease), color var(--motion-detector) var(--ease); }
+select:hover:not(:disabled) { border-color: var(--accent); }
+details:not(.export-menu)[open] > :not(summary) { animation: disclosure-enter var(--motion-expand) var(--ease); }
+@supports selector(details::details-content) {
+ details:not(.export-menu)[open] > :not(summary) { animation: none; }
+ details:not(.export-menu)[open]::details-content { animation: disclosure-enter var(--motion-expand) var(--ease); }
+}
+.export-menu[open] .export-menu-content { animation: popover-enter var(--motion-popover) var(--ease); }
+.coinc-point-detail:not(:empty) { border-left: 2px solid var(--accent); padding-left: var(--s3); animation: disclosure-enter var(--motion-tooltip) var(--ease); }
+.coinc-bar:hover, .coinc-bar:focus-visible { stroke: var(--focus); stroke-width: 2; }
+.coinc-bar.partial { stroke: var(--chart-partial); }
+.coinc-bar.active-bucket { stroke-width: 3; }
+.coinc-banner.loading { border-color: var(--accent); background: var(--selected); color: var(--accent-ink); }
+.plot-stage[data-loading=true] .plot-empty { border-top: 2px solid var(--accent); background: var(--subtle); }
+.theme-transition { transition: background-color var(--motion-theme) var(--ease), color var(--motion-theme) var(--ease); }
+.theme-transition :is(.card,.series-statistics,.coinc-exclusive-card,.status-item,.export-menu-content,.coinc-table th) { transition: background-color var(--motion-theme) var(--ease), border-color var(--motion-theme) var(--ease), color var(--motion-theme) var(--ease); }
+@keyframes disclosure-enter { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popover-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+ details::details-content { animation: none !important; }
+}

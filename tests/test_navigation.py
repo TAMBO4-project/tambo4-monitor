@@ -38,7 +38,7 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
         ui_dir = Path(tmp.name).resolve()
 
         # Copy Monitor frontend assets into isolated test server root
-        for fname in ('index.html', 'app.js', 'styles.css', 'design-tokens.css', 'archive_loader.mjs', 'coincidence_summary.mjs'):
+        for fname in ('index.html', 'app.js', 'motion.js', 'styles.css', 'design-tokens.css', 'archive_loader.mjs', 'coincidence_summary.mjs'):
             shutil.copy2(ui_src / fname, ui_dir / fname)
         if (ui_src / 'assets').is_dir():
             shutil.copytree(ui_src / 'assets', ui_dir / 'assets')
@@ -209,7 +209,9 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
             def log_message(self, format, *args):
                 pass
 
-        server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        class FixtureServer(ThreadingHTTPServer):
+            request_queue_size = 32  # Accept concurrent browser asset bursts on Windows.
+        server = FixtureServer(('127.0.0.1', 0), Handler)
         port = server.server_address[1]
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)
@@ -487,7 +489,8 @@ class NavigationAndCoincidenceTests(unittest.TestCase):
                 await tab.send_command('Emulation.setDeviceMetricsOverride', params={'width': 390, 'height': 844, 'deviceScaleFactor': 2, 'mobile': True})
                 await asyncio.sleep(0.2)
                 mobile_ok = await ev('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2')
-                self.assertTrue(mobile_ok, 'Mobile horizontal overflow detected')
+                overflow_detail = await ev('({width:document.documentElement.clientWidth,inner:innerWidth,scroll:document.documentElement.scrollWidth,items:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+2&&!e.closest(".coinc-table-wrap,.coinc-chart-box")).slice(0,20).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right,transform:getComputedStyle(e).transform}))})') if not mobile_ok else None
+                self.assertTrue(mobile_ok, f'Mobile horizontal overflow detected: {overflow_detail}')
 
                 # 9. Direct navigation to scientific plot viewer via "Open plot" button
                 await tab.send_command('Emulation.setDeviceMetricsOverride', params={'width': 1280, 'height': 900, 'deviceScaleFactor': 1, 'mobile': False})
