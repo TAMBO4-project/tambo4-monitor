@@ -214,7 +214,9 @@ EN: {
   statusUnknownClockSkew: "Status unknown · invalid observation timestamp",
   lastObservedAt: "Observed {time}",
   plotNames: {
-    coincidence_totals: "Coincidence totals", coincidences_by_chunk: "Coincidences by chunk", adc_peak: "ADC peak", charge: "Charge", waveforms: "Waveforms", time_difference: "Time difference",
+    coincidence_totals: "Coincidence totals", coincidences_by_chunk: "Coincidences by chunk",
+    event_counts_time: "Event counts over time", coincidence_time: "Coincidence counts over time", baseline: "Baseline estimation",
+    adc_peak: "ADC peak", charge: "Charge distribution", waveforms: "Waveforms", time_difference: "Time difference",
     "04_baseline_estimation": "Baseline", "05_plot_coincidences": "Coincident pulses",
     "08_adc_peak_histogram": "ADC peak", "09_charge_calculation": "Charge calculation",
     "10_charge_histogram": "Charge histogram", "10_charge_histogram_individual": "Individual charge",
@@ -451,7 +453,9 @@ KO: {
   statusUnknownClockSkew: "상태 알 수 없음 · 관측 시각 오류",
   lastObservedAt: "관측 시각: {time}",
   plotNames: {
-    coincidence_totals: "Coincidence 합계", coincidences_by_chunk: "청크별 coincidence", adc_peak: "ADC 피크", charge: "전하", waveforms: "파형", time_difference: "시간 차이",
+    coincidence_totals: "Coincidence 합계", coincidences_by_chunk: "청크별 coincidence",
+    event_counts_time: "시간별 이벤트 수", coincidence_time: "시간별 동시사건 수", baseline: "기저선 추정",
+    adc_peak: "ADC 피크", charge: "전하 분포", waveforms: "파형", time_difference: "시간 차이",
     "04_baseline_estimation": "기저선", "05_plot_coincidences": "동시 검출 펄스",
     "08_adc_peak_histogram": "ADC 피크", "09_charge_calculation": "전하 계산",
     "10_charge_histogram": "전하 히스토그램", "10_charge_histogram_individual": "개별 전하",
@@ -688,7 +692,9 @@ ES: {
   statusUnknownClockSkew: "Estado desconocido · marca de tiempo inválida",
   lastObservedAt: "Observado: {time}",
   plotNames: {
-    coincidence_totals: "Total de coincidencias", coincidences_by_chunk: "Coincidencias por bloque", adc_peak: "Pico ADC", charge: "Carga", waveforms: "Formas de onda", time_difference: "Diferencia temporal",
+    coincidence_totals: "Total de coincidencias", coincidences_by_chunk: "Coincidencias por bloque",
+    event_counts_time: "Conteo de eventos en el tiempo", coincidence_time: "Coincidencias en el tiempo", baseline: "Estimación de línea base",
+    adc_peak: "Pico ADC", charge: "Distribución de carga", waveforms: "Formas de onda", time_difference: "Diferencia temporal",
     "04_baseline_estimation": "Línea de base", "05_plot_coincidences": "Pulsos coincidentes",
     "08_adc_peak_histogram": "Pico ADC", "09_charge_calculation": "Cálculo de carga",
     "10_charge_histogram": "Histograma de carga", "10_charge_histogram_individual": "Carga individual",
@@ -1221,7 +1227,24 @@ function renderViewer() {
   renderTemperature();
   const unsupported = !showingSummary && Array.isArray(dataset?.valid_channels) && [...state.selected].some(p => !dataset.valid_channels.includes(p));
   const set = unsupported ? null : showingSummary ? dataset?.summary : dataset?.panel_sets?.[key];
-  const plots = (set?.plots || []).filter(plot => /^[\w.-]+\.html$/.test(plot.filename) && plot.id);
+  const plots = (set?.plots || [])
+    .filter(plot => /^[\w.-]+\.html$/.test(plot.filename) && plot.id)
+    .map(plot => ({...plot, panelKey: key, label: plotLabel(plot.id)}));
+  if (!showingSummary && state.selected.size > 1 && dataset?.panel_sets) {
+    for (const ch of key.split("-")) {
+      const chPlots = (dataset.panel_sets[ch]?.plots || []).filter(
+        p => /^[\w.-]+\.html$/.test(p.filename) && (p.id === "event_counts_time" || p.id === "baseline")
+      );
+      for (const chPlot of chPlots) {
+        plots.push({
+          id: `ch:${ch}:${chPlot.id}`,
+          filename: chPlot.filename,
+          panelKey: ch,
+          label: `${plotLabel(chPlot.id)} (${ch})`,
+        });
+      }
+    }
+  }
   const mode = showingSummary ? "summary" : "detector";
   const previous = state.plotChoices[mode];
   state.plotId = plots.some(p => p.id === previous) ? previous : plots[0]?.id || null;
@@ -1232,7 +1255,7 @@ function renderViewer() {
   $("plot-caption").textContent = plots.length ? t("availablePlots", {count:plots.length}) : I18N.noPlots;
   const selector = $("visualization-select");
   selector.replaceChildren();
-  for (const plot of plots) selector.add(new Option(plotLabel(plot.id), plot.id));
+  for (const plot of plots) selector.add(new Option(plot.label, plot.id));
   if (!plots.length) selector.add(new Option(I18N.noPlots, ""));
   selector.value = state.plotId || "";
   selector.disabled = !plots.length;
@@ -1247,8 +1270,9 @@ function renderViewer() {
   const plot = plots.find(item => item.id === state.plotId);
   if (!plot) return emptyPlot("missingPlotTitle", "missingPlotDescription");
   if (!/^\d{6}_\d{6}$/.test(dataset.id)) return emptyPlot("failedTitle", "failedDescription");
-  const url = `${CONFIG.dataRoot}plots/${dataset.id}/${key}/${encodeURIComponent(plot.filename)}`;
-  loadPlot(url, key, state.mode === "calendar" ? {entry:archive.entry, dataset, filename:plot.filename} : null);
+  const plotKey = plot.panelKey || key;
+  const url = `${CONFIG.dataRoot}plots/${dataset.id}/${plotKey}/${encodeURIComponent(plot.filename)}`;
+  loadPlot(url, plotKey, state.mode === "calendar" ? {entry:archive.entry, dataset, filename:plot.filename} : null);
 }
 function renderDatasetMetadata(dataset, set, summary) {
   const identity = dataset || (state.mode === "calendar" ? archive.entry : null);

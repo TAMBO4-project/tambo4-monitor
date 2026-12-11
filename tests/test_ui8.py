@@ -365,6 +365,112 @@ class UI8SimplificationAndCompatibilityTests(unittest.TestCase):
 
             self.browser(check)
 
+    def test_task_p_scientific_plot_integration_and_historical_compat(self):
+        # Dataset 1 (new v1.1.3-style manifest with event_counts_time, baseline, coincidence_time)
+        stub_html = '<!doctype html><html><head></head><body><div id="ok">ok</div></body></html>'
+        for rel in (
+            'plots/261210_120000/A/event_counts_time.html',
+            'plots/261210_120000/A/baseline.html',
+            'plots/261210_120000/D/event_counts_time.html',
+            'plots/261210_120000/D/baseline.html',
+            'plots/261210_120000/A-D/coincidence_time.html',
+            'plots/261210_120000/A-D/charge.html',
+            'plots/261210_120000/summary/event_counts_time.html',
+            'plots/261210_120000/summary/coincidence_totals.html',
+            'plots/261210_093341/A-D/charge.html',
+        ):
+            p = self.root / 'data' / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(stub_html, encoding='utf-8')
+
+        new_ds = {
+            'id': '261210_120000',
+            'timestamp': '2026-12-10T12:00:00-05:00',
+            'analyzed_at': '2026-12-10T17:01:00+00:00',
+            'valid_channels': ['A', 'B', 'C', 'D'],
+            'analysis': {'analyzer_version': '1.1.3', 'algorithm_revision': 'tambo4-sci-v1.1.1', 'coincidence_window_ns': 210},
+            'panel_sets': {
+                'A': {'state': 'ready', 'events': 120, 'plots': [
+                    {'id': 'event_counts_time', 'filename': 'event_counts_time.html'},
+                    {'id': 'baseline', 'filename': 'baseline.html'},
+                ]},
+                'D': {'state': 'ready', 'events': 80, 'plots': [
+                    {'id': 'event_counts_time', 'filename': 'event_counts_time.html'},
+                    {'id': 'baseline', 'filename': 'baseline.html'},
+                ]},
+                'A-D': {'state': 'ready', 'events': 12, 'plots': [
+                    {'id': 'charge', 'filename': 'charge.html'},
+                    {'id': 'coincidence_time', 'filename': 'coincidence_time.html'},
+                ]},
+            },
+            'summary': {'state': 'ready', 'plots': [
+                {'id': 'coincidence_totals', 'filename': 'coincidence_totals.html'},
+                {'id': 'event_counts_time', 'filename': 'event_counts_time.html'},
+            ]},
+        }
+        old_ds = {
+            'id': '261210_093341',
+            'timestamp': '2026-12-10T09:33:41-05:00',
+            'analyzed_at': '2026-12-10T15:36:01+00:00',
+            'valid_channels': ['A', 'B', 'C', 'D'],
+            'analysis': {'analyzer_version': '1.0.0rc3', 'coincidence_window_ns': 210},
+            'panel_sets': {
+                'A': {'state': 'unavailable', 'reason': 'not_analyzed', 'plots': []},
+                'A-D': {'state': 'ready', 'events': 16, 'plots': [{'id': 'charge', 'filename': 'charge.html'}]},
+            },
+            'summary': {'state': 'ready', 'plots': []},
+        }
+        (self.root / 'data' / 'history_index.json').write_text(
+            json.dumps({'version': 1, 'timezone': 'America/Lima', 'datasets': [new_ds, old_ds]}),
+            encoding='utf-8',
+        )
+
+        async def check(tab, ev, wait):
+            await ev('location.hash = "analysis"')
+            await wait('state.page === "analysis" && state.history.datasets.length === 2')
+
+            # 1. Single panel A -> Event counts over time & Baseline estimation
+            await ev('state.selected = new Set(["A"]); renderSelection(); renderViewer();')
+            opts_a = await ev('[...document.getElementById("visualization-select").options].map(o => [o.value, o.textContent])')
+            self.assertEqual(opts_a, [['event_counts_time', 'Event counts over time'], ['baseline', 'Baseline estimation']])
+
+            # 2. Multi-panel A-D -> Charge distribution, Coincidence counts over time + shared A/D diagnostics
+            await ev('state.selected = new Set(["A", "D"]); renderSelection(); renderViewer();')
+            opts_ad = await ev('[...document.getElementById("visualization-select").options].map(o => [o.value, o.textContent])')
+            vals_ad = [v for v, _ in opts_ad]
+            self.assertIn('charge', vals_ad)
+            self.assertIn('coincidence_time', vals_ad)
+            self.assertIn('ch:A:baseline', vals_ad)
+            self.assertIn('ch:D:event_counts_time', vals_ad)
+            # Selecting ch:A:baseline loads A/baseline.html cleanly
+            await ev('const s = document.getElementById("visualization-select"); s.value = "ch:A:baseline"; s.dispatchEvent(new Event("change"));')
+            await wait('!document.getElementById("plot-frame").hidden && state.frameUrl && state.frameUrl.endsWith("/A/baseline.html")')
+
+            # 3. Dataset summary -> includes combined Event counts over time
+            await ev('document.getElementById("summary-toggle").click()')
+            opts_sum = await ev('[...document.getElementById("visualization-select").options].map(o => o.value)')
+            self.assertIn('event_counts_time', opts_sum)
+
+            # 4. Korean & Spanish labels
+            await ev('document.getElementById("detector-mode").click(); applyLanguage("KO", false);')
+            ko_labels = await ev('[...document.getElementById("visualization-select").options].map(o => o.textContent)')
+            self.assertIn('시간별 동시사건 수', ko_labels)
+            self.assertIn('기저선 추정 (A)', ko_labels)
+            await ev('applyLanguage("ES", false);')
+            es_labels = await ev('[...document.getElementById("visualization-select").options].map(o => o.textContent)')
+            self.assertIn('Coincidencias en el tiempo', es_labels)
+            self.assertIn('Estimación de línea base (A)', es_labels)
+            await ev('applyLanguage("EN", false);')
+
+            # 5. Historical dataset without new plots -> no fake/broken plots
+            await ev('state.mode = "history"; state.historyId = "261210_093341"; state.selected = new Set(["A"]); renderViewer();')
+            self.assertIn('Not analyzed', await ev('document.getElementById("analysis-result-status").textContent'))
+            await ev('state.selected = new Set(["A", "D"]); renderViewer();')
+            old_opts = await ev('[...document.getElementById("visualization-select").options].map(o => o.value)')
+            self.assertEqual(old_opts, ['charge'])
+
+        self.browser(check)
+
 
 if __name__ == '__main__':
     unittest.main()
